@@ -97,24 +97,29 @@
 
   /* ================= SKY CANVAS GRADIENT, CLOUDS, STARS & AURORA ================= */
   var SKY_STOPS = [
-    { p: 0.00, top: [30, 88, 165],  mid: [147, 197, 253], bot: [253, 224, 138], stars: 0.0, clouds: 0.85, sun: 0.85, aurora: 0.0 },
-    { p: 0.12, top: [14, 116, 200], mid: [103, 205, 249], bot: [224, 242, 254], stars: 0.0, clouds: 0.95, sun: 1.00, aurora: 0.0 },
-    { p: 0.23, top: [24, 20, 68],   mid: [98, 34, 128],   bot: [251, 113, 133], stars: 0.35, clouds: 0.22, sun: 0.30, aurora: 0.0 },
-    { p: 0.32, top: [5, 8, 20],     mid: [11, 18, 36],    bot: [17, 24, 39],    stars: 0.0, clouds: 0.00, sun: 0.00, aurora: 0.0 },
-    { p: 0.45, top: [3, 105, 161],  mid: [56, 189, 248],  bot: [224, 242, 254], stars: 0.0, clouds: 0.90, sun: 0.95, aurora: 0.0 },
-    { p: 0.66, top: [7, 11, 20],    mid: [15, 23, 42],    bot: [30, 41, 59],    stars: 0.15, clouds: 0.00, sun: 0.00, aurora: 0.0 },
-    { p: 0.85, top: [3, 5, 16],     mid: [12, 18, 44],    bot: [30, 27, 75],    stars: 1.0, clouds: 0.00, sun: 0.00, aurora: 0.8 },
-    { p: 1.00, top: [6, 14, 34],    mid: [16, 39, 74],    bot: [42, 67, 101],   stars: 0.7, clouds: 0.18, sun: 0.40, aurora: 0.5 }
+    { p: 0.00, top: [22, 54, 99],   mid: [72, 134, 188], bot: [248, 198, 138], stars: 0.0, clouds: 0.88, sun: 0.90, aurora: 0.0 },
+    { p: 0.12, top: [19, 98, 168],  mid: [91, 177, 228], bot: [232, 241, 248], stars: 0.0, clouds: 0.92, sun: 0.95, aurora: 0.0 },
+    { p: 0.23, top: [24, 20, 68],   mid: [98, 34, 128],  bot: [251, 113, 133], stars: 0.35, clouds: 0.22, sun: 0.30, aurora: 0.0 },
+    { p: 0.32, top: [5, 8, 20],     mid: [11, 18, 36],   bot: [17, 24, 39],    stars: 0.0, clouds: 0.00, sun: 0.00, aurora: 0.0 },
+    { p: 0.45, top: [3, 105, 161],  mid: [56, 189, 248], bot: [224, 242, 254], stars: 0.0, clouds: 0.90, sun: 0.95, aurora: 0.0 },
+    { p: 0.66, top: [7, 11, 20],    mid: [15, 23, 42],   bot: [30, 41, 59],    stars: 0.15, clouds: 0.00, sun: 0.00, aurora: 0.0 },
+    { p: 0.85, top: [3, 5, 16],     mid: [12, 18, 44],   bot: [30, 27, 75],    stars: 1.0, clouds: 0.00, sun: 0.00, aurora: 0.8 },
+    { p: 1.00, top: [6, 14, 34],    mid: [16, 39, 74],   bot: [42, 67, 101],   stars: 0.85, clouds: 0.00, sun: 0.00, aurora: 0.7 }
   ];
 
   var STARS = [];
   for (var si = 0; si < 95; si++) {
     STARS.push({ rx: ((si * 137.5) % 100) / 100, ry: ((si * 73.1) % 72) / 100, r: 0.8 + (si % 3) * 0.65, tw: si * 0.9 });
   }
-  var CLOUDS = [];
-  for (var ci = 0; ci < 9; ci++) {
-    CLOUDS.push({ x: ci * 0.14, y: 0.14 + (ci % 3) * 0.09, w: 110 + (ci % 4) * 35 });
-  }
+  var CLOUDS = [
+    { x: 0.06, y: 0.17, w: 158, h: 30 },
+    { x: 0.24, y: 0.26, w: 122, h: 25 },
+    { x: 0.42, y: 0.16, w: 176, h: 32 },
+    { x: 0.60, y: 0.24, w: 136, h: 26 },
+    { x: 0.76, y: 0.18, w: 164, h: 30 },
+    { x: 0.92, y: 0.29, w: 128, h: 24 },
+    { x: 1.08, y: 0.21, w: 148, h: 28 }
+  ];
 
   function interpSky(p) {
     var a = SKY_STOPS[0], b = SKY_STOPS[SKY_STOPS.length - 1];
@@ -125,9 +130,13 @@
     function mix(c1, c2) {
       return 'rgb(' + Math.round(lerp(c1[0], c2[0], t)) + ',' + Math.round(lerp(c1[1], c2[1], t)) + ',' + Math.round(lerp(c1[2], c2[2], t)) + ')';
     }
+    function mixGlow(c1, c2, alpha) {
+      return 'rgba(' + Math.round(lerp(c1[0], c2[0], t)) + ',' + Math.round(lerp(c1[1], c2[1], t)) + ',' + Math.round(lerp(c1[2], c2[2], t)) + ',' + alpha + ')';
+    }
     return {
       top: mix(a.top, b.top),
       mid: mix(a.mid, b.mid),
+      glow: mixGlow(a.bot, b.bot, '0.78'),
       bot: mix(a.bot, b.bot),
       stars: lerp(a.stars, b.stars, t),
       clouds: lerp(a.clouds, b.clouds, t),
@@ -136,15 +145,52 @@
     };
   }
 
+  function drawEditorialCloud(ctx, x, y, w, h, alpha, warmTint) {
+    var r = h * 0.44;
+    var leftX = x - w * 0.34;
+    var rightX = x + w * 0.34;
+    var baseY = y + h * 0.45;
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(leftX, baseY);
+    ctx.arc(leftX, baseY - r, r, Math.PI * 0.5, Math.PI * 1.48);
+    ctx.arc(x - w * 0.10, baseY - h * 0.72, h * 0.68, Math.PI * 1.08, Math.PI * 1.88);
+    ctx.arc(x + w * 0.16, baseY - h * 0.56, h * 0.52, Math.PI * 1.18, Math.PI * 1.96);
+    ctx.arc(rightX, baseY - r * 0.85, r * 0.85, Math.PI * 1.62, Math.PI * 0.5);
+    ctx.closePath();
+    ctx.clip();
+
+    ctx.fillStyle = warmTint > 0.25
+      ? 'rgba(255, 248, 238, ' + (0.86 * alpha).toFixed(2) + ')'
+      : 'rgba(248, 250, 252, ' + (0.78 * alpha).toFixed(2) + ')';
+    ctx.fillRect(x - w, y - h * 1.5, w * 2, h * 2.5);
+
+    ctx.fillStyle = warmTint > 0.25
+      ? 'rgba(253, 186, 116, ' + (0.28 * alpha).toFixed(2) + ')'
+      : 'rgba(148, 163, 184, ' + (0.20 * alpha).toFixed(2) + ')';
+    ctx.fillRect(x - w, baseY - h * 0.22, w * 2, h * 0.40);
+    ctx.restore();
+  }
+
   function drawSky(w, h, p, time) {
     if (!skyCtx) return;
     var s = interpSky(p);
     var grad = skyCtx.createLinearGradient(0, 0, 0, h);
     grad.addColorStop(0, s.top);
-    grad.addColorStop(0.55, s.mid);
+    grad.addColorStop(0.45, s.mid);
+    grad.addColorStop(0.78, s.glow);
     grad.addColorStop(1, s.bot);
     skyCtx.fillStyle = grad;
     skyCtx.fillRect(0, 0, w, h);
+
+    if (s.sun > 0.08) {
+      var mistG = skyCtx.createLinearGradient(0, h * 0.56, 0, h * 0.84);
+      mistG.addColorStop(0, 'rgba(254, 243, 199, 0)');
+      mistG.addColorStop(0.55, 'rgba(254, 226, 179, ' + (0.22 * s.sun).toFixed(2) + ')');
+      mistG.addColorStop(1, 'rgba(254, 243, 199, 0)');
+      skyCtx.fillStyle = mistG;
+      skyCtx.fillRect(0, h * 0.56, w, h * 0.28);
+    }
 
     if (s.aurora > 0.02) {
       var ag = skyCtx.createRadialGradient(w * 0.55, h * 0.3, 20, w * 0.55, h * 0.3, w * 0.45);
@@ -156,15 +202,30 @@
     }
 
     if (s.sun > 0.02) {
-      var sunX = w * 0.78 - p * w * 0.14;
-      var sunY = h * 0.22;
-      var sunG = skyCtx.createRadialGradient(sunX, sunY, 6, sunX, sunY, 165);
-      sunG.addColorStop(0, 'rgba(254, 249, 195, ' + (0.85 * s.sun) + ')');
-      sunG.addColorStop(0.35, 'rgba(253, 224, 71, ' + (0.28 * s.sun) + ')');
-      sunG.addColorStop(1, 'rgba(253, 224, 71, 0)');
-      skyCtx.fillStyle = sunG;
+      var sunX = (isMobile ? w * 0.28 : w * 0.24) - p * w * 0.10;
+      var sunY = h * 0.26;
+      var sunGlow = skyCtx.createRadialGradient(sunX, sunY, 18, sunX, sunY, 185);
+      sunGlow.addColorStop(0, 'rgba(253, 186, 116, ' + (0.42 * s.sun).toFixed(3) + ')');
+      sunGlow.addColorStop(0.48, 'rgba(251, 146, 60, ' + (0.14 * s.sun).toFixed(3) + ')');
+      sunGlow.addColorStop(1, 'rgba(251, 146, 60, 0)');
+      skyCtx.fillStyle = sunGlow;
       skyCtx.beginPath();
-      skyCtx.arc(sunX, sunY, 165, 0, Math.PI * 2);
+      skyCtx.arc(sunX, sunY, 185, 0, Math.PI * 2);
+      skyCtx.fill();
+
+      var halos = [
+        [56, 0.28, '254, 240, 138'],
+        [38, 0.50, '254, 249, 195']
+      ];
+      for (var rg = 0; rg < halos.length; rg++) {
+        skyCtx.fillStyle = 'rgba(' + halos[rg][2] + ', ' + (halos[rg][1] * s.sun).toFixed(3) + ')';
+        skyCtx.beginPath();
+        skyCtx.arc(sunX, sunY, halos[rg][0], 0, Math.PI * 2);
+        skyCtx.fill();
+      }
+      skyCtx.fillStyle = 'rgba(255, 251, 235, ' + (0.96 * s.sun).toFixed(3) + ')';
+      skyCtx.beginPath();
+      skyCtx.arc(sunX, sunY, 24, 0, Math.PI * 2);
       skyCtx.fill();
     }
 
@@ -181,23 +242,12 @@
     }
 
     if (s.clouds > 0.02) {
-      skyCtx.fillStyle = 'rgba(255, 255, 255, ' + (0.42 * s.clouds).toFixed(2) + ')';
-      var cloudCount = isMobile ? 5 : CLOUDS.length;
+      var cloudCount = isMobile ? 4 : CLOUDS.length;
+      var warmTint = p < 0.18 ? s.sun : 0;
       for (var c = 0; c < cloudCount; c++) {
         var cl = CLOUDS[c];
-        var cx = (((cl.x - p * 0.35 + time * 0.000015 * (1 + c % 2)) % 1.25) + 1.25) % 1.25 - 0.12;
-        var px = cx * w;
-        var py = cl.y * h;
-        var puffs = [
-          [px, py, cl.w * 0.42, 18],
-          [px - cl.w * 0.24, py + 5, cl.w * 0.26, 14],
-          [px + cl.w * 0.26, py + 6, cl.w * 0.28, 13]
-        ];
-        for (var k = 0; k < puffs.length; k++) {
-          skyCtx.beginPath();
-          skyCtx.ellipse(puffs[k][0], puffs[k][1], puffs[k][2], puffs[k][3], 0, 0, Math.PI * 2);
-          skyCtx.fill();
-        }
+        var cx = (((cl.x - p * 0.35 + time * 0.000014 * (1 + (c % 2) * 0.6)) % 1.26) + 1.26) % 1.26 - 0.13;
+        drawEditorialCloud(skyCtx, cx * w, cl.y * h, cl.w, cl.h, s.clouds, warmTint);
       }
     }
   }
@@ -388,10 +438,10 @@
     if (parallaxFore)  parallaxFore.style.transform  = 'translate3d(' + (halfLogW - camX * 1.14).toFixed(2) + 'px,' + (-camY).toFixed(2) + 'px,0)';
     if (parallaxFar)   parallaxFar.style.transform   = 'translate3d(' + (halfLogW - camX * 0.28).toFixed(2) + 'px,' + (-camY * 0.55).toFixed(2) + 'px,0)';
 
-    // Smart character position at Prologue (desktop center gap) & Finale (desktop left launchpad, mobile centered)
+    // Smart character position at Prologue (desktop center gap left of Cairo Tower) & Finale (desktop left launchpad, mobile centered)
     if (!isMobile && pt.x < 750) {
       var introT = clamp(pt.x / 750, 0, 1);
-      heroX = lerp(272, pt.x, smoothstep(introT));
+      heroX = lerp(248, pt.x, smoothstep(introT));
     } else if (!isMobile && pt.x > 22600) {
       var finT = clamp((pt.x - 22600) / 1100, 0, 1);
       heroX = lerp(pt.x, 23240, smoothstep(finT));
@@ -409,8 +459,8 @@
       }
       var isMoving = Math.abs(targetProgress - currentProgress) > 0.00025;
       heroEl.classList.toggle('is-moving', isMoving);
-      if (dx < -0.5) heroEl.classList.add('face-left');
-      else if (dx > 0.5) heroEl.classList.remove('face-left');
+      if (pt.x <= 2 || dx > 0.5) heroEl.classList.remove('face-left');
+      else if (dx < -0.5) heroEl.classList.add('face-left');
       var lean = pt.mode === 'jetpack' || pt.mode === 'space' ? clamp(dx * 0.28, -10, 10) : 0;
       heroEl.style.transform = 'translate3d(' + heroX.toFixed(1) + 'px,' + heroY.toFixed(1) + 'px,0) rotate(' + lean.toFixed(1) + 'deg)';
     }
