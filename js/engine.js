@@ -99,9 +99,9 @@
   var SKY_STOPS = [
     { p: 0.00, top: [22, 54, 99],   mid: [72, 134, 188], bot: [248, 198, 138], stars: 0.0, clouds: 0.88, sun: 0.90, aurora: 0.0 },
     { p: 0.12, top: [19, 98, 168],  mid: [91, 177, 228], bot: [232, 241, 248], stars: 0.0, clouds: 0.92, sun: 0.95, aurora: 0.0 },
-    { p: 0.23, top: [24, 20, 68],   mid: [98, 34, 128],  bot: [251, 113, 133], stars: 0.35, clouds: 0.22, sun: 0.30, aurora: 0.0 },
+    { p: 0.23, top: [19, 20, 56],   mid: [74, 37, 108],  bot: [236, 114, 126], stars: 0.40, clouds: 0.22, sun: 0.25, aurora: 0.0 },
     { p: 0.32, top: [5, 8, 20],     mid: [11, 18, 36],   bot: [17, 24, 39],    stars: 0.0, clouds: 0.00, sun: 0.00, aurora: 0.0 },
-    { p: 0.45, top: [3, 105, 161],  mid: [56, 189, 248], bot: [224, 242, 254], stars: 0.0, clouds: 0.90, sun: 0.95, aurora: 0.0 },
+    { p: 0.45, top: [8, 92, 152],   mid: [56, 168, 232], bot: [224, 242, 254], stars: 0.0, clouds: 0.90, sun: 0.95, aurora: 0.0 },
     { p: 0.66, top: [7, 11, 20],    mid: [15, 23, 42],   bot: [30, 41, 59],    stars: 0.15, clouds: 0.00, sun: 0.00, aurora: 0.0 },
     { p: 0.85, top: [3, 5, 16],     mid: [12, 18, 44],   bot: [30, 27, 75],    stars: 1.0, clouds: 0.00, sun: 0.00, aurora: 0.8 },
     { p: 1.00, top: [6, 14, 34],    mid: [16, 39, 74],   bot: [42, 67, 101],   stars: 0.85, clouds: 0.00, sun: 0.00, aurora: 0.7 }

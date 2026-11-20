@@ -199,51 +199,149 @@
       '</svg>'
     );
 
-    // 2. Daylight Layered Mountains (Zone 1 Highway, camX = 1850..5850 -> pxFar 518..1638; kept < 1580 so clear before NYC)
+    // 2. Editorial 3-Tier Daylight Mountains (Zone 1 Highway, camX = 1850..5850 -> pxFar 518..1638; < 1580 so clear before NYC)
     html.push(
-      '<svg class="w-node" style="left:410px;top:195px;width:1160px;height:535px" viewBox="0 0 1160 535">' +
-        '<defs><linearGradient id="mtnFade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0284c7" stop-opacity=".18"/><stop offset=".2" stop-color="#0284c7" stop-opacity=".30"/><stop offset=".85" stop-color="#0369a1" stop-opacity=".24"/><stop offset="1" stop-color="#0369a1" stop-opacity="0"/></linearGradient></defs>' +
-        '<path d="M0 500 L150 285 L310 420 L500 225 L700 410 L890 255 L1050 410 L1160 510 V535 H0 Z" fill="url(#mtnFade)"/>' +
-        '<path d="M20 515 Q280 340 540 430 T1120 420 V535 H20 Z" fill="#0369a1" opacity=".18"/>' +
-      '</svg>'
-    );
-
-    // 3. New York Twilight Empire State & Chrysler Silhouettes (Zone 2A, camX = 5850..7200 -> pxFar 1638..2016; < 2180 so never leaks into Launch #1)
-    html.push(
-      '<svg class="w-node" style="left:1450px;top:145px;width:720px;height:585px" viewBox="0 0 720 585">' +
-        '<path d="M0 585 V430 H55 V320 H105 V430 H155 V255 H205 V430 H245 V165 L268 72 L291 165 V430 H345 V320 H400 V430 H448 V195 L470 105 L492 195 V430 H555 V330 H615 V430 H665 V355 H720 V585 Z" fill="#1e1b4b" opacity=".88"/>' +
-      '</svg>'
-    );
-
-    // 4. UAE Burj Khalifa, Museum of the Future & Riyadh Kingdom Centre (Zone 3B, camX = 12800 -> pxFar 3584)
-    html.push(
-      '<svg class="w-node" style="left:' + (pxFar(12800) - 960) + 'px;top:115px;width:1920px;height:525px" viewBox="0 0 1920 525">' +
-        '<g fill="#075985" opacity=".50">' +
-          '<rect x="160" y="340" width="58" height="185"/><rect x="236" y="280" width="52" height="245"/>' +
-          '<path d="M360 525 V295 H374 V205 H384 V120 H391 V24 L398 120 H408 V205 H418 V295 H432 V525 Z"/>' +
-          '<ellipse cx="590" cy="440" rx="64" ry="80"/><ellipse cx="590" cy="440" rx="31" ry="42" fill="#38bdf8" opacity=".44"/>' +
-          '<rect x="760" y="325" width="54" height="200"/><rect x="832" y="265" width="58" height="260"/>' +
-          '<polygon points="1070,525 1110,190 1150,525"/>' +
-          '<circle cx="1110" cy="186" r="14" fill="#f59e0b"/>' +
-          '<path d="M1240 525 V178 H1284 V308 Q1320 358 1356 308 V178 H1400 V525 Z"/>' +
-          '<rect x="1278" y="208" width="84" height="14" rx="4" fill="#38bdf8"/>' +
-          '<rect x="1480" y="310" width="76" height="215"/><rect x="1580" y="265" width="68" height="260"/>' +
+      '<svg class="w-node" style="left:380px;top:195px;width:1200px;height:535px" viewBox="0 0 1200 535">' +
+        '<defs>' +
+          '<linearGradient id="mtnMaskG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".16" stop-color="#fff"/><stop offset=".80" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>' +
+          '<mask id="mtnEdgeMask"><rect x="0" y="0" width="1200" height="535" fill="url(#mtnMaskG)"/></mask>' +
+          '<linearGradient id="mtnMist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0f2fe" stop-opacity="0"/><stop offset="1" stop-color="#bae6fd" stop-opacity=".28"/></linearGradient>' +
+        '</defs>' +
+        '<g mask="url(#mtnEdgeMask)">' +
+          // Distant soft alpine ridge
+          '<path d="M0 500 L140 315 L290 410 L460 265 L640 390 L820 278 L1010 405 L1200 495 V535 H0 Z" fill="#38bdf8" opacity=".22"/>' +
+          // Dual-facet editorial geometric peaks (sunlit left vs shaded right + crisp snow caps)
+          '<polygon points="150,515 310,275 355,515" fill="#2563eb" opacity=".24"/>' +
+          '<polygon points="310,275 355,515 495,515" fill="#1e3a8a" opacity=".28"/>' +
+          '<polygon points="274,330 310,275 320,330" fill="#e0f2fe" opacity=".46"/>' +
+          '<polygon points="410,515 620,210 676,515" fill="#0284c7" opacity=".30"/>' +
+          '<polygon points="620,210 676,515 860,515" fill="#0c4a6e" opacity=".36"/>' +
+          '<polygon points="569,284 620,210 634,284" fill="#f0f9ff" opacity=".52"/>' +
+          '<polygon points="750,515 940,260 990,515" fill="#0ea5e9" opacity=".24"/>' +
+          '<polygon points="940,260 990,515 1160,515" fill="#075985" opacity=".32"/>' +
+          // Low foothills & valley atmospheric haze
+          '<path d="M0 515 Q260 395 580 455 T1200 445 V535 H0 Z" fill="#0369a1" opacity=".26"/>' +
+          '<rect x="0" y="385" width="1200" height="150" fill="url(#mtnMist)"/>' +
         '</g>' +
       '</svg>'
     );
 
-    // 5. AI Cosmos Neural Constellation Mesh (Zone 5B, camX = 21200)
+    // 3. New York Twilight Art Deco Manhattan Landmarks (One WTC, Empire State, Chrysler; cleanly past PlanIt & clear of Launch #1)
     html.push(
-      '<svg class="w-node" style="left:' + (pxFar(21200) - 1050) + 'px;top:-115px;width:2100px;height:620px" viewBox="0 0 2100 620">' +
+      '<svg class="w-node" style="left:1700px;top:145px;width:620px;height:585px" viewBox="0 0 620 585">' +
+        '<defs>' +
+          '<linearGradient id="nycFarFade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".24" stop-color="#fff"/><stop offset=".82" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>' +
+          '<mask id="nycFarMask"><rect x="0" y="0" width="620" height="585" fill="url(#nycFarFade)"/></mask>' +
+        '</defs>' +
+        '<g mask="url(#nycFarMask)">' +
+          // Soft distant Midtown/Lower Manhattan silhouettes
+          '<path d="M50 585 V430 H94 V350 H136 V430 H235 V335 H282 V430 H372 V315 H415 V430 H495 V360 H570 V585 Z" fill="#1e1b4b" opacity=".76"/>' +
+          // One World Trade Center chamfered glass tower (x = 178)
+          '<polygon points="154,585 162,210 178,195 194,210 202,585" fill="#1e1b4b"/>' +
+          '<polygon points="154,585 162,210 178,585" fill="#312e81" opacity=".78"/>' +
+          '<rect x="176.5" y="128" width="3" height="68" fill="#a5b4fc" opacity=".72"/>' +
+          '<circle cx="178" cy="126" r="2.2" fill="#f43f5e"/>' +
+          // Empire State Building (x = 316)
+          '<g fill="#1e1b4b">' +
+            '<rect x="284" y="310" width="64" height="275"/><rect x="294" y="218" width="44" height="92"/>' +
+            '<rect x="304" y="176" width="24" height="42"/><rect x="310" y="150" width="12" height="26"/>' +
+            '<rect x="314.5" y="96" width="3" height="54" fill="#c7d2fe" opacity=".82"/>' +
+          '</g>' +
+          '<rect x="294" y="218" width="12" height="92" fill="#3730a3" opacity=".55"/>' +
+          '<rect x="307" y="178" width="18" height="4" rx="1" fill="#fde68a" opacity=".55"/>' +
+          '<rect x="311" y="154" width="10" height="4" rx="1" fill="#f43f5e" opacity=".7"/>' +
+          // Chrysler Building iconic terraced sunburst crown (x = 448)
+          '<g fill="#1e1b4b">' +
+            '<rect x="422" y="280" width="52" height="305"/><rect x="430" y="220" width="36" height="60"/>' +
+            '<path d="M430 220 Q448 182 466 220 Z"/><path d="M436 196 Q448 164 460 196 Z"/>' +
+            '<polygon points="443,172 448,118 453,172" fill="#c7d2fe" opacity=".78"/>' +
+          '</g>' +
+          '<path d="M434 218 Q448 192 462 218" stroke="#fde68a" stroke-opacity=".45" stroke-width="1.4" fill="none"/>' +
+        '</g>' +
+      '</svg>'
+    );
+
+    // 4. UAE Burj Khalifa, Museum of the Future & Riyadh Kingdom Centre + Al Faisaliah (starts >= 2740px so zero peek in 1920w NYC)
+    html.push(
+      '<svg class="w-node" style="left:2740px;top:95px;width:2150px;height:545px" viewBox="0 0 2150 545">' +
+        '<defs>' +
+          '<linearGradient id="gulfSkylineMaskG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".10" stop-color="#fff"/><stop offset=".90" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>' +
+          '<mask id="gulfSkylineMask"><rect x="0" y="0" width="2150" height="545" fill="url(#gulfSkylineMaskG)"/></mask>' +
+        '</defs>' +
+        '<g mask="url(#gulfSkylineMask)">' +
+          // Distant Dubai Marina & Sheikh Zayed Road clusters (x = 200..940)
+          '<g fill="#0c4a6e" opacity=".46">' +
+            '<rect x="200" y="355" width="48" height="190"/><polygon points="264,545 264,295 308,325 308,545"/>' +
+            '<polygon points="328,545 328,270 368,242 368,545"/><rect x="562" y="340" width="52" height="205"/>' +
+            '<rect x="810" y="325" width="54" height="220"/><polygon points="880,545 880,268 928,295 928,545"/>' +
+          '</g>' +
+          // BURJ KHALIFA sculpted 7-tier spiraled setbacks + sunlit glass spine (x = 468 -> 3208)
+          '<g>' +
+            '<rect x="430" y="425" width="76" height="120" fill="#075985"/>' +
+            '<rect x="438" y="340" width="60" height="85" fill="#0c4a6e"/>' +
+            '<rect x="445" y="265" width="46" height="75" fill="#075985"/>' +
+            '<rect x="451" y="200" width="34" height="65" fill="#0c4a6e"/>' +
+            '<rect x="456" y="146" width="24" height="54" fill="#075985"/>' +
+            '<rect x="461" y="100" width="14" height="46" fill="#0c4a6e"/>' +
+            '<rect x="464.5" y="62" width="7" height="38" fill="#0ea5e9" opacity=".68"/>' +
+            '<rect x="467" y="16" width="2" height="48" fill="#e0f2fe" opacity=".82"/>' +
+            '<rect x="430" y="425" width="10" height="120" fill="#38bdf8" opacity=".24"/>' +
+            '<rect x="438" y="340" width="8" height="85" fill="#38bdf8" opacity=".28"/>' +
+            '<rect x="445" y="265" width="6" height="75" fill="#38bdf8" opacity=".32"/>' +
+          '</g>' +
+          // MUSEUM OF THE FUTURE asymmetric metallic torus with oval void cutout (x = 685)
+          '<g>' +
+            '<rect x="605" y="510" width="160" height="35" rx="6" fill="#075985" opacity=".7"/>' +
+            '<path fill-rule="evenodd" d="M685 366 C738 366 764 405 758 456 C752 505 714 522 682 522 C640 522 614 486 620 434 C625 390 652 366 685 366 Z M686 406 C662 406 650 422 648 446 C646 472 662 486 684 486 C708 486 724 470 724 446 C724 420 708 406 686 406 Z" fill="#0c4a6e" opacity=".78"/>' +
+            '<path d="M632 426 Q675 384 735 414 M636 472 Q685 508 740 472" stroke="#7dd3fc" stroke-opacity=".46" stroke-width="2" fill="none"/>' +
+          '</g>' +
+          // RIYADH AL FAISALIAH TOWER + GOLDEN ORB (x = 1235) & KINGDOM CENTRE SKYBRIDGE (x = 1490)
+          '<g fill="#0c4a6e" opacity=".62">' +
+            '<polygon points="1182,545 1228,202 1242,202 1288,545"/>' +
+            '<polygon points="1204,545 1232,202 1238,202 1266,545" fill="#075985"/>' +
+            '<circle cx="1235" cy="244" r="17" fill="#fbbf24" opacity=".92"/><circle cx="1231" cy="239" r="6" fill="#fef08a" opacity=".8"/>' +
+            '<rect x="1233.5" y="138" width="3" height="64" fill="#bae6fd" opacity=".82"/>' +
+            // KINGDOM CENTRE parabolic tower with inverted-catenary sky cutout & skybridge
+            '<path fill-rule="evenodd" d="M1426 545 L1434 166 H1462 L1466 292 Q1492 365 1518 292 L1522 166 H1550 L1558 545 Z M1468 184 L1516 184 L1512 292 Q1492 332 1472 292 Z" fill="#075985"/>' +
+            '<rect x="1450" y="176" width="84" height="10" rx="3" fill="#38bdf8" opacity=".85"/>' +
+            // KAFD faceted crystalline towers right (x = 1650..1950)
+            '<polygon points="1650,545 1650,315 1694,270 1722,320 1722,545"/>' +
+            '<polygon points="1748,545 1748,248 1794,225 1818,275 1818,545" fill="#075985"/>' +
+            '<rect x="1845" y="300" width="66" height="245"/>' +
+          '</g>' +
+        '</g>' +
+      '</svg>'
+    );
+
+    // 5. AI Cosmos Sweeping Geometric Nebula, Ringed Exoplanet & Neural Constellation (1920w safe, Zone 5B & Finale)
+    html.push(
+      '<svg class="w-node" style="left:4450px;top:-135px;width:3200px;height:660px" viewBox="0 0 3200 660">' +
+        '<defs>' +
+          '<linearGradient id="nebulaA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#312e81" stop-opacity=".28"/><stop offset=".5" stop-color="#0284c7" stop-opacity=".18"/><stop offset="1" stop-color="#0f172a" stop-opacity="0"/></linearGradient>' +
+        '</defs>' +
+        // Editorial nebula cloud ribbons
+        '<path d="M120 340 Q620 150 1160 280 T2240 220 T3080 310 V540 Q2420 420 1760 470 T620 430 Z" fill="url(#nebulaA)"/>' +
+        '<path d="M360 190 Q980 65 1540 215 T2840 165 V300 Q2040 245 1420 295 T360 275 Z" fill="#38bdf8" opacity=".06"/>' +
+        // Stylized two-tone ringed exoplanet peeking softly far left
+        '<g transform="translate(880,195)" opacity=".62">' +
+          '<ellipse cx="0" cy="4" rx="82" ry="16" transform="rotate(-14)" fill="none" stroke="#38bdf8" stroke-opacity=".38" stroke-width="5"/>' +
+          '<circle cx="0" cy="0" r="34" fill="#1e3a8a"/>' +
+          '<path d="M-24 -24 A34 34 0 0 1 24 24 A28 28 0 0 0 -24 -24 Z" fill="#38bdf8" opacity=".32"/>' +
+          '<path d="M-78 16 A82 16 -14 0 0 78 -8" fill="none" stroke="#bae6fd" stroke-opacity=".55" stroke-width="3.5"/>' +
+        '</g>' +
+        // Multi-tier neural constellation mesh & glowing node rings
         '<g stroke="#38bdf8" stroke-opacity=".28" stroke-width="1.6" fill="none">' +
-          '<path d="M120 140 L370 80 L640 190 L940 90 L1260 170 L1580 75 L1920 155"/>' +
-          '<path d="M240 320 L510 250 L800 340 L1110 220 L1440 315 L1760 235"/>' +
-          '<path d="M370 80 L510 250 M640 190 L510 250 M940 90 L1110 220 M1260 170 L1440 315"/>' +
+          '<path d="M420 180 L670 110 L960 210 L1270 100 L1610 185 L1960 95 L2340 175 L2720 115"/>' +
+          '<path d="M540 340 L810 270 L1120 355 L1440 245 L1780 330 L2140 250 L2520 325"/>' +
+          '<path d="M670 110 L810 270 M960 210 L810 270 M1270 100 L1440 245 M1610 185 L1780 330 M1960 95 L2140 250 M2340 175 L2520 325"/>' +
         '</g>' +
-        '<g fill="#38bdf8" opacity=".68">' +
-          '<circle cx="120" cy="140" r="4.5"/><circle cx="370" cy="80" r="5.5"/><circle cx="640" cy="190" r="4"/>' +
-          '<circle cx="940" cy="90" r="6"/><circle cx="1260" cy="170" r="4.5"/><circle cx="1580" cy="75" r="5.5"/>' +
-          '<circle cx="510" cy="250" r="4.5"/><circle cx="1110" cy="220" r="6"/><circle cx="1440" cy="315" r="4.5"/>' +
+        '<g>' +
+          '<circle cx="670" cy="110" r="11" fill="#38bdf8" opacity=".16"/><circle cx="670" cy="110" r="4.5" fill="#7dd3fc"/>' +
+          '<circle cx="1270" cy="100" r="12" fill="#f59e0b" opacity=".18"/><circle cx="1270" cy="100" r="5" fill="#fde68a"/>' +
+          '<circle cx="1610" cy="185" r="10" fill="#38bdf8" opacity=".16"/><circle cx="1610" cy="185" r="4" fill="#7dd3fc"/>' +
+          '<circle cx="1960" cy="95" r="12" fill="#38bdf8" opacity=".18"/><circle cx="1960" cy="95" r="5" fill="#bae6fd"/>' +
+          '<circle cx="1440" cy="245" r="11" fill="#34d399" opacity=".18"/><circle cx="1440" cy="245" r="4.5" fill="#6ee7b7"/>' +
+          '<circle cx="2340" cy="175" r="10" fill="#38bdf8" opacity=".16"/><circle cx="2340" cy="175" r="4" fill="#7dd3fc"/>' +
         '</g>' +
       '</svg>'
     );
@@ -304,9 +402,10 @@
         '<defs>' +
           '<clipPath id="cairoTowerClip"><path d="M1801 188 Q1804 278 1796 368 H1820 Q1812 278 1815 188 Z"/></clipPath>' +
           '<linearGradient id="nileGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#154c79"/><stop offset=".52" stop-color="#1d6f9e"/><stop offset="1" stop-color="#2888b3"/></linearGradient>' +
-          '<linearGradient id="nileFadeG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset=".80" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>' +
-          '<mask id="nileRightMask"><rect x="0" y="366" width="4200" height="124" fill="url(#nileFadeG)"/></mask>' +
-          '<linearGradient id="bankGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#224a42"/><stop offset=".78" stop-color="#316655"/><stop offset="1" stop-color="#316655" stop-opacity="0"/></linearGradient>' +
+          '<linearGradient id="nileFadeG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset=".78" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>' +
+          '<mask id="nileRightMask"><rect x="0" y="366" width="4150" height="124" fill="url(#nileFadeG)"/></mask>' +
+          '<linearGradient id="bankGrad" gradientUnits="userSpaceOnUse" x1="2800" y1="0" x2="3920" y2="0"><stop offset="0" stop-color="#224a42" stop-opacity="1"/><stop offset="1" stop-color="#316655" stop-opacity="0"/></linearGradient>' +
+          '<linearGradient id="frontBankGrad" gradientUnits="userSpaceOnUse" x1="2800" y1="0" x2="3920" y2="0"><stop offset="0" stop-color="#316655" stop-opacity=".86"/><stop offset="1" stop-color="#316655" stop-opacity="0"/></linearGradient>' +
         '</defs>' +
 
         // East Bank Zamalek & Downtown Cairo skyline band (x = 1620..2150 -> world +120..+650, clear of Giza Pyramids!)
@@ -367,9 +466,9 @@
           '</g>' +
         '</g>' +
 
-        // Organic Curved Nile Riverbanks across 0..4200 (zero straight horizontal ruler strip!)
-        '<path d="M0 354 Q340 342 680 356 T1360 348 T2060 358 T2760 349 T3460 358 T4200 368 H0 Z" fill="url(#bankGrad)"/>' +
-        '<path d="M0 364 Q360 354 740 365 T1520 360 T2320 366 T3120 360 Q3660 365 4200 370 V374 H0 Z" fill="#316655" opacity=".78"/>' +
+        // Organic Curved Nile Riverbanks fading smoothly before ICT Misr / PlanIt
+        '<path d="M0 354 Q340 342 680 356 T1360 348 T2060 358 T2760 349 T3460 358 L4120 368 H0 Z" fill="url(#bankGrad)"/>' +
+        '<path d="M0 364 Q360 354 740 365 T1520 360 T2320 366 T3120 360 L4120 370 V374 H0 Z" fill="url(#frontBankGrad)"/>' +
 
         // THE FAMOUS EGYPTIAN NILE RIVER (full-bleed from far left x=0 and cleanly masked by x=4200)
         '<rect x="0" y="366" width="4200" height="124" fill="url(#nileGrad)" mask="url(#nileRightMask)"/>' +
@@ -402,82 +501,356 @@
         feluccaSvg(1585, 422, 0.94, true) +
         feluccaSvg(2545, 418, 0.90, false) +
 
-        // Editorial Steel PlanIt Construction Crane (-1500 + 4280 = +2780 behind PlanIt)
-        '<g transform="translate(4280,95)" stroke="#f59e0b" stroke-width="5" fill="none">' +
-          '<rect x="44" y="58" width="26" height="275" stroke="#d97706"/>' +
-          '<path d="M-85 58 H270 L44 10 Z" stroke-linejoin="round" fill="rgba(245,158,11,.16)"/>' +
-          '<rect x="-78" y="42" width="44" height="22" fill="#334155" stroke="none"/>' +
-          '<g transform="translate(198,58)"><g class="crane-swing">' +
-            '<line x1="0" y1="0" x2="0" y2="112" stroke="#cbd5e1" stroke-width="3"/>' +
-            '<rect x="-18" y="112" width="36" height="26" rx="4" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/>' +
+        // Editorial Steel PlanIt Construction Crane + Under-Construction Skeletal Frame (-1500 + 4280 = +2780 behind PlanIt)
+        '<g transform="translate(4255,92)">' +
+          // Skeletal under-construction commercial frame (two-tone editorial steel + safety strips)
+          '<g transform="translate(-145,168)">' +
+            '<rect x="0" y="0" width="166" height="170" fill="#0f172a" fill-opacity=".35"/>' +
+            '<rect x="0" y="0" width="8" height="170" fill="#475569"/>' +
+            '<rect x="54" y="0" width="7" height="170" fill="#334155"/>' +
+            '<rect x="108" y="0" width="7" height="170" fill="#475569"/>' +
+            '<rect x="158" y="0" width="8" height="170" fill="#334155"/>' +
+            '<rect x="-4" y="0" width="174" height="8" rx="2" fill="#64748b"/>' +
+            '<rect x="-4" y="54" width="174" height="8" rx="2" fill="#475569"/>' +
+            '<rect x="-4" y="108" width="174" height="8" rx="2" fill="#475569"/>' +
+            '<rect x="-4" y="162" width="174" height="10" rx="2" fill="#1e293b"/>' +
+            // Floor glass panels on lower two bays
+            '<rect x="10" y="66" width="40" height="38" rx="2" fill="#38bdf8" fill-opacity=".24"/>' +
+            '<rect x="64" y="66" width="40" height="38" rx="2" fill="#38bdf8" fill-opacity=".18"/>' +
+            '<rect x="10" y="120" width="40" height="38" rx="2" fill="#7dd3fc" fill-opacity=".32"/>' +
+            '<rect x="64" y="120" width="40" height="38" rx="2" fill="#38bdf8" fill-opacity=".28"/>' +
+            '<rect x="118" y="120" width="36" height="38" rx="2" fill="#f59e0b" fill-opacity=".26"/>' +
+            // Cross bracing and safety guardrail band
+            '<path d="M8 8 L54 54 M54 8 L8 54 M108 54 L158 108" stroke="#64748b" stroke-width="2.2" opacity=".75"/>' +
+            '<rect x="0" y="45" width="166" height="5" fill="#f59e0b" opacity=".82"/>' +
+          '</g>' +
+          // Pedestal base & cross-braced lattice crane mast
+          '<rect x="28" y="322" width="58" height="18" rx="3" fill="#1e293b"/>' +
+          '<rect x="40" y="64" width="34" height="260" fill="#d97706" fill-opacity=".12"/>' +
+          '<rect x="40" y="64" width="5" height="260" fill="#f59e0b"/>' +
+          '<rect x="69" y="64" width="5" height="260" fill="#b45309"/>' +
+          '<path d="M44 74 H70 M44 114 H70 M44 154 H70 M44 194 H70 M44 234 H70 M44 274 H70 M44 314 H70" stroke="#f59e0b" stroke-width="2.5"/>' +
+          '<path d="M44 74 L70 114 L44 154 L70 194 L44 234 L70 274 L44 314" stroke="#f59e0b" stroke-width="2.2" fill="none"/>' +
+          '<path d="M70 74 L44 114 L70 154 L44 194 L70 234 L44 274 L70 314" stroke="#b45309" stroke-width="2.2" fill="none"/>' +
+          // Slewing ring & enclosed glass operator cabin
+          '<rect x="35" y="56" width="44" height="10" rx="3" fill="#334155"/>' +
+          '<path d="M74 36 H94 L98 62 H74 Z" fill="#1e293b"/>' +
+          '<polygon points="78,40 91,40 93,56 78,56" fill="#7dd3fc"/>' +
+          // Top apex cathead + horizontal truss jib + tension stays
+          '<polygon points="44,58 57,10 70,58" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linejoin="round"/>' +
+          '<line x1="57" y1="12" x2="-92" y2="54" stroke="#cbd5e1" stroke-width="2.5"/>' +
+          '<line x1="57" y1="12" x2="262" y2="54" stroke="#cbd5e1" stroke-width="2.5"/>' +
+          '<rect x="-102" y="52" width="376" height="16" fill="#f59e0b" fill-opacity=".2"/>' +
+          '<line x1="-102" y1="52" x2="274" y2="52" stroke="#f59e0b" stroke-width="4"/>' +
+          '<line x1="-102" y1="68" x2="274" y2="68" stroke="#d97706" stroke-width="4"/>' +
+          '<path d="M-92 68 L-70 52 L-48 68 L-26 52 L-4 68 L18 52 M88 52 L112 68 L136 52 L160 68 L184 52 L208 68 L232 52 L256 68" stroke="#f59e0b" stroke-width="2.4" fill="none"/>' +
+          // Counterweight concrete blocks
+          '<rect x="-98" y="38" width="24" height="34" rx="2" fill="#334155"/>' +
+          '<rect x="-71" y="42" width="20" height="30" rx="2" fill="#475569"/>' +
+          '<circle cx="272" cy="49" r="3.5" fill="#ef4444" class="andon-red"/>' +
+          // Moving trolley + swinging modular steel I-beam unit
+          '<g transform="translate(206,66)"><g class="crane-swing">' +
+            '<rect x="-14" y="0" width="28" height="8" rx="3" fill="#334155"/>' +
+            '<line x1="-6" y1="8" x2="-6" y2="108" stroke="#cbd5e1" stroke-width="2.2"/>' +
+            '<line x1="6" y1="8" x2="6" y2="108" stroke="#94a3b8" stroke-width="2.2"/>' +
+            '<rect x="-11" y="106" width="22" height="10" rx="3" fill="#f59e0b"/>' +
+            '<path d="M0 116 L-26 130 M0 116 L26 130" stroke="#94a3b8" stroke-width="2"/>' +
+            '<rect x="-34" y="130" width="68" height="10" rx="2" fill="#0284c7"/>' +
+            '<rect x="-26" y="140" width="52" height="12" fill="#0369a1"/>' +
+            '<rect x="-34" y="152" width="68" height="10" rx="2" fill="#38bdf8"/>' +
           '</g></g>' +
         '</g>' +
       '</svg>'
     );
 
-    // 2. NYC Dusk Midground Skyscrapers + Brooklyn Bridge Cables (starts cleanly >= 3520 so never leaks into daytime PlanIt)
+    // 2. NYC Dusk Midground Skyscrapers + Neo-Gothic Brooklyn Bridge (left: 3320px, ends cleanly at 4600 before Gulf)
     html.push(
-      '<svg class="w-node" style="left:3520px;top:195px;width:1080px;height:525px" viewBox="0 0 1080 525">' +
-        '<g stroke="#f43f5e" stroke-opacity=".35" stroke-width="2" fill="none">' +
-          '<path d="M680 525 V230 M910 525 V230 M560 390 Q680 230 800 390 Q910 230 1030 390"/>' +
-          '<line x1="680" y1="230" x2="580" y2="410"/><line x1="680" y1="230" x2="780" y2="410"/>' +
-          '<line x1="910" y1="230" x2="810" y2="410"/><line x1="910" y1="230" x2="1010" y2="410"/>' +
-        '</g>' +
-        '<g fill="#1e1b4b" opacity=".95">' +
-          '<rect x="30" y="210" width="85" height="315"/><rect x="140" y="110" width="105" height="415"/>' +
-          '<rect x="275" y="185" width="90" height="340"/><rect x="395" y="75" width="118" height="450"/>' +
-          '<rect x="540" y="155" width="95" height="370"/><rect x="665" y="205" width="95" height="320"/>' +
-        '</g>' +
-        '<g fill="#fbbf24" opacity=".68">' +
-          '<rect x="52" y="240" width="12" height="14"/><rect x="78" y="240" width="12" height="14"/>' +
-          '<rect x="165" y="145" width="14" height="16"/><rect x="193" y="145" width="14" height="16"/><rect x="193" y="182" width="14" height="16"/>' +
-          '<rect x="422" y="112" width="16" height="18"/><rect x="454" y="112" width="16" height="18"/><rect x="422" y="152" width="16" height="18"/>' +
-          '<rect x="566" y="185" width="14" height="14"/><rect x="690" y="235" width="14" height="16"/>' +
+      '<svg class="w-node" style="left:3320px;top:195px;width:1280px;height:525px" viewBox="0 0 1280 525">' +
+        '<defs>' +
+          '<linearGradient id="nycMidFadeG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="260" y2="0"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>' +
+          '<mask id="nycMidMask"><rect x="0" y="0" width="260" height="525" fill="url(#nycMidFadeG)"/><rect x="260" y="0" width="1020" height="525" fill="#fff"/></mask>' +
+          '<linearGradient id="bridgeStoneLit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2e8f0"/><stop offset="1" stop-color="#94a3b8"/></linearGradient>' +
+          '<linearGradient id="bridgeStoneShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#94a3b8"/><stop offset="1" stop-color="#475569"/></linearGradient>' +
+        '</defs>' +
+        '<g mask="url(#nycMidMask)">' +
+          // Distant dusk skyline layer for atmospheric depth behind mid-rise blocks
+          '<g fill="#312e81" opacity=".58">' +
+            '<rect x="70" y="210" width="68" height="315"/><rect x="155" y="135" width="76" height="390"/>' +
+            '<rect x="255" y="175" width="72" height="350"/><rect x="355" y="95" width="82" height="430"/>' +
+            '<rect x="465" y="160" width="74" height="365"/><rect x="570" y="120" width="84" height="405"/>' +
+            '<rect x="685" y="195" width="72" height="330"/>' +
+          '</g>' +
+          // Two-tone flat-vector NYC skyscrapers with setbacks, penthouses & rooftop water towers
+          // Building A (left transition block)
+          '<g transform="translate(150,215)">' +
+            '<rect x="0" y="24" width="66" height="286" fill="#1e1b4b"/><rect x="66" y="24" width="24" height="286" fill="#0f172a"/>' +
+            '<rect x="14" y="0" width="38" height="24" fill="#312e81"/><rect x="52" y="0" width="14" height="24" fill="#1e1b4b"/>' +
+            '<g fill="#fbbf24" opacity=".78"><rect x="10" y="42" width="10" height="12" rx="1"/><rect x="28" y="42" width="10" height="12" rx="1"/><rect x="46" y="42" width="10" height="12" rx="1"/><rect x="10" y="72" width="10" height="12" rx="1"/><rect x="46" y="72" width="10" height="12" rx="1"/><rect x="28" y="102" width="10" height="12" rx="1"/></g>' +
+            '<g fill="#38bdf8" opacity=".48"><rect x="28" y="72" width="10" height="12" rx="1"/><rect x="10" y="102" width="10" height="12" rx="1"/><rect x="46" y="102" width="10" height="12" rx="1"/></g>' +
+          '</g>' +
+          // Building B (Stepped masonry tower + rooftop water tower)
+          '<g transform="translate(262,126)">' +
+            '<rect x="0" y="46" width="84" height="353" fill="#1e293b"/><rect x="84" y="46" width="28" height="353" fill="#0f172a"/>' +
+            '<rect x="12" y="16" width="60" height="30" fill="#334155"/><rect x="72" y="16" width="18" height="30" fill="#1e293b"/>' +
+            // Classic NYC cedar water tower on steel legs
+            '<line x1="22" y1="16" x2="26" y2="-10" stroke="#475569" stroke-width="2.2"/><line x1="44" y1="16" x2="40" y2="-10" stroke="#475569" stroke-width="2.2"/>' +
+            '<rect x="23" y="-26" width="20" height="18" rx="2" fill="#9a3412"/><rect x="36" y="-26" width="7" height="18" fill="#7c2d12"/>' +
+            '<polygon points="21,-26 33,-36 45,-26" fill="#475569"/>' +
+            '<g fill="#fde68a" opacity=".76"><rect x="12" y="64" width="14" height="14" rx="1"/><rect x="35" y="64" width="14" height="14" rx="1"/><rect x="58" y="64" width="14" height="14" rx="1"/><rect x="12" y="96" width="14" height="14" rx="1"/><rect x="58" y="96" width="14" height="14" rx="1"/><rect x="35" y="128" width="14" height="14" rx="1"/></g>' +
+            '<g fill="#7dd3fc" opacity=".45"><rect x="35" y="96" width="14" height="14" rx="1"/><rect x="12" y="128" width="14" height="14" rx="1"/><rect x="58" y="128" width="14" height="14" rx="1"/></g>' +
+          '</g>' +
+          // Building C (Sleek FinTech glass monolith with cyan Crown band)
+          '<g transform="translate(394,88)">' +
+            '<rect x="0" y="34" width="88" height="403" fill="#172554"/><rect x="88" y="34" width="32" height="403" fill="#0b1332"/>' +
+            '<rect x="18" y="8" width="54" height="26" fill="#1e3a8a"/><rect x="72" y="8" width="20" height="26" fill="#172554"/>' +
+            '<line x1="45" y1="8" x2="45" y2="-28" stroke="#cbd5e1" stroke-width="2.5"/><circle cx="45" cy="-28" r="3" fill="#f43f5e" class="andon-red"/>' +
+            '<rect x="0" y="34" width="88" height="4" fill="#38bdf8" opacity=".82"/>' +
+            '<g fill="#38bdf8" opacity=".52"><rect x="12" y="54" width="64" height="6" rx="1"/><rect x="12" y="76" width="64" height="6" rx="1"/><rect x="12" y="98" width="42" height="6" rx="1"/><rect x="12" y="142" width="64" height="6" rx="1"/><rect x="12" y="186" width="48" height="6" rx="1"/></g>' +
+            '<g fill="#fbbf24" opacity=".78"><rect x="12" y="120" width="64" height="6" rx="1"/><rect x="12" y="164" width="64" height="6" rx="1"/></g>' +
+          '</g>' +
+          // Building D (DUMBO Loft Building + rooftop water tank)
+          '<g transform="translate(534,175)">' +
+            '<rect x="0" y="20" width="76" height="330" fill="#1e1b4b"/><rect x="76" y="20" width="26" height="330" fill="#0f172a"/>' +
+            '<line x1="50" y1="20" x2="54" y2="-4" stroke="#475569" stroke-width="2"/><rect x="48" y="-18" width="18" height="15" rx="2" fill="#9a3412"/><polygon points="46,-18 57,-27 68,-18" fill="#475569"/>' +
+            '<g fill="#fbbf24" opacity=".72"><rect x="12" y="40" width="12" height="14" rx="1"/><rect x="34" y="40" width="12" height="14" rx="1"/><rect x="54" y="40" width="12" height="14" rx="1"/><rect x="12" y="72" width="12" height="14" rx="1"/><rect x="54" y="72" width="12" height="14" rx="1"/></g>' +
+            '<g fill="#38bdf8" opacity=".42"><rect x="34" y="72" width="12" height="14" rx="1"/><rect x="12" y="104" width="12" height="14" rx="1"/><rect x="34" y="104" width="12" height="14" rx="1"/></g>' +
+          '</g>' +
+          // Neo-Gothic Brooklyn Bridge (twin limestone double-arch towers, catenary cables, diagonal stays, deck lights)
+          '<g transform="translate(650,95)">' +
+            // Catenary main suspension cables (back + coral dusk accent front)
+            '<path d="M-12 246 Q55 215 112 96 Q256 266 400 96 Q456 215 535 248" fill="none" stroke="#fb7185" stroke-width="4" opacity=".78"/>' +
+            '<path d="M-12 252 Q55 221 112 102 Q256 272 400 102 Q456 221 535 254" fill="none" stroke="#f43f5e" stroke-width="2.2" opacity=".48"/>' +
+            // Vertical suspenders & Roebling radial stay cables
+            '<g stroke="#fda4af" stroke-width="1.35" opacity=".48">' +
+              '<line x1="150" y1="158" x2="150" y2="305"/><line x1="185" y1="182" x2="185" y2="305"/><line x1="220" y1="196" x2="220" y2="305"/>' +
+              '<line x1="256" y1="200" x2="256" y2="305"/><line x1="292" y1="196" x2="292" y2="305"/><line x1="327" y1="182" x2="327" y2="305"/>' +
+              '<line x1="362" y1="158" x2="362" y2="305"/>' +
+              '<line x1="112" y1="98" x2="20" y2="305"/><line x1="112" y1="98" x2="55" y2="305"/><line x1="112" y1="98" x2="175" y2="305"/><line x1="112" y1="98" x2="235" y2="305"/>' +
+              '<line x1="400" y1="98" x2="275" y2="305"/><line x1="400" y1="98" x2="335" y2="305"/><line x1="400" y1="98" x2="455" y2="305"/><line x1="400" y1="98" x2="495" y2="305"/>' +
+            '</g>' +
+            // Roadway truss deck + warm deck lamps
+            '<rect x="-15" y="302" width="555" height="14" rx="2" fill="#1e293b"/>' +
+            '<rect x="-15" y="302" width="555" height="3.5" fill="#fb7185" opacity=".7"/>' +
+            '<g fill="#fde047" opacity=".88">' +
+              '<circle cx="40" cy="297" r="2.8"/><circle cx="165" cy="297" r="2.8"/><circle cx="215" cy="297" r="2.8"/>' +
+              '<circle cx="256" cy="297" r="2.8"/><circle cx="297" cy="297" r="2.8"/><circle cx="347" cy="297" r="2.8"/><circle cx="465" cy="297" r="2.8"/>' +
+            '</g>' +
+            // West Gothic Limestone Tower
+            '<g transform="translate(82,82)">' +
+              '<rect x="0" y="14" width="60" height="334" fill="url(#bridgeStoneLit)"/><rect x="46" y="14" width="14" height="334" fill="url(#bridgeStoneShade)"/>' +
+              '<rect x="-4" y="6" width="68" height="12" rx="2" fill="#cbd5e1"/><rect x="46" y="6" width="18" height="12" rx="2" fill="#64748b"/>' +
+              '<path d="M11 215 V86 Q19 56 27 86 V215 Z" fill="#1e1b4b"/>' +
+              '<path d="M33 215 V86 Q41 56 49 86 V215 Z" fill="#1e1b4b"/>' +
+              '<rect x="11" y="236" width="38" height="112" fill="#0f172a" opacity=".45"/>' +
+            '</g>' +
+            // East Gothic Limestone Tower
+            '<g transform="translate(370,82)">' +
+              '<rect x="0" y="14" width="60" height="334" fill="url(#bridgeStoneLit)"/><rect x="46" y="14" width="14" height="334" fill="url(#bridgeStoneShade)"/>' +
+              '<rect x="-4" y="6" width="68" height="12" rx="2" fill="#cbd5e1"/><rect x="46" y="6" width="18" height="12" rx="2" fill="#64748b"/>' +
+              '<path d="M11 215 V86 Q19 56 27 86 V215 Z" fill="#1e1b4b"/>' +
+              '<path d="M33 215 V86 Q41 56 49 86 V215 Z" fill="#1e1b4b"/>' +
+              '<rect x="11" y="236" width="38" height="112" fill="#0f172a" opacity=".45"/>' +
+            '</g>' +
+          '</g>' +
         '</g>' +
       '</svg>'
     );
 
-    // 3. Underground Vault Server Racks, LEDs & Database Cylinders (anchorX = 8800, Y = 1210)
+    // 3. Underground Server Vault: Steel Arches, Cable Tray, Pendant Cones, 4 DB Silos & 4 Server Racks (Y: 1185..1870)
     html.push(
-      '<svg class="w-node" style="left:' + (pxMid(8800) - 1350) + 'px;top:1185px;width:2700px;height:685px" viewBox="0 0 2700 685">' +
-        '<g stroke="#1e293b" stroke-width="20" fill="none">' +
-          '<path d="M160 685 V220 Q340 70 520 220 V685"/>' +
-          '<path d="M840 685 V220 Q1020 70 1200 220 V685"/>' +
-          '<path d="M1520 685 V220 Q1700 70 1880 220 V685"/>' +
-          '<path d="M2140 685 V220 Q2320 70 2500 220 V685"/>' +
+      '<svg class="w-node" style="left:3320px;top:1185px;width:3860px;height:685px" viewBox="0 0 3860 685">' +
+        '<defs>' +
+          '<linearGradient id="vaultBeamGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8" stop-opacity=".18"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></linearGradient>' +
+          '<linearGradient id="dbSiloGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f172a"/><stop offset=".35" stop-color="#1e293b"/><stop offset=".75" stop-color="#334155"/><stop offset="1" stop-color="#091020"/></linearGradient>' +
+          '<linearGradient id="rackGlowGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#060b16"/></linearGradient>' +
+        '</defs>' +
+        // 5 Reinforced Steel Tunnel Arch Ribs
+        '<g fill="none" stroke="#1e293b" stroke-width="24">' +
+          '<path d="M170 685 V215 Q375 52 580 215 V685"/>' +
+          '<path d="M970 685 V215 Q1175 52 1380 215 V685"/>' +
+          '<path d="M1770 685 V215 Q1975 52 2180 215 V685"/>' +
+          '<path d="M2570 685 V215 Q2775 52 2980 215 V685"/>' +
+          '<path d="M3310 685 V215 Q3505 52 3700 215 V685"/>' +
         '</g>' +
-        // Glowing server racks with blinking status LEDs
-        '<g fill="#091020" stroke="#0284c7" stroke-opacity=".45" stroke-width="2.5">' +
-          '<rect x="590" y="340" width="130" height="270" rx="12"/><rect x="1280" y="310" width="130" height="300" rx="12"/><rect x="1950" y="340" width="130" height="270" rx="12"/>' +
+        '<g fill="none" stroke="#38bdf8" stroke-opacity=".24" stroke-width="2">' +
+          '<path d="M182 685 V219 Q375 66 568 219 V685"/>' +
+          '<path d="M982 685 V219 Q1175 66 1368 219 V685"/>' +
+          '<path d="M1782 685 V219 Q1975 66 2168 219 V685"/>' +
+          '<path d="M2582 685 V219 Q2775 66 2968 219 V685"/>' +
+          '<path d="M3322 685 V219 Q3505 66 3688 219 V685"/>' +
         '</g>' +
+        // Continuous Overhead Cable Tray & Fiber Conduits
+        '<rect x="0" y="84" width="3860" height="22" fill="#0b1222"/>' +
+        '<line x1="0" y1="84" x2="3860" y2="84" stroke="#334155" stroke-width="3"/>' +
+        '<line x1="0" y1="106" x2="3860" y2="106" stroke="#1e293b" stroke-width="3"/>' +
+        '<line x1="0" y1="92" x2="3860" y2="92" stroke="#0284c7" stroke-width="2.5" opacity=".75"/>' +
+        '<line x1="0" y1="98" x2="3860" y2="98" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="18 10" opacity=".6"/>' +
+        // 4 Industrial Pendant Lamps + Volumetric Light Cones
         '<g>' +
-          '<circle cx="620" cy="380" r="4" fill="#22c55e" class="andon-green"/><circle cx="640" cy="380" r="4" fill="#38bdf8"/>' +
-          '<circle cx="1310" cy="350" r="4" fill="#22c55e" class="andon-green"/><circle cx="1330" cy="350" r="4" fill="#f59e0b" class="andon-amber"/>' +
-          '<circle cx="1980" cy="380" r="4" fill="#22c55e" class="andon-green"/><circle cx="2000" cy="380" r="4" fill="#38bdf8"/>' +
+          '<polygon points="755,152 805,152 945,685 615,685" fill="url(#vaultBeamGrad)"/>' +
+          '<line x1="780" y1="106" x2="780" y2="142" stroke="#475569" stroke-width="3"/><polygon points="752,152 780,138 808,152" fill="#334155"/><rect x="762" y="152" width="36" height="5" rx="2.5" fill="#7dd3fc"/>' +
+          '<polygon points="1555,152 1605,152 1745,685 1415,685" fill="url(#vaultBeamGrad)"/>' +
+          '<line x1="1580" y1="106" x2="1580" y2="142" stroke="#475569" stroke-width="3"/><polygon points="1552,152 1580,138 1608,152" fill="#334155"/><rect x="1562" y="152" width="36" height="5" rx="2.5" fill="#7dd3fc"/>' +
+          '<polygon points="2355,152 2405,152 2545,685 2215,685" fill="url(#vaultBeamGrad)"/>' +
+          '<line x1="2380" y1="106" x2="2380" y2="142" stroke="#475569" stroke-width="3"/><polygon points="2352,152 2380,138 2408,152" fill="#334155"/><rect x="2362" y="152" width="36" height="5" rx="2.5" fill="#7dd3fc"/>' +
+          '<polygon points="3125,152 3175,152 3315,685 2985,685" fill="url(#vaultBeamGrad)"/>' +
+          '<line x1="3150" y1="106" x2="3150" y2="142" stroke="#475569" stroke-width="3"/><polygon points="3122,152 3150,138 3178,152" fill="#334155"/><rect x="3132" y="152" width="36" height="5" rx="2.5" fill="#7dd3fc"/>' +
+        '</g>' +
+        // 4 Cylindrical Database Warehouse Silos
+        '<g>' +
+          '<g transform="translate(650,360)">' +
+            '<rect x="0" y="24" width="110" height="290" fill="url(#dbSiloGrad)"/><ellipse cx="55" cy="24" rx="55" ry="18" fill="#334155"/>' +
+            '<path d="M0 105 A55 16 0 0 0 110 105 M0 185 A55 16 0 0 0 110 185 M0 265 A55 16 0 0 0 110 265" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity=".7"/>' +
+            '<rect x="20" y="312" width="70" height="14" rx="3" fill="#0f172a"/><circle cx="24" cy="64" r="3.5" fill="#22c55e" class="andon-green"/>' +
+          '</g>' +
+          '<g transform="translate(1450,340)">' +
+            '<rect x="0" y="24" width="118" height="310" fill="url(#dbSiloGrad)"/><ellipse cx="59" cy="24" rx="59" ry="19" fill="#334155"/>' +
+            '<path d="M0 110 A59 17 0 0 0 118 110 M0 194 A59 17 0 0 0 118 194 M0 278 A59 17 0 0 0 118 278" fill="none" stroke="#22d3ee" stroke-width="2.5" opacity=".75"/>' +
+            '<rect x="22" y="332" width="74" height="14" rx="3" fill="#0f172a"/><circle cx="24" cy="68" r="3.5" fill="#22c55e" class="andon-green"/>' +
+          '</g>' +
+          '<g transform="translate(2255,355)">' +
+            '<rect x="0" y="24" width="112" height="295" fill="url(#dbSiloGrad)"/><ellipse cx="56" cy="24" rx="56" ry="18" fill="#334155"/>' +
+            '<path d="M0 108 A56 16 0 0 0 112 108 M0 188 A56 16 0 0 0 112 188 M0 268 A56 16 0 0 0 112 268" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity=".7"/>' +
+            '<rect x="20" y="317" width="72" height="14" rx="3" fill="#0f172a"/><circle cx="24" cy="64" r="3.5" fill="#f59e0b" class="andon-amber"/>' +
+          '</g>' +
+          '<g transform="translate(3025,365)">' +
+            '<rect x="0" y="24" width="110" height="285" fill="url(#dbSiloGrad)"/><ellipse cx="55" cy="24" rx="55" ry="18" fill="#334155"/>' +
+            '<path d="M0 102 A55 16 0 0 0 110 102 M0 182 A55 16 0 0 0 110 182 M0 262 A55 16 0 0 0 110 262" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity=".7"/>' +
+            '<rect x="20" y="307" width="70" height="14" rx="3" fill="#0f172a"/><circle cx="24" cy="62" r="3.5" fill="#22c55e" class="andon-green"/>' +
+          '</g>' +
+        '</g>' +
+        // 4 Detailed 19-inch 1U/2U Server Racks with Telemetry LEDs
+        '<g>' +
+          '<g transform="translate(800,320)">' +
+            '<rect x="0" y="0" width="142" height="365" rx="8" fill="url(#rackGlowGrad)" stroke="#1e293b" stroke-width="3"/>' +
+            '<rect x="12" y="18" width="118" height="32" rx="4" fill="#0f172a"/><rect x="12" y="58" width="118" height="32" rx="4" fill="#172554"/>' +
+            '<rect x="12" y="98" width="118" height="44" rx="4" fill="#0f172a"/><rect x="12" y="150" width="118" height="32" rx="4" fill="#172554"/>' +
+            '<rect x="12" y="190" width="118" height="44" rx="4" fill="#0f172a"/><rect x="12" y="242" width="118" height="32" rx="4" fill="#172554"/>' +
+            '<rect x="12" y="282" width="118" height="58" rx="4" fill="#091020"/>' +
+            '<rect x="20" y="29" width="52" height="10" rx="2" fill="#1e293b"/><rect x="20" y="69" width="52" height="10" rx="2" fill="#1e293b"/>' +
+            '<rect x="20" y="112" width="58" height="14" rx="2" fill="#1e293b"/><rect x="20" y="161" width="52" height="10" rx="2" fill="#1e293b"/>' +
+            '<circle cx="96" cy="34" r="3.5" fill="#22c55e" class="andon-green"/><circle cx="110" cy="34" r="3.5" fill="#38bdf8"/>' +
+            '<circle cx="96" cy="74" r="3.5" fill="#38bdf8"/><circle cx="110" cy="74" r="3.5" fill="#22c55e" class="andon-green"/>' +
+            '<circle cx="96" cy="118" r="3.5" fill="#f59e0b" class="andon-amber"/><circle cx="110" cy="118" r="3.5" fill="#22c55e" class="andon-green"/>' +
+            '<circle cx="96" cy="166" r="3.5" fill="#22c55e" class="andon-green"/><circle cx="110" cy="212" r="3.5" fill="#38bdf8"/>' +
+          '</g>' +
+          '<g transform="translate(1605,305)">' +
+            '<rect x="0" y="0" width="142" height="380" rx="8" fill="url(#rackGlowGrad)" stroke="#1e293b" stroke-width="3"/>' +
+            '<rect x="12" y="18" width="118" height="34" rx="4" fill="#0f172a"/><rect x="12" y="60" width="118" height="34" rx="4" fill="#172554"/>' +
+            '<rect x="12" y="102" width="118" height="46" rx="4" fill="#0f172a"/><rect x="12" y="156" width="118" height="34" rx="4" fill="#172554"/>' +
+            '<rect x="12" y="198" width="118" height="46" rx="4" fill="#0f172a"/><rect x="12" y="252" width="118" height="34" rx="4" fill="#172554"/>' +
+            '<rect x="12" y="294" width="118" height="62" rx="4" fill="#091020"/>' +
+            '<rect x="20" y="30" width="52" height="10" rx="2" fill="#1e293b"/><rect x="20" y="116" width="58" height="16" rx="2" fill="#1e293b"/>' +
+            '<circle cx="96" cy="35" r="3.5" fill="#22c55e" class="andon-green"/><circle cx="110" cy="35" r="3.5" fill="#38bdf8"/>' +
+            '<circle cx="96" cy="77" r="3.5" fill="#22c55e" class="andon-green"/><circle cx="110" cy="122" r="3.5" fill="#f59e0b" class="andon-amber"/>' +
+            '<circle cx="96" cy="173" r="3.5" fill="#38bdf8"/><circle cx="110" cy="218" r="3.5" fill="#22c55e" class="andon-green"/>' +
+          '</g>' +
+          '<g transform="translate(2405,320)">' +
+            '<rect x="0" y="0" width="142" height="365" rx="8" fill="url(#rackGlowGrad)" stroke="#1e293b" stroke-width="3"/>' +
+            '<rect x="12" y="18" width="118" height="32" rx="4" fill="#0f172a"/><rect x="12" y="58" width="118" height="32" rx="4" fill="#172554"/>' +
+            '<rect x="12" y="98" width="118" height="44" rx="4" fill="#0f172a"/><rect x="12" y="150" width="118" height="32" rx="4" fill="#172554"/>' +
+            '<rect x="12" y="190" width="118" height="44" rx="4" fill="#0f172a"/><rect x="12" y="242" width="118" height="32" rx="4" fill="#172554"/>' +
+            '<rect x="12" y="282" width="118" height="58" rx="4" fill="#091020"/>' +
+            '<circle cx="96" cy="34" r="3.5" fill="#38bdf8"/><circle cx="110" cy="34" r="3.5" fill="#22c55e" class="andon-green"/>' +
+            '<circle cx="96" cy="74" r="3.5" fill="#22c55e" class="andon-green"/><circle cx="110" cy="118" r="3.5" fill="#38bdf8"/>' +
+            '<circle cx="96" cy="166" r="3.5" fill="#f59e0b" class="andon-amber"/><circle cx="110" cy="212" r="3.5" fill="#22c55e" class="andon-green"/>' +
+          '</g>' +
+          '<g transform="translate(3170,320)">' +
+            '<rect x="0" y="0" width="142" height="365" rx="8" fill="url(#rackGlowGrad)" stroke="#1e293b" stroke-width="3"/>' +
+            '<rect x="12" y="18" width="118" height="32" rx="4" fill="#0f172a"/><rect x="12" y="58" width="118" height="32" rx="4" fill="#172554"/>' +
+            '<rect x="12" y="98" width="118" height="44" rx="4" fill="#0f172a"/><rect x="12" y="150" width="118" height="32" rx="4" fill="#172554"/>' +
+            '<rect x="12" y="190" width="118" height="44" rx="4" fill="#0f172a"/><rect x="12" y="242" width="118" height="32" rx="4" fill="#172554"/>' +
+            '<circle cx="96" cy="34" r="3.5" fill="#22c55e" class="andon-green"/><circle cx="110" cy="34" r="3.5" fill="#38bdf8"/>' +
+            '<circle cx="96" cy="118" r="3.5" fill="#22c55e" class="andon-green"/><circle cx="110" cy="166" r="3.5" fill="#38bdf8"/>' +
+          '</g>' +
         '</g>' +
       '</svg>'
     );
 
-    // 4. Gulf Sky Volumetric Cloud Shelf (Zone 3B, anchorX = 12800, faded edges so smooth exit above Launch #1)
+    // 4. Gulf Sky 3-Tier Volumetric Editorial Cloud Deck (Zone 3B, 4200px wide with smooth edge fade)
     html.push(
-      '<svg class="w-node" style="left:' + (pxMid(12800) - 1800) + 'px;top:350px;width:3600px;height:250px" viewBox="0 0 3600 250">' +
-        '<defs><linearGradient id="cloudShelfFade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset=".12" stop-color="#ffffff" stop-opacity=".82"/><stop offset=".88" stop-color="#ffffff" stop-opacity=".82"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs>' +
-        '<path d="M0 245 Q220 120 460 190 Q700 95 960 185 Q1240 110 1500 195 Q1760 95 2040 185 Q2320 110 2580 195 Q2860 100 3140 185 Q3380 120 3600 245 V250 H0 Z" fill="url(#cloudShelfFade)"/>' +
+      '<svg class="w-node" style="left:' + (pxMid(12800) - 2100) + 'px;top:325px;width:4200px;height:280px" viewBox="0 0 4200 280">' +
+        '<defs>' +
+          '<linearGradient id="gulfCloudFadeG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="4200" y2="0">' +
+            '<stop offset="0" stop-color="#000"/><stop offset=".09" stop-color="#fff"/><stop offset=".91" stop-color="#fff"/><stop offset="1" stop-color="#000"/>' +
+          '</linearGradient>' +
+          '<mask id="gulfCloudMask"><rect x="0" y="0" width="4200" height="280" fill="url(#gulfCloudFadeG)"/></mask>' +
+        '</defs>' +
+        '<g mask="url(#gulfCloudMask)">' +
+          // Back atmospheric haze layer
+          '<path d="M40 242 H4160 V220 C4060 220 4000 130 3880 142 C3760 80 3580 100 3470 158 C3340 90 3150 96 3030 164 C2900 108 2710 112 2590 168 C2440 86 2230 90 2100 162 C1960 95 1760 102 1640 168 C1500 92 1290 98 1170 164 C1030 98 830 108 710 168 C580 118 390 124 270 176 C170 148 95 172 40 220 Z" fill="#bae6fd" opacity=".52"/>' +
+          // Mid soft cumulus bank
+          '<path d="M120 256 H4080 V236 C3980 236 3920 154 3790 168 C3670 112 3490 128 3380 182 C3250 120 3070 126 2950 188 C2820 132 2630 142 2510 192 C2360 116 2160 124 2030 188 C1890 126 1690 136 1570 194 C1430 122 1230 132 1110 190 C970 128 770 138 650 194 C520 144 340 154 220 198 C155 182 130 212 120 236 Z" fill="#e0f2fe" opacity=".82"/>' +
+          // Foreground crisp flat-bottomed white cloud shelves
+          '<path d="M240 264 H3960 C3880 264 3810 198 3700 202 C3590 146 3410 160 3300 210 C3180 154 3000 164 2890 214 C2760 162 2580 174 2470 218 C2330 150 2140 160 2020 214 C1880 158 1690 170 1570 218 C1440 156 1250 166 1130 216 C990 164 800 174 680 220 C560 176 390 184 240 264 Z" fill="#ffffff" opacity=".92"/>' +
+        '</g>' +
       '</svg>'
     );
 
-    // 5. Factory Interior Skylights, Sawtooth Beams & Spinning Gears (Zone 4B, anchorX = 17500)
+    // 5. BDS SmartX Factory Interior: Warren Roof Trusses, Gantry Crane, Robotic Assembly Arms, CNC & Gears (left: 8300px, width: 4400px)
     html.push(
-      '<svg class="w-node" style="left:' + (pxMid(17500) - 1700) + 'px;top:910px;width:3400px;height:760px" viewBox="0 0 3400 760">' +
-        // Subtle skylight sunbeams slicing inside the factory hall
-        '<polygon points="480,0 700,0 1020,760 720,760" fill="#38bdf8" opacity=".045"/>' +
-        '<polygon points="1540,0 1760,0 2080,760 1780,760" fill="#f59e0b" opacity=".045"/>' +
-        '<polygon points="2460,0 2680,0 3000,760 2700,760" fill="#38bdf8" opacity=".045"/>' +
-        // Steel roof truss girder
-        '<path d="M0 70 H3400 M0 124 H3400" stroke="#1e293b" stroke-width="6"/>' +
-        '<g transform="translate(860,480)"><g class="gear-spin"><circle r="72" fill="none" stroke="#334155" stroke-opacity=".55" stroke-width="18" stroke-dasharray="16 14"/><circle r="40" fill="#0f172a" stroke="#475569" stroke-width="6"/></g></g>' +
-        '<g transform="translate(996,542)"><g class="gear-spin-rev"><circle r="48" fill="none" stroke="#334155" stroke-opacity=".55" stroke-width="14" stroke-dasharray="12 10"/><circle r="24" fill="#0f172a" stroke="#475569" stroke-width="5"/></g></g>' +
-        '<g transform="translate(2260,490)"><g class="gear-spin"><circle r="76" fill="none" stroke="#334155" stroke-opacity=".55" stroke-width="18" stroke-dasharray="16 14"/><circle r="42" fill="#0f172a" stroke="#475569" stroke-width="6"/></g></g>' +
+      '<svg class="w-node" style="left:8300px;top:910px;width:4400px;height:760px" viewBox="0 0 4400 760">' +
+        '<defs>' +
+          '<linearGradient id="factoryClerestoryL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8" stop-opacity=".11"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></linearGradient>' +
+          '<linearGradient id="factoryClerestoryR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f59e0b" stop-opacity=".09"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></linearGradient>' +
+        '</defs>' +
+        // Diagonal clerestory sunbeams inside industrial hall
+        '<polygon points="620,0 920,0 1320,760 960,760" fill="url(#factoryClerestoryL)"/>' +
+        '<polygon points="1860,0 2160,0 2560,760 2200,760" fill="url(#factoryClerestoryR)"/>' +
+        '<polygon points="3120,0 3420,0 3820,760 3460,760" fill="url(#factoryClerestoryL)"/>' +
+        // Warren steel roof truss + overhead gantry crane rail
+        '<rect x="0" y="54" width="4400" height="8" fill="#1e293b"/>' +
+        '<rect x="0" y="114" width="4400" height="8" fill="#1e293b"/>' +
+        '<path d="M80 114 L200 62 L320 114 L440 62 L560 114 L680 62 L800 114 L920 62 L1040 114 L1160 62 L1280 114 L1400 62 L1520 114 L1640 62 L1760 114 L1880 62 L2000 114 L2120 62 L2240 114 L2360 62 L2480 114 L2600 62 L2720 114 L2840 62 L2960 114 L3080 62 L3200 114 L3320 62 L3440 114 L3560 62 L3680 114 L3800 62 L3920 114 L4040 62 L4160 114 L4280 62" stroke="#334155" stroke-width="4" fill="none"/>' +
+        '<rect x="180" y="138" width="4040" height="12" rx="2" fill="#b45309"/>' +
+        '<rect x="180" y="138" width="4040" height="4" fill="#f59e0b"/>' +
+        // Overhead Gantry Trolley + Lifting Hoist
+        '<g transform="translate(1540,126)">' +
+          '<rect x="0" y="0" width="144" height="28" rx="4" fill="#f59e0b"/>' +
+          '<rect x="18" y="4" width="108" height="12" rx="2" fill="#1e293b"/>' +
+          '<circle cx="24" cy="28" r="6" fill="#94a3b8"/><circle cx="120" cy="28" r="6" fill="#94a3b8"/>' +
+          '<line x1="72" y1="28" x2="72" y2="108" stroke="#cbd5e1" stroke-width="3"/>' +
+          '<rect x="56" y="106" width="32" height="16" rx="4" fill="#334155"/><circle cx="72" cy="114" r="4" fill="#f59e0b"/>' +
+        '</g>' +
+        // Structural vertical H-beams
+        '<g fill="#111827">' +
+          '<rect x="480" y="62" width="34" height="698"/><rect x="1340" y="62" width="34" height="698"/>' +
+          '<rect x="2420" y="62" width="34" height="698"/><rect x="3480" y="62" width="34" height="698"/>' +
+        '</g>' +
+        // Industrial Spinning Telemetry Gears (mounted on left & right machinery bays)
+        '<g transform="translate(1060,480)"><g class="gear-spin"><circle r="70" fill="none" stroke="#334155" stroke-opacity=".6" stroke-width="18" stroke-dasharray="16 14"/><circle r="38" fill="#0f172a" stroke="#475569" stroke-width="6"/><circle r="10" fill="#f59e0b"/></g></g>' +
+        '<g transform="translate(1192,542)"><g class="gear-spin-rev"><circle r="48" fill="none" stroke="#334155" stroke-opacity=".6" stroke-width="14" stroke-dasharray="12 10"/><circle r="24" fill="#0f172a" stroke="#475569" stroke-width="5"/></g></g>' +
+        '<g transform="translate(2740,490)"><g class="gear-spin"><circle r="76" fill="none" stroke="#334155" stroke-opacity=".6" stroke-width="18" stroke-dasharray="16 14"/><circle r="42" fill="#0f172a" stroke="#475569" stroke-width="6"/><circle r="11" fill="#38bdf8"/></g></g>' +
+        // Articulated 6-Axis Industrial Robotic Arm #1 (Bay 1)
+        '<g transform="translate(810,515)">' +
+          '<rect x="0" y="210" width="96" height="35" rx="4" fill="#334155"/><rect x="14" y="182" width="68" height="28" rx="4" fill="#1e293b"/>' +
+          '<g transform="rotate(-24 48 182)">' +
+            '<rect x="34" y="68" width="28" height="122" rx="12" fill="#f59e0b"/><rect x="42" y="84" width="12" height="86" rx="4" fill="#d97706"/>' +
+            '<circle cx="48" cy="182" r="18" fill="#334155"/><circle cx="48" cy="182" r="8" fill="#94a3b8"/>' +
+            '<g transform="translate(48,68) rotate(58)">' +
+              '<rect x="-12" y="-110" width="24" height="118" rx="10" fill="#fb923c"/>' +
+              '<circle cx="0" cy="0" r="15" fill="#1e293b"/><circle cx="0" cy="0" r="6" fill="#38bdf8"/>' +
+              '<rect x="-9" y="-128" width="18" height="22" rx="4" fill="#475569"/>' +
+              '<circle cx="0" cy="-132" r="4" fill="#22d3ee"/>' +
+            '</g>' +
+          '</g>' +
+        '</g>' +
+        // Articulated 6-Axis Robotic Arm #2 + CNC Assembly Enclosure (Bay 2)
+        '<g transform="translate(2910,490)">' +
+          '<rect x="-195" y="95" width="165" height="175" rx="6" fill="#0f172a" stroke="#334155" stroke-width="3"/>' +
+          '<rect x="-175" y="118" width="125" height="72" rx="4" fill="#0284c7" fill-opacity=".2" stroke="#38bdf8" stroke-width="2"/>' +
+          '<circle cx="-75" cy="108" r="4" fill="#22c55e" class="andon-green"/><circle cx="-60" cy="108" r="4" fill="#f59e0b"/>' +
+          '<rect x="20" y="235" width="96" height="35" rx="4" fill="#334155"/><rect x="34" y="207" width="68" height="28" rx="4" fill="#1e293b"/>' +
+          '<g transform="rotate(20 68 207)">' +
+            '<rect x="54" y="90" width="28" height="122" rx="12" fill="#f59e0b"/>' +
+            '<circle cx="68" cy="207" r="18" fill="#334155"/><circle cx="68" cy="207" r="8" fill="#94a3b8"/>' +
+            '<g transform="translate(68,90) rotate(-64)">' +
+              '<rect x="-12" y="-110" width="24" height="118" rx="10" fill="#fb923c"/>' +
+              '<circle cx="0" cy="0" r="15" fill="#1e293b"/><circle cx="0" cy="0" r="6" fill="#38bdf8"/>' +
+              '<rect x="-9" y="-128" width="18" height="22" rx="4" fill="#475569"/>' +
+            '</g>' +
+          '</g>' +
+        '</g>' +
       '</svg>'
     );
 
@@ -487,13 +860,28 @@
   /* ================= OPAQUE ROOM SHELLS (1.0x X, 1.0x Y, ABOVE FAR / BELOW MID) ================= */
   function buildBackdropsLayer() {
     return [
-      // 1. Subterranean Solid Bedrock Enclosure (Zones 2B & 2C: X 5200..11500, Y 720..2450)
+      // 1. Subterranean Solid Bedrock Enclosure with Layered Angular Basalt Strata (Zones 2B & 2C: X 5200..11500, Y 720..2450)
       '<div class="w-node" style="left:5200px;top:720px;width:6300px;height:1730px;background:linear-gradient(180deg,#0f172a 0%,#0b101d 22%,#060913 100%)">' +
-        '<div style="position:absolute;inset:0 0 auto 0;height:210px;background:repeating-linear-gradient(180deg,rgba(51,65,85,.14) 0 42px,rgba(15,23,42,.24) 42px 84px)"></div>' +
-        '<div style="position:absolute;left:2115px;top:0;width:3000px;height:5px;background:#38bdf8;opacity:.45"></div>' +
+        '<svg style="position:absolute;left:0;top:0;width:6300px;height:1730px;display:block" viewBox="0 0 6300 1730">' +
+          // Layered geometric basalt strata slabs across upper excavation ceiling
+          '<polygon points="0,0 6300,0 6300,195 5720,165 5160,210 4520,170 3900,208 3280,164 2650,204 2020,168 1420,205 780,166 0,192" fill="#1e293b" opacity=".52"/>' +
+          '<polygon points="0,0 6300,0 6300,118 5480,95 4780,132 4060,96 3320,130 2580,94 1880,128 1120,92 440,124 0,98" fill="#0b1222" opacity=".78"/>' +
+          // Recessed vertical industrial utility conduits & steel tie-backs
+          '<g fill="#111827" opacity=".7">' +
+            '<rect x="640" y="185" width="22" height="1545"/><rect x="670" y="185" width="10" height="1545" fill="#1e293b"/>' +
+            '<rect x="1640" y="190" width="24" height="1540"/><rect x="1674" y="190" width="10" height="1540" fill="#1e293b"/>' +
+            '<rect x="2820" y="185" width="22" height="1545"/><rect x="2852" y="185" width="10" height="1545" fill="#1e293b"/>' +
+            '<rect x="3980" y="185" width="24" height="1545"/><rect x="4014" y="185" width="10" height="1545" fill="#1e293b"/>' +
+            '<rect x="5240" y="185" width="22" height="1545"/><rect x="5272" y="185" width="10" height="1545" fill="#1e293b"/>' +
+          '</g>' +
+          '<rect x="2115" y="0" width="3000" height="6" fill="#38bdf8" opacity=".48"/>' +
+        '</svg>' +
       '</div>',
-      // 2. Full-Bleed Enclosed BDS Factory Building Hall (Zone 4B: X 14500..20600, Y 840..2200)
-      '<div class="w-node" style="left:14500px;top:840px;width:6100px;height:1360px;background:linear-gradient(180deg,#0b1120 0%,#0f172a 55%,#060913 100%);border-top:8px solid #f59e0b"></div>'
+      // 2. Full-Bleed Enclosed BDS Factory Building Hall with Acoustic Wall Baffles (Zone 4B: X 14500..20600, Y 840..2200)
+      '<div class="w-node" style="left:14500px;top:840px;width:6100px;height:1360px;background:linear-gradient(180deg,#0b1120 0%,#0f172a 55%,#060913 100%);border-top:8px solid #f59e0b">' +
+        '<div style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(30,41,59,.22) 0 18px,transparent 18px 180px)"></div>' +
+        '<div style="position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#f59e0b,#fbbf24,#f59e0b);opacity:.38"></div>' +
+      '</div>'
     ].join('');
   }
 
@@ -505,12 +893,21 @@
 
     // 1. Drop #1 Reinforced Glass Elevator Shaft (X=7200) & Launch #1 Sky Chimney (X=10400)
     html.push(
-      '<div class="w-node" style="left:7085px;top:700px;width:230px;height:1185px;background:linear-gradient(90deg,#081122,#172540,#081122);border-left:5px solid #38bdf8;border-right:5px solid #38bdf8;box-shadow:inset 0 0 46px rgba(56,189,248,.18);z-index:0">' +
-        '<div style="position:absolute;left:-14px;top:12px;width:258px;height:14px;background:#334155;border:2px solid #38bdf8;border-radius:6px"></div>' +
-        '<div style="position:absolute;left:112px;top:0;bottom:0;width:6px;background:repeating-linear-gradient(180deg,#38bdf8 0 18px,transparent 18px 34px);opacity:.48"></div>' +
+      '<div class="w-node" style="left:7085px;top:700px;width:230px;height:1185px;background:linear-gradient(90deg,#081122,#172540 50%,#081122);border-left:5px solid #38bdf8;border-right:5px solid #38bdf8;box-shadow:inset 0 0 46px rgba(56,189,248,.18);z-index:0">' +
+        '<div style="position:absolute;left:-14px;top:10px;width:258px;height:16px;background:#1e293b;border:2px solid #38bdf8;border-radius:6px"></div>' +
+        '<div style="position:absolute;left:22px;top:24px;bottom:0;width:4px;background:#334155"></div>' +
+        '<div style="position:absolute;right:22px;top:24px;bottom:0;width:4px;background:#334155"></div>' +
+        '<div style="position:absolute;left:108px;top:24px;bottom:0;width:4px;background:repeating-linear-gradient(180deg,#38bdf8 0 16px,transparent 16px 32px);opacity:.44"></div>' +
+        '<div style="position:absolute;inset:190px 8px auto 8px;height:3px;background:rgba(56,189,248,.22)"></div>' +
+        '<div style="position:absolute;inset:380px 8px auto 8px;height:3px;background:rgba(56,189,248,.22)"></div>' +
+        '<div style="position:absolute;inset:570px 8px auto 8px;height:3px;background:rgba(56,189,248,.22)"></div>' +
+        '<div style="position:absolute;inset:760px 8px auto 8px;height:3px;background:rgba(56,189,248,.22)"></div>' +
+        '<div style="position:absolute;inset:950px 8px auto 8px;height:3px;background:rgba(56,189,248,.22)"></div>' +
       '</div>',
       '<div class="w-node" style="left:10285px;top:540px;width:230px;height:1350px;background:linear-gradient(180deg,rgba(56,189,248,.22) 0%,rgba(15,23,42,.9) 25%,#081122 100%);border-left:4px dashed #38bdf8;border-right:4px dashed #38bdf8;z-index:0">' +
-        '<div style="position:absolute;left:-12px;top:174px;width:254px;height:12px;background:#334155;border:2px solid #f59e0b;border-radius:6px"></div>' +
+        '<div style="position:absolute;left:-12px;top:174px;width:254px;height:14px;background:#1e293b;border:2px solid #f59e0b;border-radius:6px"></div>' +
+        '<div style="position:absolute;left:24px;top:188px;bottom:0;width:4px;background:repeating-linear-gradient(180deg,rgba(245,158,11,.35) 0 24px,transparent 24px 48px)"></div>' +
+        '<div style="position:absolute;right:24px;top:188px;bottom:0;width:4px;background:repeating-linear-gradient(180deg,rgba(245,158,11,.35) 0 24px,transparent 24px 48px)"></div>' +
       '</div>'
     );
 
@@ -534,9 +931,26 @@
           '<div style="position:absolute;left:0;right:0;top:12px;height:2px;background:rgba(148,163,184,.25)"></div>' +
           '<div style="position:absolute;left:40px;right:60px;top:38px;height:6px;background:repeating-linear-gradient(90deg,#f59e0b 0 46px,transparent 46px 90px);opacity:.88"></div>' +
         '</div>' +
-        // Zone 2A NYC Sidewalk (5850..7085)
-        '<div style="position:absolute;left:7450px;top:0;width:1235px;height:28px;background:#334155;border-top:4px solid #38bdf8;border-bottom:3px solid #475569"></div>' +
+        // Zone 2A NYC Sidewalk with Granite Pavers & Urban Curb (5850..7085)
+        '<div style="position:absolute;left:7450px;top:0;width:1235px;height:36px;background:linear-gradient(180deg,#475569,#1e293b);border-top:5px solid #94a3b8;border-bottom:4px solid #0f172a">' +
+          '<div style="position:absolute;inset:0 0 auto 0;height:4px;background:#38bdf8;opacity:.62"></div>' +
+          '<div style="position:absolute;inset:5px 0 0 0;background:repeating-linear-gradient(90deg,transparent 0 88px,rgba(15,23,42,.55) 88px 90px)"></div>' +
+        '</div>' +
       '</div>',
+      // Cast-Iron NYC Streetlamps flanking the NYC Dusk sidewalk (X = 5950 & 7025, clear of hero & billboards)
+      [5950, 7025].map(function (lx) {
+        return '<svg class="w-grounded" style="left:' + lx + 'px;top:720px;width:72px;height:165px;z-index:2" viewBox="0 0 72 165">' +
+          '<rect x="25" y="153" width="22" height="12" rx="2" fill="#0f172a"/>' +
+          '<polygon points="31,153 41,153 39,122 33,122" fill="#1e293b"/>' +
+          '<rect x="33.5" y="34" width="5" height="90" fill="#334155"/>' +
+          '<rect x="32" y="84" width="8" height="6" rx="2" fill="#475569"/>' +
+          '<path d="M36 36 C36 14 54 14 54 26" stroke="#1e293b" stroke-width="4" stroke-linecap="round" fill="none"/>' +
+          '<circle cx="54" cy="30" r="24" fill="#fde68a" opacity=".16"/>' +
+          '<circle cx="54" cy="30" r="13" fill="#fde68a" opacity=".32"/>' +
+          '<polygon points="48,25 60,25 57,20 51,20" fill="#0f172a"/>' +
+          '<circle cx="54" cy="30" r="5.5" fill="#fef08a"/>' +
+        '</svg>';
+      }).join(''),
       // Full-Bleed Cairo Nile Corniche Stone Balustrade & Vintage Globe Streetlamps (-1600..+1810 along Y = 720)
       '<svg class="w-node" style="left:-1600px;top:646px;width:3410px;height:74px;z-index:2" viewBox="0 0 3410 74">' +
         '<g stroke="#334155" stroke-width="2">' +
@@ -582,18 +996,33 @@
       '<div class="w-node" style="left:10260px;top:570px;width:5080px;height:18px;background:linear-gradient(90deg,rgba(56,189,248,.22),rgba(255,255,255,.85),rgba(56,189,248,.22));border-radius:999px;box-shadow:0 8px 30px rgba(56,189,248,.28);z-index:2"></div>'
     );
 
-    // 6. Factory Floor & Animated Sliding Crates Conveyor Belt (Zone 4B, X: 15200..19720 at Y = 1670)
+    // 6. Factory Floor & Animated Sliding Barcode Crates Conveyor Belt (Zone 4B, X: 15200..19720 at Y = 1670)
     html.push(
       '<div class="w-node" style="left:15200px;top:1670px;width:4520px;height:440px;background:linear-gradient(180deg,#1e293b,#090d16);border-top:6px solid #f59e0b;z-index:2">' +
-        '<svg style="position:absolute;left:220px;top:-30px;width:3800px;height:40px;overflow:hidden" viewBox="0 0 3800 40">' +
-          '<rect x="0" y="14" width="3800" height="22" rx="11" fill="#0f172a" stroke="#64748b" stroke-width="3"/>' +
-          '<line x1="12" y1="25" x2="3788" y2="25" class="conveyor-track" stroke="#38bdf8" stroke-width="4"/>' +
-          '<g class="crates-glide" fill="#f59e0b" stroke="#0f172a" stroke-width="2">' +
-            '<rect x="200" y="2" width="36" height="16" rx="3"/><rect x="680" y="2" width="36" height="16" rx="3"/>' +
-            '<rect x="1160" y="2" width="36" height="16" rx="3"/><rect x="1640" y="2" width="36" height="16" rx="3"/>' +
-            '<rect x="2120" y="2" width="36" height="16" rx="3"/><rect x="2600" y="2" width="36" height="16" rx="3"/>' +
-            '<rect x="3080" y="2" width="36" height="16" rx="3"/><rect x="3560" y="2" width="36" height="16" rx="3"/>' +
-            '<rect x="4040" y="2" width="36" height="16" rx="3"/>' +
+        '<svg style="position:absolute;left:220px;top:-42px;width:3800px;height:52px;overflow:hidden" viewBox="0 0 3800 52">' +
+          // Floor stanchion legs & base flanges anchored at y=42
+          [160, 520, 880, 1240, 1600, 1960, 2320, 2680, 3040, 3400, 3700].map(function (lx) {
+            return '<rect x="' + (lx - 4) + '" y="36" width="8" height="12" fill="#334155"/><rect x="' + (lx - 9) + '" y="46" width="18" height="4" rx="1" fill="#475569"/>';
+          }).join('') +
+          // Main steel conveyor bed + yellow safety trim + inner belt rollers
+          '<rect x="0" y="18" width="3800" height="22" rx="11" fill="#0f172a" stroke="#475569" stroke-width="2.5"/>' +
+          '<rect x="14" y="21" width="3772" height="4" rx="2" fill="#f59e0b" opacity=".55"/>' +
+          '<line x1="16" y1="30" x2="3784" y2="30" class="conveyor-track" stroke="#38bdf8" stroke-width="3.5"/>' +
+          [90, 270, 450, 630, 810, 990, 1170, 1350, 1530, 1710, 1890, 2070, 2250, 2430, 2610, 2790, 2970, 3150, 3330, 3510, 3690].map(function (rx) {
+            return '<circle cx="' + rx + '" cy="30" r="3" fill="#64748b"/>';
+          }).join('') +
+          // Sliding industrial barcode crates
+          '<g class="crates-glide">' +
+            [180, 620, 1060, 1500, 1940, 2380, 2820, 3260, 3700, 4140].map(function (cx, idx) {
+              var body = idx % 2 === 0 ? '#f59e0b' : '#0284c7';
+              var shade = idx % 2 === 0 ? '#b45309' : '#0369a1';
+              return '<g transform="translate(' + cx + ',0)">' +
+                '<rect x="0" y="1" width="42" height="19" rx="3" fill="' + body + '"/>' +
+                '<rect x="30" y="1" width="12" height="19" rx="2" fill="' + shade + '"/>' +
+                '<rect x="6" y="5" width="18" height="10" rx="1.5" fill="#f8fafc"/>' +
+                '<rect x="8" y="7" width="2" height="6" fill="#0f172a"/><rect x="12" y="7" width="1" height="6" fill="#0f172a"/><rect x="15" y="7" width="3" height="6" fill="#0f172a"/><rect x="20" y="7" width="2" height="6" fill="#0f172a"/>' +
+              '</g>';
+            }).join('') +
           '</g>' +
         '</svg>' +
       '</div>'
@@ -601,9 +1030,13 @@
 
     // 7. Crystalline AI Starwalk & Full-Bleed Finale Launchpad Floor (Zone 5B + 6, X: 19450..25600 at Y = 420)
     html.push(
-      '<div class="w-node" style="left:19450px;top:420px;width:6150px;height:460px;background:linear-gradient(180deg,rgba(30,41,59,.9),#050816 45%);border-top:4px solid #38bdf8;box-shadow:0 -12px 38px rgba(56,189,248,.22);z-index:2">' +
-        // Glowing Finale Landing Pad ring centered at X = 23240 (desktop hero spot) -> relative 3790 and X = 23700 -> relative 4250
-        '<div style="position:absolute;left:3720px;top:-6px;width:580px;height:10px;border-radius:999px;background:linear-gradient(90deg,transparent,#38bdf8,#f59e0b,#38bdf8,transparent);box-shadow:0 0 22px rgba(56,189,248,.8)"></div>' +
+      '<div class="w-node" style="left:19450px;top:420px;width:6150px;height:460px;background:linear-gradient(180deg,rgba(15,23,42,.95),#040712 45%);border-top:4px solid #38bdf8;box-shadow:0 -12px 38px rgba(56,189,248,.22);z-index:2">' +
+        '<div style="position:absolute;inset:6px 0 auto 0;height:6px;background:repeating-linear-gradient(90deg,#38bdf8 0 6px,transparent 6px 48px);opacity:.48"></div>' +
+        '<div style="position:absolute;inset:20px 0 auto 0;height:2px;background:linear-gradient(90deg,transparent,rgba(129,140,248,.45) 18%,rgba(56,189,248,.65) 50%,rgba(129,140,248,.45) 82%,transparent)"></div>' +
+        '<div style="position:absolute;inset:24px 0 0 0;background:repeating-linear-gradient(90deg,rgba(56,189,248,.06) 0 1px,transparent 1px 160px)"></div>' +
+        // Glowing Finale Landing Pad Beacon centered under X = 23240..23700
+        '<div style="position:absolute;left:3680px;top:-8px;width:660px;height:14px;border-radius:999px;background:linear-gradient(90deg,transparent,#38bdf8,#f8fafc,#f59e0b,#38bdf8,transparent);box-shadow:0 0 26px rgba(56,189,248,.85)"></div>' +
+        '<div style="position:absolute;left:3830px;top:14px;width:360px;height:4px;border-radius:999px;background:linear-gradient(90deg,transparent,#22d3ee,transparent);opacity:.72"></div>' +
       '</div>'
     );
 
@@ -861,14 +1294,29 @@
       '</div>'
     );
 
-    // Andon Tower + ESP32 Hardware Stand between cards and SmartX wall (17140)
+    // Andon Tower + ESP32 IIoT Gateway Enclosure between cards and SmartX wall (17140)
     html.push(
-      '<svg class="w-grounded" style="left:17140px;top:1670px;width:54px;height:155px;z-index:4" viewBox="0 0 54 155">' +
-        '<rect x="23" y="45" width="8" height="110" fill="#475569"/>' +
-        '<rect x="13" y="6" width="28" height="46" rx="7" fill="#0f172a" stroke="#64748b" stroke-width="2.5"/>' +
-        '<circle cx="27" cy="17" r="5.5" fill="#22c55e" class="andon-green"/>' +
-        '<circle cx="27" cy="29" r="5.5" fill="#f59e0b" class="andon-amber"/>' +
-        '<circle cx="27" cy="41" r="5.5" fill="#ef4444" class="andon-red"/>' +
+      '<svg class="w-grounded" style="left:17140px;top:1670px;width:76px;height:168px;z-index:4" viewBox="0 0 76 168">' +
+        '<rect x="24" y="158" width="28" height="10" rx="2" fill="#334155"/>' +
+        '<rect x="34" y="64" width="8" height="96" fill="#475569"/>' +
+        '<rect x="34" y="64" width="3" height="96" fill="#64748b"/>' +
+        // ESP32 Telemetry Enclosure Box
+        '<rect x="16" y="88" width="44" height="46" rx="5" fill="#1e293b"/>' +
+        '<rect x="20" y="92" width="36" height="38" rx="3" fill="#0f172a"/>' +
+        '<rect x="25" y="98" width="26" height="10" rx="2" fill="#0284c7" fill-opacity=".35"/>' +
+        '<circle cx="29" cy="103" r="2" fill="#38bdf8"/><circle cx="36" cy="103" r="2" fill="#22c55e" class="andon-green"/>' +
+        '<rect x="25" y="114" width="16" height="3" rx="1.5" fill="#475569"/>' +
+        '<rect x="49" y="76" width="3" height="14" rx="1.5" fill="#94a3b8"/>' +
+        // 3-Tier Industrial Andon Stack Light with chrome spacers & translucent halos
+        '<rect x="27" y="8" width="22" height="58" rx="6" fill="#0f172a"/>' +
+        '<circle cx="38" cy="20" r="13" fill="#22c55e" opacity=".18" class="andon-green"/>' +
+        '<rect x="30" y="12" width="16" height="14" rx="3" fill="#22c55e" class="andon-green"/>' +
+        '<rect x="27" y="27" width="22" height="3" fill="#475569"/>' +
+        '<circle cx="38" cy="37" r="13" fill="#f59e0b" opacity=".18" class="andon-amber"/>' +
+        '<rect x="30" y="31" width="16" height="12" rx="2" fill="#f59e0b" class="andon-amber"/>' +
+        '<rect x="27" y="44" width="22" height="3" fill="#475569"/>' +
+        '<circle cx="38" cy="54" r="13" fill="#ef4444" opacity=".2" class="andon-red"/>' +
+        '<rect x="30" y="48" width="16" height="14" rx="3" fill="#ef4444" class="andon-red"/>' +
       '</svg>'
     );
 
@@ -913,12 +1361,28 @@
       '<div class="factory-drone" id="factoryDrone" style="transform:translate3d(16350px,1490px,0)" aria-hidden="true">' +
         '<div class="drone-bob">' +
           '<svg viewBox="0 0 140 84">' +
-            '<ellipse cx="70" cy="44" rx="56" ry="26" fill="rgba(239,68,68,.24)"/>' +
-            '<g transform="translate(26,26)"><g class="rotor-blur"><ellipse rx="20" ry="5" fill="rgba(248,113,113,.85)"/></g></g>' +
-            '<g transform="translate(114,26)"><g class="rotor-blur"><ellipse rx="20" ry="5" fill="rgba(248,113,113,.85)"/></g></g>' +
-            '<path d="M56 38 L26 26 M84 38 L114 26 M57 54 L51 72 M83 54 L89 72" stroke="#94a3b8" stroke-width="3.2" stroke-linecap="round"/>' +
-            '<rect x="50" y="34" width="40" height="22" rx="9" fill="#334155" stroke="#cbd5e1" stroke-width="1.5"/>' +
-            '<circle cx="70" cy="44" r="3.5" fill="#ef4444"/>' +
+            '<defs>' +
+              '<linearGradient id="droneScanBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ef4444" stop-opacity=".34"/><stop offset="1" stop-color="#ef4444" stop-opacity="0"/></linearGradient>' +
+            '</defs>' +
+            // Optical defect-inspection laser scan cone
+            '<polygon points="70,58 34,84 106,84" fill="url(#droneScanBeam)"/>' +
+            // Landing skids & shock struts
+            '<path d="M52 46 L42 68 H34 M88 46 L98 68 H106 M40 68 H100" stroke="#475569" stroke-width="2.6" stroke-linecap="round" fill="none"/>' +
+            // Swept carbon-slate rotor booms & alloy motor pods
+            '<path d="M52 34 L24 22 M88 34 L116 22" stroke="#334155" stroke-width="4.5" stroke-linecap="round"/>' +
+            '<rect x="19" y="18" width="10" height="10" rx="3" fill="#475569"/>' +
+            '<rect x="111" y="18" width="10" height="10" rx="3" fill="#475569"/>' +
+            // Spinning rotor blur discs (strictly inside nested static translate wrappers)
+            '<g transform="translate(24,18)"><g class="rotor-blur"><ellipse rx="22" ry="4" fill="#94a3b8" opacity=".45"/><ellipse rx="14" ry="2.5" fill="#f87171" opacity=".82"/></g></g>' +
+            '<g transform="translate(116,18)"><g class="rotor-blur"><ellipse rx="22" ry="4" fill="#94a3b8" opacity=".45"/><ellipse rx="14" ry="2.5" fill="#f87171" opacity=".82"/></g></g>' +
+            // Aerodynamic dual-tone carbon fuselage + top LIDAR dome + status strip
+            '<path d="M46 31 Q70 22 94 31 L98 42 Q70 48 42 42 Z" fill="#1e293b"/>' +
+            '<path d="M48 30 Q70 23 92 30 L88 36 Q70 32 52 36 Z" fill="#334155"/>' +
+            '<rect x="61" y="21" width="18" height="6" rx="3" fill="#0f172a"/>' +
+            '<rect x="52" y="37" width="36" height="3" rx="1.5" fill="#38bdf8" opacity=".88"/>' +
+            // Optical vision gimbal pod + red vision sensor lens
+            '<rect x="62" y="45" width="16" height="13" rx="6" fill="#0f172a"/>' +
+            '<circle cx="70" cy="52" r="4.5" fill="#ef4444"/><circle cx="71.5" cy="50.5" r="1.4" fill="#fecaca"/>' +
           '</svg>' +
         '</div>' +
       '</div>'
@@ -1023,14 +1487,20 @@
 
   function buildForeLayer() {
     var html = [];
-    // Highway foreground safety bollards sweeping fast across Zone 1
+    // Highway tapered safety reflector bollards sweeping across Zone 1 (1840..5850 -> pxFore 2098..6669)
     html.push(
-      '<svg class="w-node" style="left:' + (pxFore(3600) - 1700) + 'px;top:675px;width:3600px;height:80px" viewBox="0 0 3600 80">' +
-        '<g fill="#0f172a" stroke="#38bdf8" stroke-width="2" opacity=".75">' +
-          '<rect x="180" y="25" width="12" height="55" rx="4"/><rect x="640" y="25" width="12" height="55" rx="4"/>' +
-          '<rect x="1120" y="25" width="12" height="55" rx="4"/><rect x="1640" y="25" width="12" height="55" rx="4"/>' +
-          '<rect x="2180" y="25" width="12" height="55" rx="4"/><rect x="2720" y="25" width="12" height="55" rx="4"/>' +
-          '<rect x="3260" y="25" width="12" height="55" rx="4"/>' +
+      '<svg class="w-node" style="left:1650px;top:666px;width:5100px;height:90px" viewBox="0 0 5100 90">' +
+        '<g opacity=".92">' +
+          [520, 1040, 1560, 2080, 2600, 3120, 3640, 4160, 4680, 4980].map(function (bx) {
+            return '<g transform="translate(' + bx + ',0)">' +
+              '<rect x="-12" y="76" width="24" height="14" rx="3" fill="#090d16"/>' +
+              '<polygon points="-8,76 -5,18 5,18 8,76" fill="#0f172a"/>' +
+              '<polygon points="0,76 0,18 5,18 8,76" fill="#1e293b"/>' +
+              '<ellipse cx="0" cy="18" rx="5" ry="2.5" fill="#475569"/>' +
+              '<polygon points="-6,34 -5.5,27 5.5,27 6,34" fill="#f59e0b"/>' +
+              '<polygon points="-6.6,47 -6.2,40 6.2,40 6.6,47" fill="#38bdf8"/>' +
+            '</g>';
+          }).join('') +
         '</g>' +
       '</svg>'
     );
@@ -1103,45 +1573,96 @@
             '<g transform="translate(40,116)"><g class="wheel-rear"><circle r="14.5" fill="#0f172a"/><circle r="8.5" fill="#cbd5e1"/><circle r="4.5" fill="#38bdf8"/><line x1="-8" y1="0" x2="8" y2="0" stroke="#334155" stroke-width="2"/><line x1="0" y1="-8" x2="0" y2="8" stroke="#334155" stroke-width="2"/></g></g>' +
           '</g>' +
 
-          // 3. REINFORCED GLASS ELEVATOR CABIN (Zone 2B Drop)
+          // 3. REINFORCED GLASS ELEVATOR CABIN (Zone 2B Drop, editorial stroke-free flat-vector)
           '<g class="hero-mode mode-elevator">' +
-            '<rect x="35" y="16" width="80" height="114" rx="16" fill="rgba(15,23,42,.92)" stroke="#38bdf8" stroke-width="3.2"/>' +
-            '<rect x="44" y="25" width="62" height="88" rx="10" fill="rgba(56,189,248,.14)"/>' +
-            '<rect x="57" y="73" width="36" height="38" rx="10" fill="#0284c7" stroke="#f8fafc" stroke-width="2"/>' +
-            '<path d="M69 73 L75 87 L81 73 Z" fill="#f8fafc"/>' +
-            '<circle cx="75" cy="56" r="14" fill="#f1c27d" stroke="#0f172a" stroke-width="2"/>' +
-            '<path d="M60 55 C60 36 90 36 90 53 C83 47 67 47 60 55 Z" fill="#0f172a"/>' +
-            '<g class="eye-blink"><circle cx="70" cy="56" r="2.2" fill="#0f172a"/><circle cx="80" cy="56" r="2.2" fill="#0f172a"/></g>' +
-            '<path d="M70 62 Q75 65 80 62" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round" fill="none"/>' +
-            '<rect x="54" y="9" width="42" height="10" rx="5" fill="#f59e0b"/>' +
+            // Overhead suspension beam & brass cable clamp
+            '<rect x="52" y="8" width="46" height="9" rx="4" fill="#f59e0b"/>' +
+            '<rect x="68" y="0" width="14" height="10" rx="2" fill="#94a3b8"/>' +
+            // Cabin enclosure & frosted sky-tint panoramic glass
+            '<rect x="33" y="15" width="84" height="116" rx="14" fill="#0f172a"/>' +
+            '<rect x="37" y="19" width="76" height="108" rx="11" fill="#1e293b"/>' +
+            '<rect x="42" y="24" width="66" height="92" rx="8" fill="#0c1b36"/>' +
+            '<rect x="42" y="24" width="66" height="92" rx="8" fill="#38bdf8" fill-opacity=".14"/>' +
+            // Interior handrail & floor plate
+            '<rect x="44" y="86" width="62" height="3.5" rx="1.7" fill="#64748b"/>' +
+            '<rect x="37" y="114" width="76" height="13" rx="4" fill="#334155"/>' +
+            '<rect x="44" y="117" width="62" height="3" rx="1.5" fill="#38bdf8" opacity=".7"/>' +
+            // Character inside elevator cabin
+            '<rect x="59" y="96" width="12" height="18" rx="3" fill="#0f172a"/>' +
+            '<rect x="77" y="96" width="12" height="18" rx="3" fill="#1e293b"/>' +
+            '<rect x="55" y="70" width="40" height="32" rx="10" fill="#0284c7"/>' +
+            '<rect x="75" y="70" width="20" height="32" rx="6" fill="#0369a1"/>' +
+            '<path d="M68 70 L75 84 L82 70 Z" fill="#f8fafc"/>' +
+            '<circle cx="75" cy="53" r="13.5" fill="#f1c27d"/>' +
+            '<path d="M61.5 56 C62 66 88 66 88.5 56 C88.5 61 81 64.5 75 64.5 C69 64.5 61.5 61 61.5 56 Z" fill="#0f172a"/>' +
+            '<path d="M60 52 C60 35 90 35 90 50 C84 44 66 44 60 52 Z" fill="#0f172a"/>' +
+            '<g class="eye-blink"><circle cx="70" cy="52" r="2.1" fill="#0f172a"/><circle cx="80" cy="52" r="2.1" fill="#0f172a"/></g>' +
+            '<path d="M71 58 Q75 61 79 58" stroke="#f8fafc" stroke-width="1.4" stroke-linecap="round" fill="none"/>' +
+            // Subtle diagonal glass specular reflection streak across front pane
+            '<polygon points="48,26 64,26 42,74 42,50" fill="#bae6fd" opacity=".18"/>' +
+            '<rect x="42" y="24" width="66" height="92" rx="8" fill="none" stroke="#38bdf8" stroke-opacity=".55" stroke-width="2"/>' +
           '</g>' +
 
-          // 4. DUAL-THRUSTER JETPACK FLIGHT (Zone 3A, 3B, 4A)
+          // 4. DUAL-THRUSTER JETPACK FLIGHT (Zone 3A, 3B, 4A, editorial stroke-free flat-vector)
           '<g class="hero-mode mode-jetpack">' +
-            '<rect x="40" y="54" width="18" height="38" rx="7" fill="#334155" stroke="#cbd5e1" stroke-width="1.8"/>' +
-            '<g transform="translate(49,92)"><polygon class="jet-flame" points="-7,0 0,32 7,0" fill="#f59e0b"/><polygon class="jet-flame" points="-4,0 0,20 4,0" fill="#fde047"/></g>' +
-            '<rect x="56" y="52" width="36" height="42" rx="13" fill="#0284c7" stroke="#f8fafc" stroke-width="2"/>' +
-            '<rect x="61" y="92" width="10" height="25" rx="4" fill="#1e293b"/>' +
-            '<rect x="77" y="92" width="10" height="21" rx="4" fill="#0f172a"/>' +
-            '<circle cx="76" cy="34" r="15" fill="#f1c27d" stroke="#0f172a" stroke-width="2"/>' +
-            '<path d="M60 32 C59 13 92 13 92 30 C85 23 66 23 60 32 Z" fill="#0f172a"/>' +
-            '<rect x="68" y="27" width="23" height="9" rx="4.5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.6"/>' +
+            // Dual-nozzle carbon jetpack + harness + twin exhaust flames
+            '<rect x="37" y="51" width="24" height="40" rx="8" fill="#1e293b"/>' +
+            '<rect x="41" y="54" width="16" height="18" rx="4" fill="#334155"/>' +
+            '<rect x="39" y="88" width="9" height="6" rx="2" fill="#64748b"/>' +
+            '<rect x="50" y="88" width="9" height="6" rx="2" fill="#64748b"/>' +
+            '<g transform="translate(43.5,94)"><polygon class="jet-flame" points="-5.5,0 0,32 5.5,0" fill="#f59e0b"/><polygon class="jet-flame" points="-3,0 0,19 3,0" fill="#fef08a"/></g>' +
+            '<g transform="translate(54.5,94)"><polygon class="jet-flame" points="-5.5,0 0,28 5.5,0" fill="#f59e0b"/><polygon class="jet-flame" points="-3,0 0,17 3,0" fill="#fef08a"/></g>' +
+            // Flight trousers & boots
+            '<rect x="61" y="90" width="11" height="27" rx="4" fill="#1e293b"/>' +
+            '<rect x="76" y="88" width="11" height="23" rx="4" fill="#0f172a"/>' +
+            '<rect x="59" y="112" width="16" height="7" rx="3.5" fill="#334155"/>' +
+            '<rect x="74" y="106" width="16" height="7" rx="3.5" fill="#475569"/>' +
+            // Flight jacket + chest harness straps
+            '<rect x="56" y="50" width="38" height="44" rx="13" fill="#0284c7"/>' +
+            '<rect x="76" y="50" width="18" height="44" rx="9" fill="#0369a1"/>' +
+            '<rect x="62" y="50" width="5" height="43" rx="2" fill="#334155"/>' +
+            '<rect x="82" y="50" width="5" height="43" rx="2" fill="#1e293b"/>' +
+            '<rect x="58" y="69" width="34" height="5" rx="2" fill="#f59e0b"/>' +
+            // Sculpted head + beard + sleek aero cyan flight visor
+            '<circle cx="76" cy="33" r="15" fill="#f1c27d"/>' +
+            '<path d="M62 36 C62.5 46 89.5 46 90 36 C89.5 41 82 44.5 76 44.5 C70 44.5 62.5 41 62 36 Z" fill="#0f172a"/>' +
+            '<path d="M60 31 C60 12 92 12 92 29 C85 22 66 22 60 31 Z" fill="#0f172a"/>' +
+            '<rect x="68" y="25" width="24" height="9.5" rx="4.5" fill="#0c4a6e"/>' +
+            '<rect x="70" y="26.5" width="20" height="6.5" rx="3.2" fill="#38bdf8"/>' +
+            '<line x1="73" y1="28.5" x2="82" y2="28.5" stroke="#bae6fd" stroke-width="1.6" stroke-linecap="round"/>' +
           '</g>' +
 
-          // 5. AI COSMOS ORBITING AGENT SATELLITES (Zone 5)
+          // 5. AI COSMOS ORBITING AGENT SATELLITES & EVA SUIT (Zone 5, editorial stroke-free flat-vector)
           '<g class="hero-mode mode-space">' +
+            // Dotted orbital telemetry track + 3 AI Agent Satellites
+            '<ellipse cx="75" cy="64" rx="58" ry="44" fill="none" stroke="#38bdf8" stroke-opacity=".24" stroke-width="1.5" stroke-dasharray="5 5"/>' +
             '<g class="space-orbit">' +
-              '<circle cx="75" cy="10" r="5.5" fill="#38bdf8"/>' +
-              '<circle cx="24" cy="86" r="5.5" fill="#f59e0b"/>' +
-              '<circle cx="126" cy="86" r="5.5" fill="#34d399"/>' +
+              '<circle cx="75" cy="10" r="10" fill="#38bdf8" opacity=".18"/><circle cx="75" cy="10" r="5.2" fill="#38bdf8"/><circle cx="75" cy="10" r="2" fill="#f8fafc"/>' +
+              '<circle cx="23" cy="86" r="10" fill="#f59e0b" opacity=".18"/><circle cx="23" cy="86" r="5.2" fill="#f59e0b"/><circle cx="23" cy="86" r="2" fill="#fef3c7"/>' +
+              '<circle cx="127" cy="86" r="10" fill="#34d399" opacity=".18"/><circle cx="127" cy="86" r="5.2" fill="#34d399"/><circle cx="127" cy="86" r="2" fill="#ecfdf5"/>' +
             '</g>' +
-            '<rect x="55" y="52" width="40" height="44" rx="15" fill="#e2e8f0" stroke="#38bdf8" stroke-width="2.5"/>' +
-            '<rect x="61" y="94" width="11" height="24" rx="4" fill="#94a3b8"/>' +
-            '<rect x="78" y="94" width="11" height="24" rx="4" fill="#64748b"/>' +
-            '<circle cx="75" cy="33" r="20" fill="rgba(56,189,248,.22)" stroke="#38bdf8" stroke-width="2.5"/>' +
-            '<circle cx="75" cy="34" r="12.5" fill="#f1c27d"/>' +
-            '<rect x="65" y="28" width="21" height="9" rx="4.5" fill="#0f172a" opacity=".92"/>' +
-            '<circle cx="72" cy="32.5" r="1.7" fill="#38bdf8"/><circle cx="80" cy="32.5" r="1.7" fill="#38bdf8"/>' +
+            // EVA Space Suit legs & boots
+            '<rect x="61" y="92" width="11" height="26" rx="4.5" fill="#cbd5e1"/>' +
+            '<rect x="78" y="92" width="11" height="26" rx="4.5" fill="#94a3b8"/>' +
+            '<rect x="59" y="113" width="15" height="7" rx="3.5" fill="#38bdf8"/>' +
+            '<rect x="76" y="113" width="15" height="7" rx="3.5" fill="#0284c7"/>' +
+            // Two-tone EVA Space Suit torso + life-support chest HUD
+            '<rect x="54" y="51" width="42" height="45" rx="15" fill="#f8fafc"/>' +
+            '<rect x="75" y="51" width="21" height="45" rx="10" fill="#cbd5e1"/>' +
+            '<rect x="63" y="61" width="24" height="16" rx="4" fill="#0f172a"/>' +
+            '<rect x="66" y="64" width="12" height="4" rx="2" fill="#38bdf8"/>' +
+            '<circle cx="82" cy="69" r="2.2" fill="#34d399"/>' +
+            '<rect x="58" y="84" width="34" height="4" rx="2" fill="#38bdf8" opacity=".65"/>' +
+            // Dome helmet + glowing visor + Mohamed inside
+            '<circle cx="75" cy="34" r="21" fill="#0f172a"/>' +
+            '<circle cx="75" cy="34" r="19" fill="#38bdf8" fill-opacity=".16"/>' +
+            '<circle cx="75" cy="35" r="12.5" fill="#f1c27d"/>' +
+            '<path d="M62.5 38 C63 46 87 46 87.5 38 C87 42 81 45 75 45 C69 45 63 42 62.5 38 Z" fill="#0f172a"/>' +
+            '<path d="M62.5 33 C62.5 21 87.5 21 87.5 32 C82 27 68 27 62.5 33 Z" fill="#0f172a"/>' +
+            '<rect x="65" y="29" width="20" height="8.5" rx="4" fill="#0f172a" opacity=".92"/>' +
+            '<circle cx="71.5" cy="33.2" r="1.8" fill="#38bdf8"/><circle cx="79.5" cy="33.2" r="1.8" fill="#38bdf8"/>' +
+            '<path d="M61 23 A18 18 0 0 1 82 17" fill="none" stroke="#bae6fd" stroke-width="2.2" stroke-linecap="round" opacity=".65"/>' +
+            '<circle cx="75" cy="34" r="20" fill="none" stroke="#38bdf8" stroke-width="2"/>' +
           '</g>' +
         '</g>' +
       '</svg>';
