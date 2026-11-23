@@ -1,18 +1,18 @@
 (function () {
   'use strict';
 
-  /* ================= SINGLE SOURCE OF TRUTH: PATH, WAYPOINTS & CAREER DATA ================= */
+  /* ================= SINGLE SOURCE OF TRUTH: PATH & WAYPOINTS ================= */
   var PATH_POINTS = [
     { x: 0,     y: 0,    mode: 'walk',         era: '2007 to 2013',    title: 'Cairo Dawn · The Spark' },
     { x: 1850,  y: 0,    mode: 'scooter',      era: '2013 to 2017',    title: 'Ch. 1 · Making the Screen Move' },
-    { x: 5050,  y: 0,    mode: 'walk',         era: '2017 to 2018',    title: 'Ch. 2 · New York Dusk & Venue' },
-    { x: 7200,  y: 0,    mode: 'elevator',     era: '2017 to 2018',    title: 'Ch. 2 · Descending to Backend Depths' },
-    { x: 7200,  y: 1150, mode: 'walk',         era: '2018 to 2021',    title: 'Ch. 2 · Z Novation & Desktop ERPs' },
+    { x: 5050,  y: 0,    mode: 'walk',         era: '2017 to 2020',    title: 'Ch. 2 · New York Dusk & Venue' },
+    { x: 7200,  y: 0,    mode: 'elevator',     era: '2017 to 2020',    title: 'Ch. 2 · Descending to Backend Depths' },
+    { x: 7200,  y: 1150, mode: 'walk',         era: '2017 to 2020',    title: 'Ch. 2 · Desktop ERPs & CRMs' },
     { x: 10400, y: 1150, mode: 'jetpack-up',   era: '2021 to 2026',    title: 'Ch. 3 · Launching to Regional Scale' },
     { x: 10400, y: -150, mode: 'jetpack',      era: '2021 to 2026',    title: 'Ch. 3 · UAE & KSA 1M+ Users Scale' },
     { x: 15450, y: -150, mode: 'jetpack-down', era: '2023 to 2026',    title: 'Ch. 4 · Into the BDS Factory Floor' },
-    { x: 15450, y: 950,  mode: 'walk-factory', era: 'Jun to Oct 2026', title: 'Ch. 4 · BDS ERP & SmartX IIoT' },
-    { x: 19600, y: 950,  mode: 'space',        era: '2026 & Beyond',   title: 'Ch. 5 · Rising into Applied AI' },
+    { x: 15450, y: 950,  mode: 'walk-factory', era: '2023 to 2026',    title: 'Ch. 4 · BDS ERP & SmartX IIoT' },
+    { x: 19600, y: 950,  mode: 'space',        era: '2026 & Beyond',   title: 'Ch. 5 · Rising into AI & LLM Integrations' },
     { x: 19600, y: -600, mode: 'space',        era: '2026 & Beyond',   title: 'Ch. 5 · LangGraph & Agentic AI' },
     { x: 23700, y: -600, mode: 'finale',       era: 'Available Now',   title: 'Executive Landing · Let\'s Talk' }
   ];
@@ -52,72 +52,16 @@
   var WAYPOINTS = [
     { id: 'story',   label: '2007',       short: '07',   title: 'Prologue: Cairo Dawn (2007 to 2013)',            x: 0,     y: 0 },
     { id: 'ch1',     label: '2013',       short: '13',   title: 'Chapter 1: Making the Screen Move (2013 to 2017)', x: 1850, y: 0 },
-    { id: 'ch2',     label: '2017',       short: '17',   title: 'Chapter 2: New York & Backend Forge (2017 to 2021)', x: 6180, y: 0 },
+    { id: 'ch2',     label: '2017',       short: '17',   title: 'Chapter 2: New York & Backend Forge (2017 to 2020)', x: 5640, y: 0 },
     { id: 'ch3',     label: '2021',       short: '21',   title: 'Chapter 3: UAE & KSA 1M+ Scale (2021 to 2026)', x: 11580, y: -150 },
     { id: 'ch4',     label: 'BDS · IIoT', short: 'BDS',  title: 'Chapter 4: BDS ERP & SmartX Factory (2023 to 2026)', x: 16120, y: 950 },
-    { id: 'ch5',     label: '2026 AI',    short: 'AI',   title: 'Chapter 5: Applied AI & LangGraph (2026)',       x: 20880, y: -600 },
+    { id: 'ch5',     label: '2026 AI',    short: 'AI',   title: 'Chapter 5: AI & LLM Integrations (2026)',       x: 20880, y: -600 },
     { id: 'contact', label: 'Contact',    short: 'Hire', title: 'Executive Landing Pad & CV',                     x: 23700, y: -600 }
   ].map(function (wp) {
     wp.p = progressForPoint(wp.x, wp.y);
     wp.mm = toMinimap(wp.x, wp.y);
     return wp;
   });
-
-  var CAREER = {
-    summary: 'Senior Software Engineer with 12+ years specializing in backend architecture, high-throughput APIs, and scalable distributed systems using Node.js, NestJS, TypeScript, and PHP/Laravel. Deep focus on core backend fundamentals: clean database modeling, query optimization, Redis caching strategies, asynchronous queues, and idempotent operations. Proven track record improving system performance on platforms serving 1M+ active users, cutting API response times by 60%, and maintaining 90%+ test coverage. Experienced in real-time telemetry (WebSockets, MQTT) and building practical production AI LLM agents using Anthropic SDK, LangGraph.js, RAG, and vector databases.',
-    skills: [
-      { label: 'Backend & Architecture', text: 'Node.js, NestJS, Next.js, Express.js, TypeScript, Prisma ORM, RESTful APIs (OpenAPI/Swagger), WebSockets, MQTT, PHP 8+ / Laravel, Multi-Tenant DB-per-Tenant Isolation' },
-      { label: 'AI & LLM Engineering', text: 'LangGraph.js, LangChain.js, Claude API (Anthropic SDK), RAG (chunking, embeddings, PostgreSQL pgvector + HNSW), Zod structured outputs, tool calling guards, automated evals' },
-      { label: 'Frontend', text: 'React 19, Next.js 16, TypeScript, Vue 3 (Composition API, Pinia), Vuetify, Tailwind CSS, shadcn/ui, GSAP' },
-      { label: 'Databases & Testing', text: 'PostgreSQL (pgvector, pg-boss, pg_dump), MySQL, Redis, MongoDB | Vitest (600+ unit & DB-backed tests), Jest, Supertest, PHPUnit, CI regression gates (90%+)' }
-    ],
-    roles: [
-      {
-        title: 'Senior Software Engineer',
-        co: 'Business Development Services · ERP & SmartX IIoT · Remote',
-        dates: 'Jun 2026 to Oct 2026',
-        text: 'Re-architected core enterprise ERP (Next.js 16, React 19, TypeScript, Prisma 7, PostgreSQL 16) with DB-per-tenant isolation across Egypt and Saudi Arabia (ZATCA QR), pg-boss calculation workers across 450k+ ledger rows (0.1 to 0.4s load), 633 Vitest tests, and the SmartX IIoT factory platform with NestJS alert escalation and MQTT/ESP32 telemetry.'
-      },
-      {
-        title: 'Senior Full-Stack Engineer',
-        co: 'Zimam (Imtithal Platform, 1M+ users · via Squadio) · Remote',
-        dates: 'Dec 2025 to Jun 2026',
-        text: 'Built two-way RMS/OMS employee and RBAC sync with idempotent CLI recovery, unified Local/GCS/S3 signed storage abstraction, automated DOCX-to-PDF legal pipeline (unoserver, Hijri dates, digital signature cropping), and Application Invitations with Vue 3 + GSAP onboarding.'
-      },
-      {
-        title: 'Senior Backend Engineer',
-        co: 'Telgani (Mobility Marketplace, KSA, 1M+ users · via Squadio) · Remote',
-        dates: 'Feb 2024 to Nov 2025',
-        text: 'Scaled high-concurrency REST APIs serving 1M+ active users across Saudi airports and cities, co-architected double-entry digital wallets and discount rules, cut average API latency by 60% via SQL tuning and Redis caching, and kept 90%+ automated test coverage.'
-      },
-      {
-        title: 'Full-Stack Engineer / Team Lead',
-        co: 'Squadio (Enterprise Client Engineering, KSA) · Remote',
-        dates: 'Dec 2022 to Jan 2024',
-        text: 'Promoted to Team Lead on Aklat (+35% conversion, Moyasar STC/Apple/MADA + Odoo ERP); architected Eat-Hub backend API + WebSocket live chat; designed Soiree Portal dual APIs with real-time analytics.'
-      },
-      {
-        title: 'Full-Stack Engineer & Team Lead',
-        co: 'Mobile World (Conversational AI & Chatbots, UAE) · Remote',
-        dates: 'Apr 2021 to Nov 2022',
-        text: 'Led 5 engineers, introduced Scrum (cutting release cycles from 1 month to 1 week), architected a low-code Bot Builder, and shipped 15+ WhatsApp Business engines with sub-200ms webhook latency.'
-      },
-      {
-        title: 'Full-Stack Software Engineer',
-        co: 'Z Novation & Early Career (Venue Manager NYC)',
-        dates: 'Jun 2013 to Mar 2021',
-        text: 'Delivered 10+ web and desktop platforms including Venue Manager (NYC hospitality POS & booking), Lazet Hala healthcare CRM, Tenant & SalyJolie Node.js + Electron.js ERPs, and CLI code generators (-70% CRUD boilerplate).'
-      }
-    ],
-    gallery: [
-      { title: 'Real-Estate AI Agent', kind: 'video', src: 'assets/videos/real-estate-agent.mp4', poster: 'assets/images/real-estate-agent-poster.jpg' },
-      { title: 'SmartX IIoT Factory Landing', kind: 'video', src: 'assets/videos/smartx-landing.mp4', poster: 'assets/images/smartx-landing-poster.jpg' },
-      { title: 'Zimam / Imtithal Platform', kind: 'video', src: 'assets/videos/zimam.mp4', poster: 'assets/images/zimam-poster.jpg' },
-      { title: 'Venue Manager NYC', kind: 'image', src: 'assets/images/venue-manager.webp', poster: 'assets/images/venue-manager.webp' },
-      { title: 'SalyJolie Desktop ERP', kind: 'video', src: 'assets/videos/salyjolie-erp.mp4', poster: 'assets/images/salyjolie-erp-poster.jpg' },
-      { title: 'Rentex 2D Parallax', kind: 'video', src: 'assets/videos/rentex.mp4', poster: 'assets/images/rentex-poster.jpg' }
-    ]
-  };
 
   function pxFar(anchorX)  { return Math.round(anchorX * 0.28); }
   function pxMid(anchorX)  { return Math.round(anchorX * 0.60); }
@@ -231,10 +175,12 @@
     return '' +
       '<svg class="rig-svg-top" style="top:-102px;width:290px;height:106px" viewBox="0 0 290 106" aria-hidden="true">' +
         // Twin taut steel hoist cables from helicopter cargo winch down to monitor top corners
-        '<line x1="145" y1="62" x2="46" y2="102" stroke="#cbd5e1" stroke-width="2.2"/>' +
-        '<line x1="145" y1="62" x2="244" y2="102" stroke="#cbd5e1" stroke-width="2.2"/>' +
-        '<rect x="38" y="96" width="16" height="9" rx="2.5" fill="#f59e0b" stroke="#1e293b" stroke-width="1.4"/>' +
-        '<rect x="236" y="96" width="16" height="9" rx="2.5" fill="#f59e0b" stroke="#1e293b" stroke-width="1.4"/>' +
+        '<line id="heliCableL" x1="145" y1="62" x2="46" y2="102" stroke="#cbd5e1" stroke-width="2.2"/>' +
+        '<line id="heliCableR" x1="145" y1="62" x2="244" y2="102" stroke="#cbd5e1" stroke-width="2.2"/>' +
+        '<g id="heliClamps">' +
+          '<rect x="38" y="96" width="16" height="9" rx="2.5" fill="#f59e0b" stroke="#1e293b" stroke-width="1.4"/>' +
+          '<rect x="236" y="96" width="16" height="9" rx="2.5" fill="#f59e0b" stroke="#1e293b" stroke-width="1.4"/>' +
+        '</g>' +
         // Editorial NYC Twilight Cargo Helicopter
         '<g transform="translate(0,2)">' +
           // Main rotor mast & fast-spinning rotor blur disc
@@ -264,7 +210,7 @@
   }
 
   function nycTowerCraneHtml() {
-    // Grounded solidly on NYC granite sidewalk Y=720 (mast at world X=5988, jib extending left over Venue card X=5680, top=204)
+    // Grounded solidly on NYC granite sidewalk Y=720 (mast at world X=5558, jib extending left over Venue card X=5250, top=204)
     var mastDiags = [];
     for (var my = 60; my < 600; my += 36) {
       mastDiags.push('M574 ' + my + ' L602 ' + (my + 36) + ' M602 ' + my + ' L574 ' + (my + 36));
@@ -274,7 +220,7 @@
       jibDiags.push('M' + jx + ' 48 L' + (jx + 18) + ' 26 L' + (jx + 36) + ' 48');
     }
     return '' +
-      '<svg class="w-node diegetic-rig nyc-tower-crane" style="left:5400px;top:94px;width:760px;height:626px;z-index:3;pointer-events:none" viewBox="0 0 760 626" aria-hidden="true">' +
+      '<svg class="w-node diegetic-rig nyc-tower-crane" style="left:4970px;top:94px;width:760px;height:626px;z-index:3;pointer-events:none" viewBox="0 0 760 626" aria-hidden="true">' +
         // Concrete sidewalk ballast pad at Y=720
         '<rect x="556" y="608" width="64" height="18" rx="3" fill="#334155"/><rect x="564" y="598" width="48" height="12" rx="2" fill="#475569"/>' +
         // Vertical twilight steel lattice mast
@@ -294,14 +240,16 @@
         // Warm illuminated operator cab
         '<rect x="550" y="48" width="26" height="26" rx="4" fill="#1e293b" stroke="#f59e0b" stroke-width="1.6"/>' +
         '<rect x="553" y="52" width="16" height="12" rx="2" fill="#fde68a" opacity=".88"/>' +
-        // Crane trolley parked above Venue (world X=6180 -> local X=280) + hoist cables & spreader bar holding top of Venue card (world Y=204 -> local Y=110)
+        // Crane trolley parked above Venue (world X=5250 -> local X=280) + hoist cables & spreader bar holding top of Venue card (world Y=204 -> local Y=110)
         '<rect x="248" y="44" width="64" height="13" rx="3" fill="#f59e0b" stroke="#1e293b" stroke-width="1.5"/>' +
-        '<line x1="280" y1="57" x2="280" y2="82" stroke="#cbd5e1" stroke-width="2.6"/>' +
-        '<rect x="270" y="74" width="20" height="11" rx="3" fill="#334155" stroke="#f59e0b" stroke-width="1.5"/>' +
-        '<line x1="280" y1="85" x2="140" y2="112" stroke="#cbd5e1" stroke-width="2"/>' +
-        '<line x1="280" y1="85" x2="420" y2="112" stroke="#cbd5e1" stroke-width="2"/>' +
-        '<rect x="132" y="106" width="16" height="8" rx="2" fill="#f59e0b"/>' +
-        '<rect x="412" y="106" width="16" height="8" rx="2" fill="#f59e0b"/>' +
+        '<line id="craneHoistLine" x1="280" y1="57" x2="280" y2="217" stroke="#cbd5e1" stroke-width="2.6"/>' +
+        '<g id="craneHookGroup" transform="translate(0,135)">' +
+          '<rect x="270" y="74" width="20" height="11" rx="3" fill="#334155" stroke="#f59e0b" stroke-width="1.5"/>' +
+          '<line x1="280" y1="85" x2="140" y2="112" stroke="#cbd5e1" stroke-width="2"/>' +
+          '<line x1="280" y1="85" x2="420" y2="112" stroke="#cbd5e1" stroke-width="2"/>' +
+          '<rect x="132" y="106" width="16" height="8" rx="2" fill="#f59e0b"/>' +
+          '<rect x="412" y="106" width="16" height="8" rx="2" fill="#f59e0b"/>' +
+        '</g>' +
       '</svg>';
   }
 
@@ -366,26 +314,33 @@
       ? '<img class="bb-poster" src="' + opts.poster + '" alt="' + opts.title + '"><video muted loop playsinline preload="none" data-src="' + opts.src + '"></video>'
       : '<img src="' + opts.src + '" alt="' + opts.title + '">';
     var mountCls = (opts.rigTop || opts.rigBot) ? ' rig-mounted' : '';
+    var figHtml = '<figure class="cv-monitor ' + toneCls + ' pop-target" data-lightbox="' + opts.kind + '" data-src="' + opts.src + '" tabindex="0" role="button" aria-label="Preview ' + opts.title + '">' +
+      '<div class="bb-media">' + mediaInner + '</div>' +
+      '<figcaption class="bb-cap">' +
+        '<div class="bb-cap-top"><b>' + opts.title + '</b><span class="bb-era-tag">' + opts.tag + '</span></div>' +
+        '<span>' + opts.caption + '</span>' +
+      '</figcaption>' +
+    '</figure>';
+    if (opts.bannerWrapId) {
+      figHtml = '<div id="' + opts.bannerWrapId + '" class="rig-anim-load">' + figHtml + '</div>';
+    }
+    var innerHtml = (opts.rigTop || '') + figHtml + (opts.rigBot || '');
+    if (opts.rigWrapId) {
+      innerHtml = '<div id="' + opts.rigWrapId + '" class="rig-anim-load" style="position:relative;display:flex;flex-direction:column;align-items:center">' + innerHtml + '</div>';
+    }
     return '' +
       '<div class="w-center' + mountCls + '" style="left:' + opts.x + 'px;top:' + opts.top + 'px;z-index:5" data-wx="' + opts.x + '" data-wy="' + opts.camY + '">' +
-        (opts.rigTop || '') +
-        '<figure class="cv-monitor ' + toneCls + ' pop-target" data-lightbox="' + opts.kind + '" data-src="' + opts.src + '" tabindex="0" role="button" aria-label="Preview ' + opts.title + '">' +
-          '<div class="bb-media">' + mediaInner + '</div>' +
-          '<figcaption class="bb-cap">' +
-            '<div class="bb-cap-top"><b>' + opts.title + '</b><span class="bb-era-tag">' + opts.tag + '</span></div>' +
-            '<span>' + opts.caption + '</span>' +
-          '</figcaption>' +
-        '</figure>' +
-        (opts.rigBot || '') +
+        innerHtml +
       '</div>';
   }
 
-  function skillRowHtml(name, level, tone) {
+  function skillRowHtml(name, level, tone, rowIdx) {
     var segs = '';
     var cls = tone ? ' ' + tone : '';
+    var rowDelay = (rowIdx || 0) * 45;
     for (var k = 1; k <= 10; k++) {
       var on = k <= level ? ' on' + cls : '';
-      segs += '<i class="sk-seg' + on + '" style="transition-delay:' + (k * 35) + 'ms"></i>';
+      segs += '<i class="sk-seg' + on + '" style="transition-delay:' + (rowDelay + (k - 1) * 55) + 'ms"></i>';
     }
     return '<div class="sk-row"><span class="sk-name">' + name + '</span><span class="sk-bars" aria-label="' + level + ' of 10">' + segs + '</span><span class="sk-lvl">' + level + '/10</span></div>';
   }
@@ -1066,21 +1021,6 @@
         '<g transform="translate(1520,480)"><g class="gear-spin"><circle r="70" fill="none" stroke="#334155" stroke-opacity=".6" stroke-width="18" stroke-dasharray="16 14"/><circle r="38" fill="#0f172a" stroke="#475569" stroke-width="6"/><circle r="10" fill="#f59e0b"/></g></g>' +
         '<g transform="translate(1652,542)"><g class="gear-spin-rev"><circle r="48" fill="none" stroke="#334155" stroke-opacity=".6" stroke-width="14" stroke-dasharray="12 10"/><circle r="24" fill="#0f172a" stroke="#475569" stroke-width="5"/></g></g>' +
         '<g transform="translate(2260,455)"><g class="gear-spin"><circle r="76" fill="none" stroke="#334155" stroke-opacity=".6" stroke-width="18" stroke-dasharray="16 14"/><circle r="42" fill="#0f172a" stroke="#475569" stroke-width="6"/><circle r="11" fill="#38bdf8"/></g></g>' +
-        // Animated Articulated 6-Axis Industrial Robotic Arm #1 (Bay 1 West, spaced cleanly left of Drop #2 shaft)
-        '<g transform="translate(660,515)">' +
-          '<rect x="0" y="210" width="96" height="35" rx="4" fill="#334155"/><rect x="14" y="182" width="68" height="28" rx="4" fill="#1e293b"/>' +
-          '<g transform="translate(48,182)"><g class="robot-arm1-lower">' +
-            '<rect x="-14" y="-114" width="28" height="122" rx="12" fill="#f59e0b"/><rect x="-6" y="-98" width="12" height="86" rx="4" fill="#d97706"/>' +
-            '<circle cx="0" cy="0" r="18" fill="#334155"/><circle cx="0" cy="0" r="8" fill="#94a3b8"/>' +
-            '<g transform="translate(0,-114)"><g class="robot-arm1-upper">' +
-              '<rect x="-12" y="-110" width="24" height="118" rx="10" fill="#fb923c"/>' +
-              '<circle cx="0" cy="0" r="15" fill="#1e293b"/><circle cx="0" cy="0" r="6" fill="#38bdf8"/>' +
-              '<rect x="-9" y="-128" width="18" height="22" rx="4" fill="#475569"/>' +
-              '<path d="M-7 -128 L-10 -140 L-4 -140 M7 -128 L10 -140 L4 -140" stroke="#94a3b8" stroke-width="2.6" stroke-linecap="round" fill="none"/>' +
-              '<circle cx="0" cy="-131" r="3.5" fill="#22d3ee"/>' +
-            '</g></g>' +
-          '</g></g>' +
-        '</g>' +
         // Futuristic Industrial Airlock Blast Door (Bay 2, grounded cleanly at y = 522..760 with wide open clearance on both sides)
         '<g transform="translate(2640,522)">' +
           // Chamfered steel outer portal bulkhead
@@ -1114,21 +1054,6 @@
           '<rect x="20" y="233" width="22" height="2.5" rx="1" fill="#f59e0b" opacity=".75"/>' +
           '<rect x="84" y="233" width="22" height="2.5" rx="1" fill="#f59e0b" opacity=".75"/>' +
           '<rect x="148" y="233" width="22" height="2.5" rx="1" fill="#f59e0b" opacity=".75"/>' +
-        '</g>' +
-        // Animated Articulated 6-Axis Industrial Robotic Arm #2 (Bay 2 East, spaced 350px right of airlock door)
-        '<g transform="translate(3160,490)">' +
-          '<rect x="20" y="235" width="96" height="35" rx="4" fill="#334155"/><rect x="34" y="207" width="68" height="28" rx="4" fill="#1e293b"/>' +
-          '<g transform="translate(68,207)"><g class="robot-arm2-lower">' +
-            '<rect x="-14" y="-117" width="28" height="122" rx="12" fill="#f59e0b"/><rect x="-6" y="-101" width="12" height="86" rx="4" fill="#d97706"/>' +
-            '<circle cx="0" cy="0" r="18" fill="#334155"/><circle cx="0" cy="0" r="8" fill="#94a3b8"/>' +
-            '<g transform="translate(0,-117)"><g class="robot-arm2-upper">' +
-              '<rect x="-12" y="-110" width="24" height="118" rx="10" fill="#fb923c"/>' +
-              '<circle cx="0" cy="0" r="15" fill="#1e293b"/><circle cx="0" cy="0" r="6" fill="#38bdf8"/>' +
-              '<rect x="-9" y="-128" width="18" height="22" rx="4" fill="#475569"/>' +
-              '<path d="M-7 -128 L-10 -140 L-4 -140 M7 -128 L10 -140 L4 -140" stroke="#94a3b8" stroke-width="2.6" stroke-linecap="round" fill="none"/>' +
-              '<circle cx="0" cy="-131" r="3.5" fill="#22d3ee"/>' +
-            '</g></g>' +
-          '</g></g>' +
         '</g>' +
       '</svg>'
     );
@@ -1517,7 +1442,7 @@
       '<div class="w-center" style="left:0px;top:152px;z-index:5" data-wx="0" data-wy="0">' +
         '<div class="cv-hero-sky pop-target">' +
           '<h1>Mohamed Medhat</h1>' +
-          '<p class="cv-hero-role">Senior Software Engineer · Node.js · NestJS · TypeScript · Laravel · Applied AI</p>' +
+          '<p class="cv-hero-role">Senior Software Engineer · Node.js · NestJS · TypeScript · Laravel | AI &amp; LLM Integrations</p>' +
           '<div class="cv-hero-stats">' +
             '<div class="cv-hero-stat"><b>1M+</b><span>Users Served</span></div>' +
             '<div class="cv-hero-stat"><b>12+ Yrs</b><span>Backend &amp; Full-Stack</span></div>' +
@@ -1551,25 +1476,27 @@
     html.push(billboardHtml({ x: 4420, groundY: 720, theme: 'day', kind: 'image', src: 'assets/images/phommunity.webp', title: 'Phommunity', tag: 'First Full-Stack', caption: 'School, marketplace & studio booking platform.' }));
 
     /* ==================== ZONE 2A: NEW YORK DUSK (X: 5050 .. 7200, Y: 0) ==================== */
-    // Spacious 2150px NYC promenade: Tower Crane hoisting Venue (5680) + wide twilight gap + Helicopter hoisting Venue Manager NYC over Brooklyn Bridge (6660)!
+    // NYC promenade: Tower Crane hoisting Venue (5250) + Helicopter hoisting Venue Manager NYC over Brooklyn Bridge (6030)!
     html.push(nycTowerCraneHtml());
     html.push(
-      '<div class="w-center rig-mounted" style="left:5680px;top:204px;z-index:5" data-wx="5680" data-wy="0">' +
-        '<div class="cv-card cv-card-dark pop-target">' +
-          '<p class="c-eyebrow">2017 to 2018 · New York (Remote)</p>' +
-          '<h2>Venue (VnuMngr)</h2>' +
-          '<p class="cv-sub">Full-Stack Software Engineer</p>' +
-          '<ul class="cv-list">' +
-            '<li>US hospitality platform for table bookings, bottle service &amp; mobile POS</li>' +
-            '<li>Owned Laravel REST APIs, relational MySQL schemas &amp; admin portals</li>' +
-            '<li>Mentored in backend architecture by a senior Algerian engineering team</li>' +
-          '</ul>' +
-          '<div class="chip-row"><span class="chip">PHP</span><span class="chip">Laravel</span><span class="chip">MySQL</span><span class="chip">POS APIs</span></div>' +
+      '<div class="w-center rig-mounted" style="left:5250px;top:204px;z-index:5" data-wx="5250" data-wy="0">' +
+        '<div id="venueCraneLoad" class="rig-anim-load" style="transform:translate3d(0,135px,0)">' +
+          '<div class="cv-card cv-card-dark cv-card-venue pop-target">' +
+            '<p class="c-eyebrow">2017 to 2020 · New York (Remote)</p>' +
+            '<h2>Venue (VnuMngr)</h2>' +
+            '<p class="cv-sub">Full-Stack Software Engineer</p>' +
+            '<ul class="cv-list">' +
+              '<li>US hospitality platform for table reservations, venue booking &amp; mobile POS</li>' +
+              '<li>Owned Laravel REST APIs, relational MySQL schemas &amp; admin portals</li>' +
+              '<li>Mentored in backend architecture by a senior Algerian engineering team</li>' +
+            '</ul>' +
+            '<div class="chip-row"><span class="chip">PHP</span><span class="chip">Laravel</span><span class="chip">MySQL</span><span class="chip">POS APIs</span></div>' +
+          '</div>' +
         '</div>' +
       '</div>'
     );
 
-    html.push(monitorHtml({ x: 6660, top: 204, camY: 0, theme: 'dark', kind: 'image', src: 'assets/images/venue-manager.webp', title: 'Venue Manager NYC', tag: 'US Hospitality', caption: 'Marketing site, admin portal & mobile POS.', rigTop: heliLiftHtml() }));
+    html.push(monitorHtml({ x: 6030, top: 204, camY: 0, theme: 'dark', kind: 'image', src: 'assets/images/venue-manager.webp', title: 'Venue Manager NYC', tag: 'US Hospitality', caption: 'Marketing site, admin portal & mobile POS.', rigTop: heliLiftHtml(), rigWrapId: 'heliRigWrap', bannerWrapId: 'heliBannerCard' }));
 
     /* ==================== ZONE 2B: VERTICAL DROP #1 MARKERS (X = 7200, Y: 0 .. 1150) ==================== */
     html.push(
@@ -1584,30 +1511,29 @@
       '<div class="w-center rig-mounted" style="left:7980px;top:1348px;z-index:5" data-wx="7980" data-wy="1150">' +
         vaultHangerHtml(360) +
         '<div class="cv-card cv-card-dark cv-skill-rack pop-target" id="skillRack">' +
-          '<p class="c-eyebrow">Core Engineering Stack · Verified Production Proficiency</p>' +
           '<h3>Technical Skills Matrix</h3>' +
           '<div class="sk-grid">' +
-            skillRowHtml('Node.js / NestJS', 10, '') +
-            skillRowHtml('TypeScript / JS', 10, '') +
-            skillRowHtml('PHP / Laravel', 9, '') +
-            skillRowHtml('PostgreSQL / MySQL', 9, '') +
-            skillRowHtml('Redis / Queues / WS', 9, '') +
-            skillRowHtml('React / Next.js / Vue', 9, '') +
-            skillRowHtml('LangGraph / RAG / AI', 8, 'em') +
-            skillRowHtml('Docker / Linux / CI', 8, 'am') +
+            skillRowHtml('Node.js / NestJS', 10, '', 0) +
+            skillRowHtml('TypeScript / JS', 10, '', 1) +
+            skillRowHtml('PHP / Laravel', 10, '', 2) +
+            skillRowHtml('PostgreSQL / MySQL', 9, '', 3) +
+            skillRowHtml('Redis / Queues / WS', 9, '', 4) +
+            skillRowHtml('React / Next.js / Vue', 9, '', 5) +
+            skillRowHtml('LangGraph / RAG / AI', 9, '', 6) +
+            skillRowHtml('Docker / Linux / CI', 8, 'em', 7) +
           '</div>' +
         '</div>' +
       '</div>'
     );
 
     html.push(monitorHtml({ x: 8740, top: 1348, camY: 1150, theme: 'dark', kind: 'video', src: 'assets/videos/salyjolie-erp.mp4', poster: 'assets/images/salyjolie-erp-poster.jpg', title: 'SalyJolie Desktop ERP', tag: 'Electron.js', caption: 'Windows desktop commerce, warehouse & analytics.', rigTop: vaultHangerHtml(280) }));
-    html.push(monitorHtml({ x: 9260, top: 1348, camY: 1150, theme: 'dark', kind: 'video', src: 'assets/videos/lazet-hala.mp4', poster: 'assets/images/lazet-hala-poster.jpg', title: 'Lazet Hala CRM', tag: 'Z Novation', caption: 'Arabic & English RTL healthcare CRM dashboards.', rigTop: vaultHangerHtml(280) }));
+    html.push(monitorHtml({ x: 9260, top: 1348, camY: 1150, theme: 'dark', kind: 'video', src: 'assets/videos/lazet-hala.mp4', poster: 'assets/images/lazet-hala-poster.jpg', title: 'Lazet Hala CRM', tag: 'Healthcare CRM', caption: 'Arabic & English RTL healthcare CRM dashboards.', rigTop: vaultHangerHtml(280) }));
     html.push(monitorHtml({ x: 9780, top: 1348, camY: 1150, theme: 'dark', kind: 'video', src: 'assets/videos/tenant-erp.mp4', poster: 'assets/images/tenant-erp-poster.jpg', title: 'Tenant Accounting ERP', tag: 'Ledgers', caption: 'Real-estate property ledgers & automated reports.', rigTop: vaultHangerHtml(280) }));
 
     /* ==================== ZONE 3A: VERTICAL LAUNCH #1 MARKERS (X = 10400) ==================== */
     html.push(
-      '<div class="shaft-marker shaft-left w-node" data-shaft-x="10400" style="left:10250px;top:1160px;z-index:6"><b>2021 · Mobile World UAE</b><span>Led 5 engineers · cut release cycles from 1 month to 1 week.</span></div>',
-      '<div class="shaft-marker shaft-right w-node" data-shaft-x="10400" style="left:10550px;top:850px;z-index:6"><b>2022 to 2026 · Squadio KSA</b><span>Embedded Senior Engineer across Aklat, Telgani &amp; Zimam.</span></div>'
+      '<div class="shaft-marker shaft-left w-node" data-shaft-x="10400" style="left:10250px;top:1160px;z-index:6"><b>2021 to 2022 · Mobile World UAE</b><span>Led 5 developers · cut release cycles from 1 month to 1 week.</span></div>',
+      '<div class="shaft-marker shaft-right w-node" data-shaft-x="10400" style="left:10550px;top:850px;z-index:6"><b>Dec 2022 to 2026 · Squadio KSA</b><span>Embedded Senior Engineer across Telgani &amp; Zimam (1M+ users).</span></div>'
     );
 
     /* ==================== ZONE 3B: UAE & KSA 1M+ SKY SCALE (X: 10400 .. 15450, Y: -150) ==================== */
@@ -1626,15 +1552,15 @@
     html.push(
       '<div class="w-center rig-mounted" style="left:11245px;top:50px;z-index:5" data-wx="11245" data-wy="-150">' +
         '<div class="cv-card cv-card-sky pop-target">' +
-          '<p class="c-eyebrow">Apr 2021 to Jan 2024 · UAE &amp; KSA</p>' +
+          '<p class="c-eyebrow">2021 to 2022 · UAE &amp; KSA</p>' +
           '<h3>Mobile World &amp; Squadio</h3>' +
-          '<p class="cv-sub">Full-Stack Engineer &amp; Tech Lead (5 Devs)</p>' +
+          '<p class="cv-sub">Tech Lead (5 Devs) &amp; Senior Engineer</p>' +
           '<ul class="cv-list">' +
-            '<li>Shipped low-code Bot Builder &amp; 15+ WhatsApp engines (&lt;200ms)</li>' +
-            '<li>Introduced Agile Scrum, cutting release cycles from 1 month to 1 week</li>' +
-            '<li>Led Squadio KSA builds: Aklat (+35% conversion), Eat-Hub &amp; Soiree</li>' +
+            '<li>Built low-code chatbot platforms &amp; WhatsApp Business engines (&lt;200ms)</li>' +
+            '<li>Introduced Scrum &amp; reusable Vue components (1 month to 1 week releases)</li>' +
+            '<li>Joined Squadio (Dec 2022), embedded with Telgani &amp; Zimam (1M+ users)</li>' +
           '</ul>' +
-          '<div class="chip-row"><span class="chip">Node.js</span><span class="chip">Vue</span><span class="chip">Odoo ERP</span><span class="chip">Moyasar</span></div>' +
+          '<div class="chip-row"><span class="chip">Node.js</span><span class="chip">Vue</span><span class="chip">WhatsApp API</span><span class="chip">Scrum</span></div>' +
         '</div>' +
       '</div>'
     );
@@ -1659,16 +1585,16 @@
           '<p class="c-eyebrow">Feb 2024 to Jul 2025 · Telgani (via Squadio)</p>' +
           '<h3>Senior Backend Engineer</h3>' +
           '<ul class="cv-list">' +
-            '<li>1M+ user KSA mobility marketplace across Saudi airports &amp; cities</li>' +
-            '<li>Re-architected booking &amp; double-entry wallet APIs (-60% latency)</li>' +
+            '<li>1M+ user KSA car rental marketplace across Saudi airports &amp; cities</li>' +
+            '<li>Re-architected core booking &amp; payment flows (-60% API latency)</li>' +
             '<li>Moyasar, Apple Pay, MADA &amp; Odoo ERP with 90%+ automated coverage</li>' +
           '</ul>' +
-          '<div class="chip-row"><span class="chip">Laravel</span><span class="chip">TypeScript</span><span class="chip">MySQL + Redis</span><span class="chip">DataDog</span></div>' +
+          '<div class="chip-row"><span class="chip">Laravel</span><span class="chip">MySQL + Redis</span><span class="chip">Moyasar</span><span class="chip">Odoo ERP</span></div>' +
         '</div>' +
       '</div>'
     );
 
-    html.push(monitorHtml({ x: 13288, top: 36, camY: -150, theme: 'sky', kind: 'image', src: 'assets/images/telgani-hero.webp', title: 'Telgani KSA (1M+ Users)', tag: '2024 to 2025', caption: 'High-concurrency booking, payments & wallet ledger.' }));
+    html.push(monitorHtml({ x: 13288, top: 36, camY: -150, theme: 'sky', kind: 'image', src: 'assets/images/telgani-hero.webp', title: 'Telgani KSA (1M+ Users)', tag: '2024 to 2025', caption: 'Car rental marketplace across KSA airports & cities.' }));
 
     html.push(
       '<div class="w-center rig-mounted" style="left:13841px;top:56px;z-index:5" data-wx="13841" data-wy="-150">' +
@@ -1680,7 +1606,7 @@
             '<li><b>Legal PDF Pipeline:</b> DOCX templates, signatures, Hijri &amp; cache</li>' +
             '<li><b>Unified Storage:</b> single Local / GCS / S3 layer with signed URLs</li>' +
           '</ul>' +
-          '<div class="chip-row"><span class="chip">Laravel</span><span class="chip">Vue 3</span><span class="chip">GCS / S3</span><span class="chip">unoserver</span></div>' +
+          '<div class="chip-row"><span class="chip">Laravel</span><span class="chip">RMS / OMS</span><span class="chip">GCS / S3</span><span class="chip">unoserver</span></div>' +
         '</div>' +
       '</div>'
     );
@@ -1693,6 +1619,24 @@
     );
 
     /* ==================== ZONE 4B: BDS ERP & SMARTX FACTORY (X: 15450 .. 19600, Y: 950) ==================== */
+    // Bolted 1.0x Articulated Industrial Robotic Arm #1 (world floor Y=1670; fixed world X=15820 so it never slides during scroll!)
+    html.push(
+      '<svg class="w-grounded" style="left:15820px;top:1670px;width:96px;height:245px;z-index:3;pointer-events:none;overflow:visible" viewBox="0 0 96 245" aria-hidden="true">' +
+        '<rect x="0" y="210" width="96" height="35" rx="4" fill="#334155"/><rect x="14" y="182" width="68" height="28" rx="4" fill="#1e293b"/>' +
+        '<g transform="translate(48,182)"><g class="robot-arm1-lower">' +
+          '<rect x="-14" y="-114" width="28" height="122" rx="12" fill="#f59e0b"/><rect x="-6" y="-98" width="12" height="86" rx="4" fill="#d97706"/>' +
+          '<circle cx="0" cy="0" r="18" fill="#334155"/><circle cx="0" cy="0" r="8" fill="#94a3b8"/>' +
+          '<g transform="translate(0,-114)"><g class="robot-arm1-upper">' +
+            '<rect x="-12" y="-110" width="24" height="118" rx="10" fill="#fb923c"/>' +
+            '<circle cx="0" cy="0" r="15" fill="#1e293b"/><circle cx="0" cy="0" r="6" fill="#38bdf8"/>' +
+            '<rect x="-9" y="-128" width="18" height="22" rx="4" fill="#475569"/>' +
+            '<path d="M-7 -128 L-10 -140 L-4 -140 M7 -128 L10 -140 L4 -140" stroke="#94a3b8" stroke-width="2.6" stroke-linecap="round" fill="none"/>' +
+            '<circle cx="0" cy="-131" r="3.5" fill="#22d3ee"/>' +
+          '</g></g>' +
+        '</g></g>' +
+      '</svg>'
+    );
+
     // All 3 Factory boxes suspended cleanly at top: 1138px from orange Overhead Gantry Crane Trolleys riding the I-beam (Y=1048..1060)!
     html.push(
       '<div class="w-center rig-mounted" style="left:16320px;top:1138px;z-index:5" data-wx="16320" data-wy="950">' +
@@ -1702,10 +1646,10 @@
           '<h3>Multi-Tenant ERP &amp; SmartX IIoT</h3>' +
           '<ul class="cv-list">' +
             '<li>DB-per-tenant PostgreSQL 16 across Egypt &amp; KSA + pg_dump backups</li>' +
-            '<li>pg-boss &amp; Decimal.js workers over 450k+ ledger rows (0.1 to 0.4s)</li>' +
+            '<li>pg-boss &amp; Decimal.js workers over 450k+ ledger rows</li>' +
             '<li>633 automated Vitest unit &amp; DB-backed integration tests in CI</li>' +
           '</ul>' +
-          '<div class="chip-row"><span class="chip">Next.js 16</span><span class="chip">Prisma 7</span><span class="chip">NestJS</span><span class="chip emerald">633 Tests</span></div>' +
+          '<div class="chip-row"><span class="chip">Next.js 16</span><span class="chip">React 19</span><span class="chip">TypeScript</span><span class="chip">Prisma 7</span><span class="chip emerald">633 Tests</span></div>' +
         '</div>' +
       '</div>'
     );
@@ -1788,49 +1732,72 @@
       '</div>'
     );
 
-    // Dynamic Escort Quadcopter Drone inside Zone 4B (positioned cleanly in engine.js)
+    // Bolted 1.0x Articulated Industrial Robotic Arm #2 (world floor Y=1670; fixed world X=18920 so it never slides during scroll!)
+    html.push(
+      '<svg class="w-grounded" style="left:18920px;top:1670px;width:136px;height:270px;z-index:3;pointer-events:none;overflow:visible" viewBox="0 0 136 270" aria-hidden="true">' +
+        '<rect x="20" y="235" width="96" height="35" rx="4" fill="#334155"/><rect x="34" y="207" width="68" height="28" rx="4" fill="#1e293b"/>' +
+        '<g transform="translate(68,207)"><g class="robot-arm2-lower">' +
+          '<rect x="-14" y="-117" width="28" height="122" rx="12" fill="#f59e0b"/><rect x="-6" y="-101" width="12" height="86" rx="4" fill="#d97706"/>' +
+          '<circle cx="0" cy="0" r="18" fill="#334155"/><circle cx="0" cy="0" r="8" fill="#94a3b8"/>' +
+          '<g transform="translate(0,-117)"><g class="robot-arm2-upper">' +
+            '<rect x="-12" y="-110" width="24" height="118" rx="10" fill="#fb923c"/>' +
+            '<circle cx="0" cy="0" r="15" fill="#1e293b"/><circle cx="0" cy="0" r="6" fill="#38bdf8"/>' +
+            '<rect x="-9" y="-128" width="18" height="22" rx="4" fill="#475569"/>' +
+            '<path d="M-7 -128 L-10 -140 L-4 -140 M7 -128 L10 -140 L4 -140" stroke="#94a3b8" stroke-width="2.6" stroke-linecap="round" fill="none"/>' +
+            '<circle cx="0" cy="-131" r="3.5" fill="#22d3ee"/>' +
+          '</g></g>' +
+        '</g></g>' +
+      '</svg>'
+    );
+
+    // Dynamic Escort Quadcopter Drone inside Zone 4B (matches classic.html drone design; positioned cleanly in engine.js)
     html.push(
       '<div class="factory-drone" id="factoryDrone" style="transform:translate3d(16350px,1490px,0)" aria-hidden="true">' +
         '<div class="drone-bob">' +
-          '<svg viewBox="0 0 140 84">' +
-            // Landing skids & shock struts
-            '<path d="M52 46 L42 68 H34 M88 46 L98 68 H106 M40 68 H100" stroke="#475569" stroke-width="2.6" stroke-linecap="round" fill="none"/>' +
-            // Swept carbon-slate rotor booms & alloy motor pods
-            '<path d="M52 34 L24 22 M88 34 L116 22" stroke="#334155" stroke-width="4.5" stroke-linecap="round"/>' +
-            '<rect x="19" y="18" width="10" height="10" rx="3" fill="#475569"/>' +
-            '<rect x="111" y="18" width="10" height="10" rx="3" fill="#475569"/>' +
-            // Spinning rotor blur discs (strictly inside nested static translate wrappers)
-            '<g transform="translate(24,18)"><g class="rotor-blur"><ellipse rx="22" ry="4" fill="#94a3b8" opacity=".45"/><ellipse rx="14" ry="2.5" fill="#f87171" opacity=".82"/></g></g>' +
-            '<g transform="translate(116,18)"><g class="rotor-blur"><ellipse rx="22" ry="4" fill="#94a3b8" opacity=".45"/><ellipse rx="14" ry="2.5" fill="#f87171" opacity=".82"/></g></g>' +
-            // Aerodynamic dual-tone carbon fuselage + top LIDAR dome + status strip
-            '<path d="M46 31 Q70 22 94 31 L98 42 Q70 48 42 42 Z" fill="#1e293b"/>' +
-            '<path d="M48 30 Q70 23 92 30 L88 36 Q70 32 52 36 Z" fill="#334155"/>' +
-            '<rect x="61" y="21" width="18" height="6" rx="3" fill="#0f172a"/>' +
-            '<rect x="52" y="37" width="36" height="3" rx="1.5" fill="#38bdf8" opacity=".88"/>' +
-            // Optical vision gimbal pod + red vision sensor lens
-            '<rect x="62" y="45" width="16" height="13" rx="6" fill="#0f172a"/>' +
-            '<circle cx="70" cy="52" r="4.5" fill="#ef4444"/><circle cx="71.5" cy="50.5" r="1.4" fill="#fecaca"/>' +
+          '<svg viewBox="0 0 140 84" focusable="false">' +
+            '<defs>' +
+              '<linearGradient id="dBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4f5c"/><stop offset="1" stop-color="#262a33"/></linearGradient>' +
+              '<radialGradient id="dGlow"><stop offset="0" stop-color="#e63946" stop-opacity=".45"/><stop offset="1" stop-color="#e63946" stop-opacity="0"/></radialGradient>' +
+              '<radialGradient id="dRotor"><stop offset=".55" stop-color="#e63946" stop-opacity=".9"/><stop offset="1" stop-color="#e63946" stop-opacity="0"/></radialGradient>' +
+              '<radialGradient id="dLed"><stop offset="0" stop-color="#ff3b47" stop-opacity=".9"/><stop offset="1" stop-color="#ff3b47" stop-opacity="0"/></radialGradient>' +
+            '</defs>' +
+            '<ellipse cx="70" cy="44" rx="62" ry="30" fill="url(#dGlow)" opacity=".35"/>' +
+            '<g class="rt" transform="translate(32 25)"><ellipse class="rb" rx="18" ry="4.5"/><g class="bl rotor-blur"><line x1="-18" x2="18" y1="0" y2="0"/></g></g>' +
+            '<g class="rt" transform="translate(108 25)"><ellipse class="rb" rx="18" ry="4.5"/><g class="bl rotor-blur" style="animation-delay:-.04s"><line x1="-18" x2="18" y1="0" y2="0"/></g></g>' +
+            '<path class="arm" d="M56 38 L32 26 M84 38 L108 26"/>' +
+            '<path class="leg" d="M57 54 L51 74 M83 54 L89 74 M44 74 H60 M80 74 H96"/>' +
+            '<rect x="50" y="34" width="40" height="22" rx="10" fill="url(#dBody)" stroke="rgba(255,255,255,.2)"/>' +
+            '<path d="M58 38 Q70 33 82 38" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1.4" stroke-linecap="round"/>' +
+            '<path class="arm" d="M54 50 L22 60 M86 50 L118 60"/>' +
+            '<g class="rt" transform="translate(22 59)"><ellipse class="rb" rx="22" ry="5.5"/><g class="bl rotor-blur" style="animation-delay:-.08s"><line x1="-22" x2="22" y1="0" y2="0"/></g></g>' +
+            '<g class="rt" transform="translate(118 59)"><ellipse class="rb" rx="22" ry="5.5"/><g class="bl rotor-blur" style="animation-delay:-.12s"><line x1="-22" x2="22" y1="0" y2="0"/></g></g>' +
+            '<circle cx="22" cy="59" r="3" class="hub"/><circle cx="118" cy="59" r="3" class="hub"/><circle cx="32" cy="25" r="2.6" class="hub"/><circle cx="108" cy="25" r="2.6" class="hub"/>' +
+            '<circle class="led-glow" cx="70" cy="42" r="8" fill="url(#dLed)" opacity="0"/>' +
+            '<circle class="led" cx="70" cy="42" r="2.2" fill="#ff4d58"/>' +
           '</svg>' +
         '</div>' +
       '</div>'
     );
 
-    /* ==================== ZONE 5B: APPLIED AI & AGENTS (X: 19600 .. 22900, Y: -600) ==================== */
+    /* ==================== ZONE 5B: AI & LLM INTEGRATIONS (X: 19600 .. 22900, Y: -600) ==================== */
     // All 3 deep-space AI cards powered by twin smoking orbital rocket thrusters bolted underneath!
     html.push(
-      '<div class="w-center rig-mounted" style="left:20220px;top:-434px;z-index:5" data-wx="20220" data-wy="-600">' +
+      '<div class="w-center rig-mounted" style="left:20220px;top:-470px;z-index:5" data-wx="20220" data-wy="-600">' +
         '<div class="cv-card cv-card-dark cv-ai-card pop-target">' +
-          '<p class="c-eyebrow">2026 · Applied AI &amp; Open Source</p>' +
-          '<h3>Production AI Agents &amp; RAG</h3>' +
+          '<p class="c-eyebrow">Today · Architecture &amp; AI &amp; LLM Integrations</p>' +
+          '<h3>Core Backend &amp; AI Agents</h3>' +
           '<ul class="cv-list">' +
-            '<li>Bilingual Arabic &amp; English LangGraph.js + Claude API + pgvector RAG</li>' +
-            '<li>Deterministic Zod routing, code-level citation guards &amp; CI evals</li>' +
-            '<li>Multi-agent parallel git workflow with hands-on architecture review</li>' +
+            '<li>13 years of hands-on engineering with Node.js, NestJS, TypeScript &amp; Laravel</li>' +
+            '<li>Bilingual Arabic &amp; English LangGraph.js + Anthropic SDK + pgvector RAG</li>' +
+            '<li>Parallel AI coding agents on isolated branches with manual architecture review</li>' +
           '</ul>' +
+          '<div class="cv-pillars">' +
+            '<div class="cv-pillar"><b>Senior System Architecture</b><span>Node.js · NestJS · TypeScript · Laravel · PostgreSQL · Redis</span></div>' +
+            '<div class="cv-pillar"><b>Forward-Deployed Execution</b><span>Discovery · Legacy Modernization · End-to-End Delivery</span></div>' +
+            '<div class="cv-pillar"><b>AI &amp; LLM Integrations</b><span>LangGraph.js · pgvector RAG · Agentic Workflows · Evals</span></div>' +
+          '</div>' +
           '<div class="repo-links">' +
             '<a class="repo-link" href="https://github.com/m-medhat-dev/real-estate-agent" target="_blank" rel="noopener">real-estate-agent &#8599;</a>' +
-            '<a class="repo-link" href="https://github.com/m-medhat-dev/Order-and-Payment-Management-API" target="_blank" rel="noopener">Order-Payment-API &#8599;</a>' +
-            '<a class="repo-link" href="https://github.com/m-medhat-dev/mini-wallet" target="_blank" rel="noopener">mini-wallet &#8599;</a>' +
           '</div>' +
         '</div>' +
         spaceBoosterHtml(360) +
@@ -1868,7 +1835,7 @@
         '<div class="card card-dark finale-card pop-target">' +
           '<div class="finale-top">' +
             '<div class="finale-avatar-wrap">' +
-              '<img class="finale-avatar" src="assets/images/mohamed-medhat.webp" alt="Mohamed Medhat">' +
+              '<img class="finale-avatar" src="assets/images/mohamed-medhat.webp?v=2" alt="Mohamed Medhat">' +
               '<i class="finale-dot" aria-hidden="true"></i>' +
             '</div>' +
             '<div>' +
@@ -1877,7 +1844,7 @@
               '<span style="font-size:12.5px;color:#94a3b8">Senior Software Engineer · Giza, Egypt (GMT+2)</span>' +
             '</div>' +
           '</div>' +
-          '<p>Open to Senior Backend, Full-Stack, Applied AI, and Forward-Deployed Engineering roles (Full-Time or B2B Remote across EMEA &amp; US timezones).</p>' +
+          '<p>Open to Senior Backend, Full-Stack, AI Engineer, and Forward-Deployed Engineering roles (Full-Time or B2B Remote across EMEA &amp; US timezones).</p>' +
           '<div class="finale-cta-grid">' +
             '<a class="f-btn primary" href="mailto:m.medhat.developer@gmail.com">Email Me</a>' +
             '<a class="f-btn primary" href="https://calendly.com/m-medhat-developer/let-s-talk" target="_blank" rel="noopener">Book a 20-Min Call</a>' +
@@ -1885,7 +1852,7 @@
           '<div class="finale-links-row">' +
             '<a class="f-btn" href="https://www.linkedin.com/in/mohamed-medhat-4b646b165/" target="_blank" rel="noopener">LinkedIn</a>' +
             '<a class="f-btn" href="https://github.com/m-medhat-dev" target="_blank" rel="noopener">GitHub</a>' +
-            '<a class="f-btn" href="assets/cv/cv-node.pdf" download="Mohamed Medhat CV.pdf">CV PDF</a>' +
+            '<a class="f-btn" href="assets/cv/cv-node.pdf" download="Mohamed Medhat CV.pdf">CV</a>' +
             '<a class="f-btn" href="classic.html">Classic</a>' +
             '<button type="button" class="f-btn" id="replayJourneyBtn">Replay</button>' +
           '</div>' +
@@ -1926,42 +1893,6 @@
       '<div class="hero-sprite sprite-left"></div>';
   }
 
-  function buildExecutiveModal() {
-    var skillsHtml = CAREER.skills.map(function (s) {
-      return '<div class="exec-skill"><b>' + s.label + '</b>' + s.text + '</div>';
-    }).join('');
-    var rolesHtml = CAREER.roles.map(function (r) {
-      return '' +
-        '<div class="exec-role">' +
-          '<div class="exec-role-head"><b>' + r.title + ' · ' + r.co + '</b><span>' + r.dates + '</span></div>' +
-          '<p>' + r.text + '</p>' +
-        '</div>';
-    }).join('');
-    var mediaHtml = CAREER.gallery.map(function (g) {
-      return '' +
-        '<button type="button" class="exec-media-btn" data-lightbox="' + g.kind + '" data-src="' + g.src + '">' +
-          '<img src="' + g.poster + '" alt="' + g.title + '">' +
-          '<div>' + g.title + '</div>' +
-        '</button>';
-    }).join('');
-
-    return '' +
-      '<p class="exec-summary">' + CAREER.summary + '</p>' +
-      '<div class="exec-stats">' +
-        '<div class="exec-stat"><b>12+ Yrs</b><span>Production Backend &amp; Full-Stack</span></div>' +
-        '<div class="exec-stat"><b>1M+ Users</b><span>Telgani &amp; Zimam Scale</span></div>' +
-        '<div class="exec-stat"><b>-60% Latency</b><span>SQL Tuning + Redis Cache</span></div>' +
-        '<div class="exec-stat"><b>100% Evals</b><span>22 AI Cases + 1,200+ Tests</span></div>' +
-      '</div>' +
-      '<div><div class="exec-sec-title">Technical Stack</div><div class="exec-skills">' + skillsHtml + '</div></div>' +
-      '<div><div class="exec-sec-title">Zero-Gap Career Timeline</div><div class="exec-timeline">' + rolesHtml + '</div></div>' +
-      '<div><div class="exec-sec-title">Live Project Previews (Click Any to Inspect)</div><div class="exec-media-grid">' + mediaHtml + '</div></div>' +
-      '<div class="finale-cta-grid">' +
-        '<a class="f-btn primary" href="mailto:m.medhat.developer@gmail.com">m.medhat.developer@gmail.com</a>' +
-        '<a class="f-btn primary" href="https://calendly.com/m-medhat-developer/let-s-talk" target="_blank" rel="noopener">Schedule 20-Min Call</a>' +
-      '</div>';
-  }
-
   function renderMinimapGeometry() {
     var d = PATH_POINTS.map(function (pt, idx) {
       var m = toMinimap(pt.x, pt.y);
@@ -1990,6 +1921,7 @@
     TOTAL_LEN: TOTAL_LEN,
     WAYPOINTS: WAYPOINTS,
     toMinimap: toMinimap,
+    progressForPoint: progressForPoint,
     mount: function () {
       var backdrops = document.getElementById('worldBackdrops');
       var far = document.getElementById('parallaxFar');
@@ -1997,7 +1929,6 @@
       var world = document.getElementById('world');
       var fore = document.getElementById('parallaxFore');
       var hero = document.getElementById('hero');
-      var execBody = document.getElementById('execBody');
 
       if (backdrops) backdrops.innerHTML = buildBackdropsLayer();
       if (far) far.innerHTML = buildFarLayer();
@@ -2007,7 +1938,6 @@
         hero.insertAdjacentHTML('beforebegin', buildWorldLayer());
       }
       if (fore) fore.innerHTML = buildForeLayer();
-      if (execBody) execBody.innerHTML = buildExecutiveModal();
       renderMinimapGeometry();
     }
   };

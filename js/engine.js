@@ -10,6 +10,7 @@
   var TOTAL_LEN = Scenes.TOTAL_LEN;
   var WAYPOINTS = Scenes.WAYPOINTS;
 
+  var stageEl = document.getElementById('stage');
   var skyCanvas = document.getElementById('skyCanvas');
   var skyCtx = skyCanvas ? skyCanvas.getContext('2d') : null;
   var worldStage = document.getElementById('worldStage');
@@ -37,6 +38,18 @@
   var farCosmosEl = document.getElementById('farCosmos');
   var midGulfCloudsEl = document.getElementById('midGulfClouds');
   var vaultBedrockEl = document.getElementById('vaultBedrock');
+  var skillRackEl = document.getElementById('skillRack');
+  var craneHoistLine = document.getElementById('craneHoistLine');
+  var craneHookGroup = document.getElementById('craneHookGroup');
+  var venueCraneLoad = document.getElementById('venueCraneLoad');
+  var heliRigWrap = document.getElementById('heliRigWrap');
+  var heliBannerCard = document.getElementById('heliBannerCard');
+  var heliCableL = document.getElementById('heliCableL');
+  var heliCableR = document.getElementById('heliCableR');
+  var heliClamps = document.getElementById('heliClamps');
+
+  var craneTarget = 0, craneAnim = 0, craneFrom = 0, craneStartT = 0, CRANE_DUR = 1150;
+  var heliTarget = 0, heliAnim = 0, heliFrom = 0, heliStartT = 0, HELI_DUR = 1250;
 
   var eraYearEl = document.getElementById('eraYear');
   var eraTitleEl = document.getElementById('eraTitle');
@@ -377,6 +390,8 @@
   var countersDone = false;
   var lastMode = '';
   var lastEra = '';
+  var lastCamX = 0;
+  var lastCamY = 0;
 
   function resize() {
     viewW = window.innerWidth;
@@ -467,6 +482,8 @@
     var heroX = pt.x;
     var camX = pt.x + (isMobile ? pt.shaftShift : 0);
     var camY = pt.y;
+    lastCamX = camX;
+    lastCamY = camY;
 
     // Hero starts centered on Cairo Corniche (x=0) and lands cleanly on the left Moon at the Finale
     var planetX = isMobile ? 23700 : 23205;
@@ -755,6 +772,60 @@
     if (illusCoordsEl) {
       illusCoordsEl.textContent = 'x: ' + Math.round(pt.x) + ' · y: ' + Math.round(pt.y) + ' · ' + pt.mode;
     }
+    if (venueCraneLoad || craneHoistLine) {
+      var nextCrane = craneTarget;
+      if (camY < 450 && camX >= 5250 - Math.min(halfLogW * 0.72, 560) && camX <= 5250 + halfLogW + 320) {
+        nextCrane = 1;
+      } else if (camY > 650 || camX < 4150 || camX > 7000) {
+        nextCrane = 0;
+      }
+      if (nextCrane !== craneTarget) {
+        craneFrom = craneAnim;
+        craneTarget = nextCrane;
+        craneStartT = time;
+      }
+      var cu = craneTarget === craneAnim ? 1 : clamp((time - craneStartT) / CRANE_DUR, 0, 1);
+      var ce = 1 - Math.pow(1 - cu, 3);
+      craneAnim = craneFrom + (craneTarget - craneFrom) * ce;
+      var craneDropY = (1 - craneAnim) * (isMobile ? 70 : 135);
+      if (craneHoistLine) craneHoistLine.setAttribute('y2', (82 + craneDropY).toFixed(2));
+      if (craneHookGroup) craneHookGroup.setAttribute('transform', 'translate(0,' + craneDropY.toFixed(2) + ')');
+      if (venueCraneLoad) venueCraneLoad.style.transform = 'translate3d(0,' + craneDropY.toFixed(2) + 'px,0)';
+    }
+
+    if (heliRigWrap || heliBannerCard) {
+      var nextHeli = heliTarget;
+      if (camY < 450 && camX >= 6030 - Math.min(halfLogW * 0.72, 560) && camX <= 6030 + halfLogW + 320) {
+        nextHeli = 1;
+      } else if (camY > 650 || camX < 4800 || camX > 7400) {
+        nextHeli = 0;
+      }
+      if (nextHeli !== heliTarget) {
+        heliFrom = heliAnim;
+        heliTarget = nextHeli;
+        heliStartT = time;
+      }
+      var hu = heliTarget === heliAnim ? 1 : clamp((time - heliStartT) / HELI_DUR, 0, 1);
+      var he = 1 - Math.pow(1 - hu, 3);
+      heliAnim = heliFrom + (heliTarget - heliFrom) * he;
+      var heliMaxLift = isMobile ? 105 : 175;
+      var hoverBob = heliAnim > 0.05 ? Math.sin(time * 0.0024) * 3.5 * heliAnim : 0;
+      var heliRigY = -(1 - heliAnim) * heliMaxLift + hoverBob;
+      var cablePullY = -(1 - heliAnim) * 24;
+      if (heliRigWrap) heliRigWrap.style.transform = 'translate3d(0,' + heliRigY.toFixed(2) + 'px,0)';
+      if (heliBannerCard) heliBannerCard.style.transform = 'translate3d(0,' + cablePullY.toFixed(2) + 'px,0)';
+      if (heliCableL) heliCableL.setAttribute('y2', (102 + cablePullY).toFixed(2));
+      if (heliCableR) heliCableR.setAttribute('y2', (102 + cablePullY).toFixed(2));
+      if (heliClamps) heliClamps.setAttribute('transform', 'translate(0,' + cablePullY.toFixed(2) + ')');
+    }
+
+    if (skillRackEl) {
+      if (camY > 980 && Math.abs(7980 - camX) < halfLogW + 80) {
+        if (!skillRackEl.classList.contains('bars-lit')) skillRackEl.classList.add('bars-lit');
+      } else if (camY < 600 || Math.abs(7980 - camX) > halfLogW + 520) {
+        if (skillRackEl.classList.contains('bars-lit')) skillRackEl.classList.remove('bars-lit');
+      }
+    }
     updateProximityReveals(camX, camY);
     updateVideos(camX, camY, halfLogW);
     updateHudAndMinimap(currentProgress, pt);
@@ -790,6 +861,28 @@
     } else {
       window.scrollTo({ top: top, behavior: 'smooth' });
     }
+  }
+
+  if (stageEl) {
+    stageEl.addEventListener('scroll', function () {
+      if (stageEl.scrollLeft !== 0) stageEl.scrollLeft = 0;
+      if (stageEl.scrollTop !== 0) stageEl.scrollTop = 0;
+    }, { passive: true });
+  }
+
+  if (worldLayer) {
+    worldLayer.addEventListener('focusin', function (e) {
+      if (stageEl) { stageEl.scrollLeft = 0; stageEl.scrollTop = 0; }
+      if (window.scrollX !== 0) window.scrollTo(0, window.scrollY);
+      var anchor = e.target && e.target.closest ? e.target.closest('[data-wx]') : null;
+      if (!anchor || !Scenes.progressForPoint) return;
+      var wx = Number(anchor.dataset.wx || 0);
+      var rawWy = Number(anchor.dataset.wy || 0);
+      var wy = rawWy === 720 ? 0 : rawWy;
+      if (Math.abs(wx - lastCamX) > halfLogW * 0.72 || Math.abs(wy - lastCamY) > 250) {
+        jumpToProgress(Scenes.progressForPoint(wx, wy));
+      }
+    });
   }
 
   function jumpToWaypointId(id) {
