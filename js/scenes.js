@@ -4,21 +4,21 @@
   /* ================= SINGLE SOURCE OF TRUTH: PATH, WAYPOINTS & CAREER DATA ================= */
   var PATH_POINTS = [
     { x: 0,     y: 0,    mode: 'walk',         era: '2007 to 2013',    title: 'Cairo Dawn · The Spark' },
-    { x: 1850,  y: 0,    mode: 'car',          era: '2013 to 2017',    title: 'Ch. 1 · Making the Screen Move' },
-    { x: 5850,  y: 0,    mode: 'walk',         era: '2017 to 2018',    title: 'Ch. 2 · New York Dusk & Venue' },
+    { x: 1850,  y: 0,    mode: 'scooter',      era: '2013 to 2017',    title: 'Ch. 1 · Making the Screen Move' },
+    { x: 5050,  y: 0,    mode: 'walk',         era: '2017 to 2018',    title: 'Ch. 2 · New York Dusk & Venue' },
     { x: 7200,  y: 0,    mode: 'elevator',     era: '2017 to 2018',    title: 'Ch. 2 · Descending to Backend Depths' },
-    { x: 7200,  y: 1150, mode: 'walk-lamp',    era: '2018 to 2021',    title: 'Ch. 2 · Z Novation & Desktop ERPs' },
+    { x: 7200,  y: 1150, mode: 'walk',         era: '2018 to 2021',    title: 'Ch. 2 · Z Novation & Desktop ERPs' },
     { x: 10400, y: 1150, mode: 'jetpack-up',   era: '2021 to 2026',    title: 'Ch. 3 · Launching to Regional Scale' },
     { x: 10400, y: -150, mode: 'jetpack',      era: '2021 to 2026',    title: 'Ch. 3 · UAE & KSA 1M+ Users Scale' },
     { x: 15450, y: -150, mode: 'jetpack-down', era: '2023 to 2026',    title: 'Ch. 4 · Into the BDS Factory Floor' },
     { x: 15450, y: 950,  mode: 'walk-factory', era: 'Jun to Oct 2026', title: 'Ch. 4 · BDS ERP & SmartX IIoT' },
     { x: 19600, y: 950,  mode: 'space',        era: '2026 & Beyond',   title: 'Ch. 5 · Rising into Applied AI' },
-    { x: 19600, y: -300, mode: 'space',        era: '2026 & Beyond',   title: 'Ch. 5 · LangGraph & Agentic AI' },
-    { x: 23700, y: -300, mode: 'finale',       era: 'Available Now',   title: 'Executive Landing · Let\'s Talk' }
+    { x: 19600, y: -600, mode: 'space',        era: '2026 & Beyond',   title: 'Ch. 5 · LangGraph & Agentic AI' },
+    { x: 23700, y: -600, mode: 'finale',       era: 'Available Now',   title: 'Executive Landing · Let\'s Talk' }
   ];
 
   var WORLD_MAX_X = 23700;
-  var WORLD_MIN_Y = -300;
+  var WORLD_MIN_Y = -600;
   var WORLD_MAX_Y = 1150;
   function toMinimap(x, y) {
     return {
@@ -52,11 +52,11 @@
   var WAYPOINTS = [
     { id: 'story',   label: '2007',       short: '07',   title: 'Prologue: Cairo Dawn (2007 to 2013)',            x: 0,     y: 0 },
     { id: 'ch1',     label: '2013',       short: '13',   title: 'Chapter 1: Making the Screen Move (2013 to 2017)', x: 1850, y: 0 },
-    { id: 'ch2',     label: '2017',       short: '17',   title: 'Chapter 2: New York & Backend Forge (2017 to 2021)', x: 6780, y: 0 },
+    { id: 'ch2',     label: '2017',       short: '17',   title: 'Chapter 2: New York & Backend Forge (2017 to 2021)', x: 6180, y: 0 },
     { id: 'ch3',     label: '2021',       short: '21',   title: 'Chapter 3: UAE & KSA 1M+ Scale (2021 to 2026)', x: 11580, y: -150 },
     { id: 'ch4',     label: 'BDS · IIoT', short: 'BDS',  title: 'Chapter 4: BDS ERP & SmartX Factory (2023 to 2026)', x: 16120, y: 950 },
-    { id: 'ch5',     label: '2026 AI',    short: 'AI',   title: 'Chapter 5: Applied AI & LangGraph (2026)',       x: 20880, y: -300 },
-    { id: 'contact', label: 'Contact',    short: 'Hire', title: 'Executive Landing Pad & CV',                     x: 23700, y: -300 }
+    { id: 'ch5',     label: '2026 AI',    short: 'AI',   title: 'Chapter 5: Applied AI & LangGraph (2026)',       x: 20880, y: -600 },
+    { id: 'contact', label: 'Contact',    short: 'Hire', title: 'Executive Landing Pad & CV',                     x: 23700, y: -600 }
   ].map(function (wp) {
     wp.p = progressForPoint(wp.x, wp.y);
     wp.mm = toMinimap(wp.x, wp.y);
@@ -124,16 +124,15 @@
   function pxFore(anchorX) { return Math.round(anchorX * 1.14); }
 
   function billboardHtml(opts) {
-    var themeCls = opts.theme === 'day' ? 'bb-day' : 'bb-dark';
+    var themeCls = opts.theme === 'day' ? 'bb-day' : (opts.theme === 'space' ? 'bb-dark bb-space' : 'bb-dark');
     var mediaInner = opts.kind === 'video'
       ? '<img class="bb-poster" src="' + opts.poster + '" alt="' + opts.title + '"><video muted loop playsinline preload="none" data-src="' + opts.src + '"></video>'
       : '<img src="' + opts.src + '" alt="' + opts.title + '">';
-    var hintLabel = opts.kind === 'video' ? 'Tap / Click to watch' : 'Click to inspect';
     return '' +
       '<figure class="billboard ' + themeCls + ' w-grounded" style="left:' + opts.x + 'px;top:' + opts.groundY + 'px;" ' +
-      'data-lightbox="' + opts.kind + '" data-src="' + opts.src + '" data-wx="' + opts.x + '" data-wy="' + opts.groundY + '" tabindex="0" role="button" aria-label="Inspect ' + opts.title + '">' +
+      'data-lightbox="' + opts.kind + '" data-src="' + opts.src + '" data-wx="' + opts.x + '" data-wy="' + opts.groundY + '" tabindex="0" role="button" aria-label="Preview ' + opts.title + '">' +
         '<div class="bb-screen pop-target">' +
-          '<div class="bb-media">' + mediaInner + '<span class="bb-expand">' + hintLabel + '</span></div>' +
+          '<div class="bb-media">' + mediaInner + '</div>' +
           '<figcaption class="bb-cap">' +
             '<div class="bb-cap-top"><b>' + opts.title + '</b><span class="bb-era-tag">' + opts.tag + '</span></div>' +
             '<span>' + opts.caption + '</span>' +
@@ -141,6 +140,254 @@
         '</div>' +
         '<div class="bb-pillars"><div class="bb-pillar"></div><div class="bb-pillar"></div></div>' +
       '</figure>';
+  }
+
+  /* ----------------- DIEGETIC WORLD MOUNT HELPERS (HANGERS, CRANES, HELI, PLANES, BOOSTERS) ----------------- */
+  function vaultHangerHtml(spanW) {
+    var w = spanW || 280;
+    return '' +
+      '<svg class="rig-svg-top" style="top:-80px;width:' + w + 'px;height:84px" viewBox="0 0 320 84" aria-hidden="true">' +
+        // Left & right steel pipe clamp collars gripping overhead Vault fiber conduit (world Y=1269..1291)
+        '<rect x="34" y="0" width="24" height="26" rx="4" fill="#1e293b" stroke="#475569" stroke-width="2"/>' +
+        '<rect x="38" y="6" width="16" height="14" rx="2" fill="#0f172a"/>' +
+        '<circle cx="46" cy="13" r="3" fill="#38bdf8"/>' +
+        '<rect x="262" y="0" width="24" height="26" rx="4" fill="#1e293b" stroke="#475569" stroke-width="2"/>' +
+        '<rect x="266" y="6" width="16" height="14" rx="2" fill="#0f172a"/>' +
+        '<circle cx="274" cy="13" r="3" fill="#38bdf8"/>' +
+        // Twin brushed-steel ceiling hanger rods + turnbuckles
+        '<rect x="43" y="25" width="6" height="53" fill="#475569"/><rect x="43" y="25" width="2" height="53" fill="#94a3b8" opacity=".6"/>' +
+        '<rect x="271" y="25" width="6" height="53" fill="#475569"/><rect x="271" y="25" width="2" height="53" fill="#94a3b8" opacity=".6"/>' +
+        '<rect x="40" y="44" width="12" height="12" rx="2.5" fill="#334155" stroke="#64748b" stroke-width="1.2"/>' +
+        '<rect x="268" y="44" width="12" height="12" rx="2.5" fill="#334155" stroke="#64748b" stroke-width="1.2"/>' +
+        // Bolted steel mounting brackets gripping top corners of card
+        '<rect x="35" y="72" width="22" height="12" rx="3" fill="#334155" stroke="#38bdf8" stroke-opacity=".55" stroke-width="1.4"/>' +
+        '<rect x="263" y="72" width="22" height="12" rx="3" fill="#334155" stroke="#38bdf8" stroke-opacity=".55" stroke-width="1.4"/>' +
+      '</svg>';
+  }
+
+  function factoryCraneHtml(spanW) {
+    var w = spanW || 320;
+    return '' +
+      '<svg class="rig-svg-top" style="top:-104px;width:' + w + 'px;height:108px" viewBox="0 0 340 108" aria-hidden="true">' +
+        // Rolling steel trolley flange wheels riding squarely on the orange I-beam (world Y=1048..1060)
+        '<circle cx="72" cy="13" r="6.5" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>' +
+        '<circle cx="106" cy="13" r="6.5" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>' +
+        '<circle cx="234" cy="13" r="6.5" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>' +
+        '<circle cx="268" cy="13" r="6.5" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>' +
+        // Heavy industrial orange overhead gantry crane trolley housing
+        '<rect x="54" y="8" width="232" height="24" rx="5" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>' +
+        '<rect x="74" y="13" width="192" height="12" rx="2.5" fill="#1e293b"/>' +
+        '<rect x="86" y="17" width="38" height="4" rx="2" fill="#f59e0b" opacity=".8"/>' +
+        '<rect x="216" y="17" width="38" height="4" rx="2" fill="#f59e0b" opacity=".8"/>' +
+        '<circle cx="170" cy="19" r="3.5" fill="#38bdf8"/>' +
+        // Twin winch drums & heavy braided steel hoist cables
+        '<rect x="76" y="31" width="26" height="9" rx="3" fill="#334155"/>' +
+        '<rect x="238" y="31" width="26" height="9" rx="3" fill="#334155"/>' +
+        '<line x1="89" y1="39" x2="89" y2="96" stroke="#cbd5e1" stroke-width="3"/>' +
+        '<line x1="251" y1="39" x2="251" y2="96" stroke="#cbd5e1" stroke-width="3"/>' +
+        // Industrial hoist pulley blocks & bolted shackles clamping top of factory card
+        '<rect x="77" y="84" width="24" height="14" rx="3.5" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>' +
+        '<circle cx="89" cy="91" r="3" fill="#f59e0b"/>' +
+        '<rect x="82" y="97" width="14" height="10" rx="2.5" fill="#475569"/>' +
+        '<rect x="239" y="84" width="24" height="14" rx="3.5" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>' +
+        '<circle cx="251" cy="91" r="3" fill="#f59e0b"/>' +
+        '<rect x="244" y="97" width="14" height="10" rx="2.5" fill="#475569"/>' +
+      '</svg>';
+  }
+
+  function spaceBoosterHtml(spanW) {
+    var w = spanW || 320;
+    return '' +
+      '<svg class="rig-svg-bot" style="bottom:-64px;width:' + w + 'px;height:68px" viewBox="0 0 320 68" aria-hidden="true">' +
+        // Left & right titanium orbital booster pods bolted cleanly under card frame
+        '<g transform="translate(74,0)">' +
+          '<rect x="-15" y="0" width="30" height="7" rx="2" fill="#334155"/>' +
+          '<rect x="-12" y="6" width="24" height="4" rx="1.5" fill="#38bdf8" opacity=".7"/>' +
+          '<polygon points="-10,10 10,10 14,22 -14,22" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>' +
+          // Flickering rocket plasma exhaust flame
+          '<g class="rocket-flame-flicker">' +
+            '<path d="M-8 22 Q0 48 8 22 Z" fill="#f59e0b" opacity=".9"/>' +
+            '<path d="M-4.5 22 Q0 38 4.5 22 Z" fill="#fef08a"/>' +
+          '</g>' +
+          // Billowing soft orbital rocket smoke puffs
+          '<g class="rocket-smoke-1"><circle cx="-4" cy="34" r="6" fill="#cbd5e1"/><circle cx="5" cy="38" r="5" fill="#e2e8f0"/></g>' +
+          '<g class="rocket-smoke-2"><circle cx="3" cy="34" r="5.5" fill="#94a3b8"/><circle cx="-5" cy="39" r="5" fill="#cbd5e1"/></g>' +
+        '</g>' +
+        '<g transform="translate(246,0)">' +
+          '<rect x="-15" y="0" width="30" height="7" rx="2" fill="#334155"/>' +
+          '<rect x="-12" y="6" width="24" height="4" rx="1.5" fill="#38bdf8" opacity=".7"/>' +
+          '<polygon points="-10,10 10,10 14,22 -14,22" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>' +
+          '<g class="rocket-flame-flicker">' +
+            '<path d="M-8 22 Q0 48 8 22 Z" fill="#f59e0b" opacity=".9"/>' +
+            '<path d="M-4.5 22 Q0 38 4.5 22 Z" fill="#fef08a"/>' +
+          '</g>' +
+          '<g class="rocket-smoke-1"><circle cx="4" cy="34" r="6" fill="#cbd5e1"/><circle cx="-5" cy="38" r="5" fill="#e2e8f0"/></g>' +
+          '<g class="rocket-smoke-2"><circle cx="-3" cy="34" r="5.5" fill="#94a3b8"/><circle cx="5" cy="39" r="5" fill="#cbd5e1"/></g>' +
+        '</g>' +
+      '</svg>';
+  }
+
+  function heliLiftHtml() {
+    return '' +
+      '<svg class="rig-svg-top" style="top:-102px;width:290px;height:106px" viewBox="0 0 290 106" aria-hidden="true">' +
+        // Twin taut steel hoist cables from helicopter cargo winch down to monitor top corners
+        '<line x1="145" y1="62" x2="46" y2="102" stroke="#cbd5e1" stroke-width="2.2"/>' +
+        '<line x1="145" y1="62" x2="244" y2="102" stroke="#cbd5e1" stroke-width="2.2"/>' +
+        '<rect x="38" y="96" width="16" height="9" rx="2.5" fill="#f59e0b" stroke="#1e293b" stroke-width="1.4"/>' +
+        '<rect x="236" y="96" width="16" height="9" rx="2.5" fill="#f59e0b" stroke="#1e293b" stroke-width="1.4"/>' +
+        // Editorial NYC Twilight Cargo Helicopter
+        '<g transform="translate(0,2)">' +
+          // Main rotor mast & fast-spinning rotor blur disc
+          '<rect x="142" y="10" width="6" height="14" rx="2" fill="#64748b"/>' +
+          '<g transform="translate(145,10)"><g class="heli-rotor">' +
+            '<ellipse rx="78" ry="4" fill="#cbd5e1" opacity=".46"/>' +
+            '<rect x="-74" y="-1.8" width="148" height="3.6" rx="1.8" fill="#e2e8f0" opacity=".82"/>' +
+          '</g></g>' +
+          '<circle cx="145" cy="10" r="4" fill="#38bdf8"/>' +
+          // Tail boom & tail stabilizer fin + spinning tail rotor
+          '<polygon points="168,34 242,27 242,35 168,46" fill="#1e293b"/>' +
+          '<polygon points="234,28 248,14 254,14 246,35" fill="#334155"/>' +
+          '<g transform="translate(247,22)"><g class="heli-tail-rotor"><ellipse rx="2.4" ry="11" fill="#e2e8f0" opacity=".78"/></g></g>' +
+          '<circle cx="247" cy="22" r="2.2" fill="#f59e0b"/>' +
+          // Aerodynamic helicopter fuselage + warm illuminated twilight cockpit
+          '<path d="M104 42 C104 24 128 20 156 22 C174 23 184 30 184 40 C184 50 170 54 146 54 L118 54 C108 54 104 49 104 42 Z" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>' +
+          '<path d="M108 40 C108 28 122 24 136 25 L136 42 L110 42 Z" fill="#fde68a" opacity=".88"/>' +
+          '<path d="M110 38 C111 30 121 26 132 27 L128 38 Z" fill="#fef9c3" opacity=".5"/>' +
+          '<rect x="142" y="29" width="18" height="11" rx="2.5" fill="#38bdf8" opacity=".45"/>' +
+          '<rect x="116" y="45" width="60" height="3" rx="1.5" fill="#38bdf8"/>' +
+          // Landing skids & central belly cargo winch + blinking red anti-collision beacon
+          '<path d="M126 54 L122 62 M162 54 L166 62 M112 62 H176" stroke="#94a3b8" stroke-width="2.6" stroke-linecap="round" fill="none"/>' +
+          '<rect x="139" y="54" width="12" height="9" rx="2.5" fill="#f59e0b"/>' +
+          '<circle class="heli-strobe" cx="176" cy="49" r="3" fill="#ef4444"/>' +
+        '</g>' +
+      '</svg>';
+  }
+
+  function nycTowerCraneHtml() {
+    // Grounded solidly on NYC granite sidewalk Y=720 (mast at world X=5988, jib extending left over Venue card X=5680, top=204)
+    var mastDiags = [];
+    for (var my = 60; my < 600; my += 36) {
+      mastDiags.push('M574 ' + my + ' L602 ' + (my + 36) + ' M602 ' + my + ' L574 ' + (my + 36));
+    }
+    var jibDiags = [];
+    for (var jx = 56; jx < 680; jx += 36) {
+      jibDiags.push('M' + jx + ' 48 L' + (jx + 18) + ' 26 L' + (jx + 36) + ' 48');
+    }
+    return '' +
+      '<svg class="w-node diegetic-rig nyc-tower-crane" style="left:5400px;top:94px;width:760px;height:626px;z-index:3;pointer-events:none" viewBox="0 0 760 626" aria-hidden="true">' +
+        // Concrete sidewalk ballast pad at Y=720
+        '<rect x="556" y="608" width="64" height="18" rx="3" fill="#334155"/><rect x="564" y="598" width="48" height="12" rx="2" fill="#475569"/>' +
+        // Vertical twilight steel lattice mast
+        '<line x1="574" y1="48" x2="574" y2="608" stroke="#475569" stroke-width="4.5"/>' +
+        '<line x1="602" y1="48" x2="602" y2="608" stroke="#334155" stroke-width="4.5"/>' +
+        '<path d="' + mastDiags.join(' ') + '" stroke="#475569" stroke-opacity=".75" stroke-width="1.8" fill="none"/>' +
+        // Apex tower spire, tension stay cables & red aviation beacon
+        '<polygon points="574,48 588,2 602,48" fill="none" stroke="#64748b" stroke-width="2.6"/>' +
+        '<line x1="588" y1="4" x2="110" y2="26" stroke="#94a3b8" stroke-opacity=".55" stroke-width="1.6"/>' +
+        '<line x1="588" y1="4" x2="700" y2="26" stroke="#94a3b8" stroke-opacity=".55" stroke-width="1.6"/>' +
+        '<circle class="heli-strobe" cx="588" cy="2" r="3.5" fill="#ef4444"/>' +
+        // Horizontal steel lattice jib boom + rear counterweight
+        '<line x1="46" y1="26" x2="710" y2="26" stroke="#f59e0b" stroke-width="3.5"/>' +
+        '<line x1="46" y1="48" x2="710" y2="48" stroke="#d97706" stroke-width="4"/>' +
+        '<path d="' + jibDiags.join(' ') + '" stroke="#f59e0b" stroke-opacity=".72" stroke-width="1.7" fill="none"/>' +
+        '<rect x="668" y="30" width="46" height="24" rx="3" fill="#334155" stroke="#64748b" stroke-width="1.5"/>' +
+        // Warm illuminated operator cab
+        '<rect x="550" y="48" width="26" height="26" rx="4" fill="#1e293b" stroke="#f59e0b" stroke-width="1.6"/>' +
+        '<rect x="553" y="52" width="16" height="12" rx="2" fill="#fde68a" opacity=".88"/>' +
+        // Crane trolley parked above Venue (world X=6180 -> local X=280) + hoist cables & spreader bar holding top of Venue card (world Y=204 -> local Y=110)
+        '<rect x="248" y="44" width="64" height="13" rx="3" fill="#f59e0b" stroke="#1e293b" stroke-width="1.5"/>' +
+        '<line x1="280" y1="57" x2="280" y2="82" stroke="#cbd5e1" stroke-width="2.6"/>' +
+        '<rect x="270" y="74" width="20" height="11" rx="3" fill="#334155" stroke="#f59e0b" stroke-width="1.5"/>' +
+        '<line x1="280" y1="85" x2="140" y2="112" stroke="#cbd5e1" stroke-width="2"/>' +
+        '<line x1="280" y1="85" x2="420" y2="112" stroke="#cbd5e1" stroke-width="2"/>' +
+        '<rect x="132" y="106" width="16" height="8" rx="2" fill="#f59e0b"/>' +
+        '<rect x="412" y="106" width="16" height="8" rx="2" fill="#f59e0b"/>' +
+      '</svg>';
+  }
+
+  function gulfBannerTrainHtml(opts) {
+    // Connects ALL 6 Gulf Sky cards in one continuous sky-banner train pulled by ONE navy & sky-blue propeller airplane!
+    var gaps = opts.gaps || [];
+    var left = gaps[0][0] - 12;
+    var planeTailX = opts.frontRight + 118;
+    var width = (planeTailX + 175) - left;
+    var y = opts.y;
+    var fR = opts.frontRight - left;
+    var pX = planeTailX - left;
+    var navy = '#0f172a';
+    var sky = '#38bdf8';
+    var cables = gaps.map(function (g) {
+      var g1 = g[0] - left;
+      var g2 = g[1] - left;
+      return '' +
+        '<line x1="' + g1 + '" y1="38" x2="' + g2 + '" y2="38" stroke="#334155" stroke-opacity=".72" stroke-width="2" stroke-dasharray="6 3"/>' +
+        '<line x1="' + g1 + '" y1="82" x2="' + g2 + '" y2="82" stroke="#334155" stroke-opacity=".72" stroke-width="2" stroke-dasharray="6 3"/>' +
+        '<rect x="' + (g1 - 3) + '" y="33" width="6" height="10" rx="2" fill="#1e293b"/>' +
+        '<rect x="' + (g1 - 3) + '" y="77" width="6" height="10" rx="2" fill="#1e293b"/>' +
+        '<rect x="' + (g2 - 3) + '" y="33" width="6" height="10" rx="2" fill="#1e293b"/>' +
+        '<rect x="' + (g2 - 3) + '" y="77" width="6" height="10" rx="2" fill="#1e293b"/>';
+    }).join('');
+    return '' +
+      '<svg class="w-node diegetic-rig gulf-tow-train" style="left:' + left + 'px;top:' + (y - 60) + 'px;width:' + width + 'px;height:120px;z-index:4;pointer-events:none" viewBox="0 0 ' + width + ' 120" aria-hidden="true">' +
+        cables +
+        // Leading vertical spreader bar & V-bridle tow cables to the airplane's tail hook
+        '<rect x="' + (fR + 2) + '" y="24" width="5" height="72" rx="2.5" fill="#1e293b"/>' +
+        '<line x1="' + (fR + 6) + '" y1="28" x2="' + (fR + 58) + '" y2="60" stroke="#1e293b" stroke-opacity=".8" stroke-width="2"/>' +
+        '<line x1="' + (fR + 6) + '" y1="92" x2="' + (fR + 58) + '" y2="60" stroke="#1e293b" stroke-opacity=".8" stroke-width="2"/>' +
+        '<line x1="' + (fR + 58) + '" y1="60" x2="' + (pX + 14) + '" y2="60" stroke="#1e293b" stroke-opacity=".8" stroke-width="2.2"/>' +
+        // Soft animated white airplane exhaust smoke contrail streaming back behind the plane
+        '<g transform="translate(' + (pX + 4) + ',60)">' +
+          '<g class="smoke-puff-1"><circle cx="0" cy="-2" r="9.5" fill="#ffffff"/><circle cx="-13" cy="2" r="7.5" fill="#e0f2fe"/></g>' +
+          '<g class="smoke-puff-2"><circle cx="-4" cy="2" r="9" fill="#ffffff"/><circle cx="-16" cy="-2" r="7" fill="#f0f9ff"/></g>' +
+          '<g class="smoke-puff-3"><circle cx="-2" cy="0" r="8.5" fill="#ffffff"/><circle cx="-12" cy="3" r="6.5" fill="#e0f2fe"/></g>' +
+        '</g>' +
+        // One Iconic Editorial Navy & Sky-Blue Banner-Towing Propeller Airplane (facing right, pulling the whole Gulf sky train)
+        '<g transform="translate(' + pX + ',22) scale(1.1)"><g class="plane-bob">' +
+          '<polygon points="10,34 22,10 34,10 30,34" fill="' + navy + '"/>' +
+          '<polygon points="20,14 33,14 32,19 18,19" fill="' + sky + '"/>' +
+          '<polygon points="10,34 30,34 24,42 12,42" fill="#e2e8f0"/>' +
+          '<path d="M12 34 L98 28 C114 28 124 33 124 38 C124 44 112 48 92 48 L16 42 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6"/>' +
+          '<path d="M22 38 L113 35 L112 38.5 L22 40.5 Z" fill="' + navy + '"/>' +
+          '<path d="M26 40.5 L110 38.5 L108 41.5 L26 42.5 Z" fill="' + sky + '"/>' +
+          '<path d="M56 29 Q72 14 88 28 Z" fill="' + navy + '" stroke="' + sky + '" stroke-width="1.4"/>' +
+          '<path d="M62 27 Q72 19 82 27 Z" fill="#bae6fd" opacity=".45"/>' +
+          '<circle cx="71" cy="25" r="3.5" fill="#f8fafc"/>' +
+          '<polygon points="56,36 88,36 78,49 48,47" fill="' + navy + '" stroke="' + sky + '" stroke-width="1.3"/>' +
+          '<line x1="88" y1="48" x2="94" y2="57" stroke="#334155" stroke-width="2.5"/><circle cx="95" cy="59" r="4.5" fill="#0f172a" stroke="#94a3b8" stroke-width="1.4"/>' +
+          '<path d="M122 33 L130 38 L122 43 Z" fill="' + sky + '" stroke="' + navy + '" stroke-width="1"/>' +
+          '<g transform="translate(131,38)"><g class="prop-spin"><ellipse rx="3" ry="18" fill="#1e293b" opacity=".55"/><ellipse rx="1.6" ry="15" fill="#f8fafc" opacity=".82"/></g></g>' +
+        '</g></g>' +
+      '</svg>';
+  }
+
+  function monitorHtml(opts) {
+    var toneCls = opts.theme === 'sky' ? 'cv-monitor-sky' : 'cv-monitor-dark';
+    var mediaInner = opts.kind === 'video'
+      ? '<img class="bb-poster" src="' + opts.poster + '" alt="' + opts.title + '"><video muted loop playsinline preload="none" data-src="' + opts.src + '"></video>'
+      : '<img src="' + opts.src + '" alt="' + opts.title + '">';
+    var mountCls = (opts.rigTop || opts.rigBot) ? ' rig-mounted' : '';
+    return '' +
+      '<div class="w-center' + mountCls + '" style="left:' + opts.x + 'px;top:' + opts.top + 'px;z-index:5" data-wx="' + opts.x + '" data-wy="' + opts.camY + '">' +
+        (opts.rigTop || '') +
+        '<figure class="cv-monitor ' + toneCls + ' pop-target" data-lightbox="' + opts.kind + '" data-src="' + opts.src + '" tabindex="0" role="button" aria-label="Preview ' + opts.title + '">' +
+          '<div class="bb-media">' + mediaInner + '</div>' +
+          '<figcaption class="bb-cap">' +
+            '<div class="bb-cap-top"><b>' + opts.title + '</b><span class="bb-era-tag">' + opts.tag + '</span></div>' +
+            '<span>' + opts.caption + '</span>' +
+          '</figcaption>' +
+        '</figure>' +
+        (opts.rigBot || '') +
+      '</div>';
+  }
+
+  function skillRowHtml(name, level, tone) {
+    var segs = '';
+    var cls = tone ? ' ' + tone : '';
+    for (var k = 1; k <= 10; k++) {
+      var on = k <= level ? ' on' + cls : '';
+      segs += '<i class="sk-seg' + on + '" style="transition-delay:' + (k * 35) + 'ms"></i>';
+    }
+    return '<div class="sk-row"><span class="sk-name">' + name + '</span><span class="sk-bars" aria-label="' + level + ' of 10">' + segs + '</span><span class="sk-lvl">' + level + '/10</span></div>';
   }
 
   /* ================= FAR PARALLAX LAYER (0.28x X, 0.55x Y) ================= */
@@ -157,7 +404,7 @@
           '<linearGradient id="khufuLit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6c67d"/><stop offset="1" stop-color="#dd9648"/></linearGradient>' +
           '<linearGradient id="khufuShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a5631"/><stop offset="1" stop-color="#783d20"/></linearGradient>' +
           '<linearGradient id="menkaureLit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2be76"/><stop offset="1" stop-color="#d9954c"/></linearGradient>' +
-          '<linearGradient id="desertGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c78d56"/><stop offset="1" stop-color="#9c6f4a"/></linearGradient>' +
+          '<linearGradient id="desertGround" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c28751"/><stop offset=".80" stop-color="#a87349"/><stop offset="1" stop-color="#a87349" stop-opacity="0"/></linearGradient>' +
         '</defs>' +
         // Full-width distant misty Saharan desert ridges & plateau escarpment
         '<path d="M0 398 Q380 364 820 392 T1680 380 Q2040 388 2350 412 V570 H0 Z" fill="url(#saharaHaze)"/>' +
@@ -199,149 +446,156 @@
       '</svg>'
     );
 
-    // 2. Editorial 3-Tier Daylight Mountains (Zone 1 Highway, camX = 1850..5850 -> pxFar 518..1638; < 1580 so clear before NYC)
+    // 2. Soft Warm Coastal & Distant Horizon Hills (Zone 1 Highway: full height down to road Y=720 behind opaque Nile & construction pad, fading out cleanly before NYC!)
     html.push(
-      '<svg class="w-node" style="left:380px;top:195px;width:1200px;height:535px" viewBox="0 0 1200 535">' +
+      '<svg class="w-node" style="left:560px;top:195px;width:1060px;height:525px" viewBox="0 0 1060 525">' +
         '<defs>' +
-          '<linearGradient id="mtnMaskG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".16" stop-color="#fff"/><stop offset=".80" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>' +
-          '<mask id="mtnEdgeMask"><rect x="0" y="0" width="1200" height="535" fill="url(#mtnMaskG)"/></mask>' +
-          '<linearGradient id="mtnMist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0f2fe" stop-opacity="0"/><stop offset="1" stop-color="#bae6fd" stop-opacity=".28"/></linearGradient>' +
+          '<linearGradient id="mtnMaskG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".16" stop-color="#fff"/><stop offset=".76" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>' +
+          '<mask id="mtnEdgeMask"><rect x="0" y="0" width="1060" height="525" fill="url(#mtnMaskG)"/></mask>' +
+          '<linearGradient id="farHillBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6094bd" stop-opacity=".40"/><stop offset=".68" stop-color="#3c6e98" stop-opacity=".28"/><stop offset="1" stop-color="#3c6e98" stop-opacity=".18"/></linearGradient>' +
+          '<linearGradient id="farHillMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4376a3" stop-opacity=".44"/><stop offset=".68" stop-color="#28527a" stop-opacity=".34"/><stop offset="1" stop-color="#1e3a5f" stop-opacity=".24"/></linearGradient>' +
         '</defs>' +
         '<g mask="url(#mtnEdgeMask)">' +
-          // Distant soft alpine ridge
-          '<path d="M0 500 L140 315 L290 410 L460 265 L640 390 L820 278 L1010 405 L1200 495 V535 H0 Z" fill="#38bdf8" opacity=".22"/>' +
-          // Dual-facet editorial geometric peaks (sunlit left vs shaded right + crisp snow caps)
-          '<polygon points="150,515 310,275 355,515" fill="#2563eb" opacity=".24"/>' +
-          '<polygon points="310,275 355,515 495,515" fill="#1e3a8a" opacity=".28"/>' +
-          '<polygon points="274,330 310,275 320,330" fill="#e0f2fe" opacity=".46"/>' +
-          '<polygon points="410,515 620,210 676,515" fill="#0284c7" opacity=".30"/>' +
-          '<polygon points="620,210 676,515 860,515" fill="#0c4a6e" opacity=".36"/>' +
-          '<polygon points="569,284 620,210 634,284" fill="#f0f9ff" opacity=".52"/>' +
-          '<polygon points="750,515 940,260 990,515" fill="#0ea5e9" opacity=".24"/>' +
-          '<polygon points="940,260 990,515 1160,515" fill="#075985" opacity=".32"/>' +
-          // Low foothills & valley atmospheric haze
-          '<path d="M0 515 Q260 395 580 455 T1200 445 V535 H0 Z" fill="#0369a1" opacity=".26"/>' +
-          '<rect x="0" y="385" width="1200" height="150" fill="url(#mtnMist)"/>' +
+          // Gentle rolling distant coastal ridges extending smoothly down to road behind opaque Nile & embankment
+          '<path d="M0 525 L0 364 Q145 282 300 330 T610 286 T890 326 Q985 344 1060 374 V525 Z" fill="url(#farHillBack)"/>' +
+          '<path d="M0 525 L0 378 Q195 312 400 354 T775 318 Q940 342 1060 388 V525 Z" fill="url(#farHillMid)"/>' +
         '</g>' +
       '</svg>'
     );
 
-    // 3. New York Twilight Art Deco Manhattan Landmarks (One WTC, Empire State, Chrysler; cleanly past PlanIt & clear of Launch #1)
+    // 3. New York Twilight Art Deco Manhattan Landmarks (crossfaded out cleanly underground via #farNyc so ZERO bleed into Dubai at any monitor width!)
     html.push(
-      '<svg class="w-node" style="left:1700px;top:145px;width:620px;height:585px" viewBox="0 0 620 585">' +
+      '<svg id="farNyc" class="w-node" style="left:1620px;top:145px;width:580px;height:585px" viewBox="0 0 580 585">' +
         '<defs>' +
-          '<linearGradient id="nycFarFade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".24" stop-color="#fff"/><stop offset=".82" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>' +
-          '<mask id="nycFarMask"><rect x="0" y="0" width="620" height="585" fill="url(#nycFarFade)"/></mask>' +
+          '<linearGradient id="nycFarFade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".16" stop-color="#fff"/><stop offset=".80" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>' +
+          '<mask id="nycFarMask"><rect x="0" y="0" width="580" height="585" fill="url(#nycFarFade)"/></mask>' +
         '</defs>' +
         '<g mask="url(#nycFarMask)">' +
           // Soft distant Midtown/Lower Manhattan silhouettes
-          '<path d="M50 585 V430 H94 V350 H136 V430 H235 V335 H282 V430 H372 V315 H415 V430 H495 V360 H570 V585 Z" fill="#1e1b4b" opacity=".76"/>' +
-          // One World Trade Center chamfered glass tower (x = 178)
-          '<polygon points="154,585 162,210 178,195 194,210 202,585" fill="#1e1b4b"/>' +
-          '<polygon points="154,585 162,210 178,585" fill="#312e81" opacity=".78"/>' +
-          '<rect x="176.5" y="128" width="3" height="68" fill="#a5b4fc" opacity=".72"/>' +
-          '<circle cx="178" cy="126" r="2.2" fill="#f43f5e"/>' +
-          // Empire State Building (x = 316)
+          '<path d="M35 585 V430 H80 V350 H122 V430 H210 V335 H258 V430 H340 V315 H384 V430 H455 V365 H540 V585 Z" fill="#1e1b4b" opacity=".76"/>' +
+          // One World Trade Center chamfered glass tower (x = 165)
+          '<polygon points="141,585 149,210 165,195 181,210 189,585" fill="#1e1b4b"/>' +
+          '<polygon points="141,585 149,210 165,585" fill="#312e81" opacity=".78"/>' +
+          '<rect x="163.5" y="128" width="3" height="68" fill="#a5b4fc" opacity=".72"/>' +
+          '<circle cx="165" cy="126" r="2.2" fill="#f43f5e"/>' +
+          // Empire State Building (x = 300)
           '<g fill="#1e1b4b">' +
-            '<rect x="284" y="310" width="64" height="275"/><rect x="294" y="218" width="44" height="92"/>' +
-            '<rect x="304" y="176" width="24" height="42"/><rect x="310" y="150" width="12" height="26"/>' +
-            '<rect x="314.5" y="96" width="3" height="54" fill="#c7d2fe" opacity=".82"/>' +
+            '<rect x="268" y="310" width="64" height="275"/><rect x="278" y="218" width="44" height="92"/>' +
+            '<rect x="288" y="176" width="24" height="42"/><rect x="294" y="150" width="12" height="26"/>' +
+            '<rect x="298.5" y="96" width="3" height="54" fill="#c7d2fe" opacity=".82"/>' +
           '</g>' +
-          '<rect x="294" y="218" width="12" height="92" fill="#3730a3" opacity=".55"/>' +
-          '<rect x="307" y="178" width="18" height="4" rx="1" fill="#fde68a" opacity=".55"/>' +
-          '<rect x="311" y="154" width="10" height="4" rx="1" fill="#f43f5e" opacity=".7"/>' +
-          // Chrysler Building iconic terraced sunburst crown (x = 448)
+          '<rect x="278" y="218" width="12" height="92" fill="#3730a3" opacity=".55"/>' +
+          '<rect x="291" y="178" width="18" height="4" rx="1" fill="#fde68a" opacity=".55"/>' +
+          '<rect x="295" y="154" width="10" height="4" rx="1" fill="#f43f5e" opacity=".7"/>' +
+          // Chrysler Building iconic terraced sunburst crown (x = 425)
           '<g fill="#1e1b4b">' +
-            '<rect x="422" y="280" width="52" height="305"/><rect x="430" y="220" width="36" height="60"/>' +
-            '<path d="M430 220 Q448 182 466 220 Z"/><path d="M436 196 Q448 164 460 196 Z"/>' +
-            '<polygon points="443,172 448,118 453,172" fill="#c7d2fe" opacity=".78"/>' +
+            '<rect x="399" y="280" width="52" height="305"/><rect x="407" y="220" width="36" height="60"/>' +
+            '<path d="M407 220 Q425 182 443 220 Z"/><path d="M413 196 Q425 164 437 196 Z"/>' +
+            '<polygon points="420,172 425,118 430,172" fill="#c7d2fe" opacity=".78"/>' +
           '</g>' +
-          '<path d="M434 218 Q448 192 462 218" stroke="#fde68a" stroke-opacity=".45" stroke-width="1.4" fill="none"/>' +
+          '<path d="M411 218 Q425 192 439 218" stroke="#fde68a" stroke-opacity=".45" stroke-width="1.4" fill="none"/>' +
         '</g>' +
       '</svg>'
     );
 
-    // 4. UAE Burj Khalifa, Museum of the Future & Riyadh Kingdom Centre + Al Faisaliah (starts >= 2740px so zero peek in 1920w NYC)
+    // 4. UAE Burj Khalifa, Museum of the Future & Riyadh Kingdom Centre + Al Faisaliah (direct gradient mist fade with zero nested SVG masks so GPU tile compositing never flickers)
     html.push(
-      '<svg class="w-node" style="left:2740px;top:95px;width:2150px;height:545px" viewBox="0 0 2150 545">' +
+      '<svg id="farGulf" class="w-node" style="left:2760px;top:95px;width:1960px;height:520px" viewBox="0 0 1960 520">' +
         '<defs>' +
-          '<linearGradient id="gulfSkylineMaskG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".10" stop-color="#fff"/><stop offset=".90" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>' +
-          '<mask id="gulfSkylineMask"><rect x="0" y="0" width="2150" height="545" fill="url(#gulfSkylineMaskG)"/></mask>' +
+          '<linearGradient id="gulfTowerDim" gradientUnits="userSpaceOnUse" x1="0" y1="230" x2="0" y2="495">' +
+            '<stop offset="0" stop-color="#0c4a6e" stop-opacity=".46"/><stop offset=".58" stop-color="#0c4a6e" stop-opacity=".38"/><stop offset="1" stop-color="#0c4a6e" stop-opacity="0"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="gulfTowerMid" gradientUnits="userSpaceOnUse" x1="0" y1="90" x2="0" y2="495">' +
+            '<stop offset="0" stop-color="#0c4a6e" stop-opacity=".86"/><stop offset=".64" stop-color="#0c4a6e" stop-opacity=".76"/><stop offset="1" stop-color="#0c4a6e" stop-opacity="0"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="gulfTowerDeep" gradientUnits="userSpaceOnUse" x1="0" y1="120" x2="0" y2="495">' +
+            '<stop offset="0" stop-color="#075985" stop-opacity=".92"/><stop offset=".66" stop-color="#075985" stop-opacity=".82"/><stop offset="1" stop-color="#075985" stop-opacity="0"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="gulfTowerSheen" gradientUnits="userSpaceOnUse" x1="0" y1="260" x2="0" y2="495">' +
+            '<stop offset="0" stop-color="#38bdf8" stop-opacity=".30"/><stop offset=".55" stop-color="#38bdf8" stop-opacity=".22"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="gulfTorusGrad" gradientUnits="userSpaceOnUse" x1="0" y1="352" x2="0" y2="508">' +
+            '<stop offset="0" stop-color="#0c4a6e" stop-opacity=".78"/><stop offset=".55" stop-color="#0c4a6e" stop-opacity=".52"/><stop offset="1" stop-color="#0c4a6e" stop-opacity="0"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="gulfRiyadhMid" gradientUnits="userSpaceOnUse" x1="0" y1="150" x2="0" y2="495">' +
+            '<stop offset="0" stop-color="#0c4a6e" stop-opacity=".62"/><stop offset=".62" stop-color="#0c4a6e" stop-opacity=".52"/><stop offset="1" stop-color="#0c4a6e" stop-opacity="0"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="gulfRiyadhDeep" gradientUnits="userSpaceOnUse" x1="0" y1="150" x2="0" y2="495">' +
+            '<stop offset="0" stop-color="#075985" stop-opacity=".68"/><stop offset=".62" stop-color="#075985" stop-opacity=".56"/><stop offset="1" stop-color="#075985" stop-opacity="0"/>' +
+          '</linearGradient>' +
         '</defs>' +
-        '<g mask="url(#gulfSkylineMask)">' +
-          // Distant Dubai Marina & Sheikh Zayed Road clusters (x = 200..940)
-          '<g fill="#0c4a6e" opacity=".46">' +
-            '<rect x="200" y="355" width="48" height="190"/><polygon points="264,545 264,295 308,325 308,545"/>' +
-            '<polygon points="328,545 328,270 368,242 368,545"/><rect x="562" y="340" width="52" height="205"/>' +
-            '<rect x="810" y="325" width="54" height="220"/><polygon points="880,545 880,268 928,295 928,545"/>' +
+        '<g>' +
+          // Distant Dubai Marina & Sheikh Zayed Road clusters (x = 180..920)
+          '<g fill="url(#gulfTowerDim)">' +
+            '<rect x="180" y="345" width="48" height="150" opacity=".78"/><polygon points="244,495 244,290 288,320 288,495"/>' +
+            '<polygon points="308,495 308,266 348,238 348,495"/><rect x="542" y="334" width="52" height="161"/>' +
+            '<rect x="780" y="320" width="54" height="175"/><polygon points="850,495 850,264 898,290 898,495"/>' +
           '</g>' +
-          // BURJ KHALIFA sculpted 7-tier spiraled setbacks + sunlit glass spine (x = 468 -> 3208)
+          // BURJ KHALIFA sculpted 7-tier spiraled setbacks + sunlit glass spine (x = 448)
           '<g>' +
-            '<rect x="430" y="425" width="76" height="120" fill="#075985"/>' +
-            '<rect x="438" y="340" width="60" height="85" fill="#0c4a6e"/>' +
-            '<rect x="445" y="265" width="46" height="75" fill="#075985"/>' +
-            '<rect x="451" y="200" width="34" height="65" fill="#0c4a6e"/>' +
-            '<rect x="456" y="146" width="24" height="54" fill="#075985"/>' +
-            '<rect x="461" y="100" width="14" height="46" fill="#0c4a6e"/>' +
-            '<rect x="464.5" y="62" width="7" height="38" fill="#0ea5e9" opacity=".68"/>' +
-            '<rect x="467" y="16" width="2" height="48" fill="#e0f2fe" opacity=".82"/>' +
-            '<rect x="430" y="425" width="10" height="120" fill="#38bdf8" opacity=".24"/>' +
-            '<rect x="438" y="340" width="8" height="85" fill="#38bdf8" opacity=".28"/>' +
-            '<rect x="445" y="265" width="6" height="75" fill="#38bdf8" opacity=".32"/>' +
+            '<rect x="410" y="420" width="76" height="75" fill="url(#gulfTowerDeep)"/>' +
+            '<rect x="418" y="335" width="60" height="85" fill="url(#gulfTowerMid)"/>' +
+            '<rect x="425" y="260" width="46" height="75" fill="url(#gulfTowerDeep)"/>' +
+            '<rect x="431" y="195" width="34" height="65" fill="#0c4a6e"/>' +
+            '<rect x="436" y="142" width="24" height="53" fill="#075985"/>' +
+            '<rect x="441" y="96" width="14" height="46" fill="#0c4a6e"/>' +
+            '<rect x="444.5" y="58" width="7" height="38" fill="#0ea5e9" opacity=".68"/>' +
+            '<rect x="447" y="12" width="2" height="48" fill="#e0f2fe" opacity=".82"/>' +
+            '<rect x="410" y="420" width="10" height="75" fill="url(#gulfTowerSheen)"/>' +
+            '<rect x="418" y="335" width="8" height="85" fill="url(#gulfTowerSheen)"/>' +
+            '<rect x="425" y="260" width="6" height="75" fill="#38bdf8" opacity=".32"/>' +
           '</g>' +
-          // MUSEUM OF THE FUTURE asymmetric metallic torus with oval void cutout (x = 685)
+          // MUSEUM OF THE FUTURE asymmetric metallic torus with oval void cutout (x = 665, dissolves cleanly into cloud mist without square pedestal edge)
           '<g>' +
-            '<rect x="605" y="510" width="160" height="35" rx="6" fill="#075985" opacity=".7"/>' +
-            '<path fill-rule="evenodd" d="M685 366 C738 366 764 405 758 456 C752 505 714 522 682 522 C640 522 614 486 620 434 C625 390 652 366 685 366 Z M686 406 C662 406 650 422 648 446 C646 472 662 486 684 486 C708 486 724 470 724 446 C724 420 708 406 686 406 Z" fill="#0c4a6e" opacity=".78"/>' +
-            '<path d="M632 426 Q675 384 735 414 M636 472 Q685 508 740 472" stroke="#7dd3fc" stroke-opacity=".46" stroke-width="2" fill="none"/>' +
+            '<path fill-rule="evenodd" d="M665 352 C718 352 744 391 738 442 C732 491 694 508 662 508 C620 508 594 472 600 420 C605 376 632 352 665 352 Z M666 392 C642 392 630 408 628 432 C626 458 642 472 664 472 C688 472 704 456 704 432 C704 406 688 392 666 392 Z" fill="url(#gulfTorusGrad)"/>' +
+            '<path d="M612 412 Q655 370 715 400 M616 458 Q665 494 720 458" stroke="#7dd3fc" stroke-opacity=".36" stroke-width="2" fill="none"/>' +
           '</g>' +
-          // RIYADH AL FAISALIAH TOWER + GOLDEN ORB (x = 1235) & KINGDOM CENTRE SKYBRIDGE (x = 1490)
-          '<g fill="#0c4a6e" opacity=".62">' +
-            '<polygon points="1182,545 1228,202 1242,202 1288,545"/>' +
-            '<polygon points="1204,545 1232,202 1238,202 1266,545" fill="#075985"/>' +
-            '<circle cx="1235" cy="244" r="17" fill="#fbbf24" opacity=".92"/><circle cx="1231" cy="239" r="6" fill="#fef08a" opacity=".8"/>' +
-            '<rect x="1233.5" y="138" width="3" height="64" fill="#bae6fd" opacity=".82"/>' +
-            // KINGDOM CENTRE parabolic tower with inverted-catenary sky cutout & skybridge
-            '<path fill-rule="evenodd" d="M1426 545 L1434 166 H1462 L1466 292 Q1492 365 1518 292 L1522 166 H1550 L1558 545 Z M1468 184 L1516 184 L1512 292 Q1492 332 1472 292 Z" fill="#075985"/>' +
-            '<rect x="1450" y="176" width="84" height="10" rx="3" fill="#38bdf8" opacity=".85"/>' +
-            // KAFD faceted crystalline towers right (x = 1650..1950)
-            '<polygon points="1650,545 1650,315 1694,270 1722,320 1722,545"/>' +
-            '<polygon points="1748,545 1748,248 1794,225 1818,275 1818,545" fill="#075985"/>' +
-            '<rect x="1845" y="300" width="66" height="245"/>' +
+          // RIYADH AL FAISALIAH TOWER + GOLDEN ORB (x = 1140) & KINGDOM CENTRE SKYBRIDGE (x = 1380)
+          '<g fill="url(#gulfRiyadhMid)">' +
+            '<polygon points="1088,495 1134,198 1148,198 1194,495"/>' +
+            '<polygon points="1110,495 1138,198 1144,198 1172,495" fill="url(#gulfRiyadhDeep)"/>' +
+            '<circle cx="1141" cy="240" r="17" fill="#fbbf24" opacity=".92"/><circle cx="1137" cy="235" r="6" fill="#fef08a" opacity=".8"/>' +
+            '<rect x="1139.5" y="134" width="3" height="64" fill="#bae6fd" opacity=".82"/>' +
+            '<path fill-rule="evenodd" d="M1316 495 L1324 162 H1352 L1356 288 Q1382 361 1408 288 L1412 162 H1440 L1448 495 Z M1358 180 L1406 180 L1402 288 Q1382 328 1362 288 Z" fill="url(#gulfRiyadhDeep)"/>' +
+            '<rect x="1340" y="172" width="84" height="10" rx="3" fill="#38bdf8" opacity=".85"/>' +
+            // KAFD faceted crystalline towers right (x = 1520..1780)
+            '<polygon points="1520,495 1520,310 1564,266 1592,315 1592,495"/>' +
+            '<polygon points="1615,495 1615,244 1660,222 1684,272 1684,495" fill="url(#gulfRiyadhDeep)"/>' +
+            '<rect x="1710" y="298" width="62" height="197" opacity=".76"/>' +
           '</g>' +
         '</g>' +
       '</svg>'
     );
 
-    // 5. AI Cosmos Sweeping Geometric Nebula, Ringed Exoplanet & Neural Constellation (1920w safe, Zone 5B & Finale)
+    // 5. AI Cosmos Sweeping Geometric Nebula, Ringed Exoplanet & Neural Constellation (#farCosmos stays opacity 0 until inside enclosed Factory so ZERO bleed in Drop #2 at any monitor width!)
     html.push(
-      '<svg class="w-node" style="left:4450px;top:-135px;width:3200px;height:660px" viewBox="0 0 3200 660">' +
+      '<svg id="farCosmos" class="w-node" style="left:4460px;top:-300px;width:3400px;height:660px" viewBox="0 0 3400 660">' +
         '<defs>' +
           '<linearGradient id="nebulaA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#312e81" stop-opacity=".28"/><stop offset=".5" stop-color="#0284c7" stop-opacity=".18"/><stop offset="1" stop-color="#0f172a" stop-opacity="0"/></linearGradient>' +
+          '<linearGradient id="nebulaB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38bdf8" stop-opacity="0"/><stop offset=".18" stop-color="#38bdf8" stop-opacity=".07"/><stop offset=".76" stop-color="#38bdf8" stop-opacity=".06"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></linearGradient>' +
+          '<linearGradient id="cosmosEdgeLR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".12" stop-color="#fff"/><stop offset=".88" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>' +
+          '<mask id="cosmosMaskL"><rect x="0" y="0" width="3400" height="660" fill="url(#cosmosEdgeLR)"/></mask>' +
         '</defs>' +
-        // Editorial nebula cloud ribbons
-        '<path d="M120 340 Q620 150 1160 280 T2240 220 T3080 310 V540 Q2420 420 1760 470 T620 430 Z" fill="url(#nebulaA)"/>' +
-        '<path d="M360 190 Q980 65 1540 215 T2840 165 V300 Q2040 245 1420 295 T360 275 Z" fill="#38bdf8" opacity=".06"/>' +
-        // Stylized two-tone ringed exoplanet peeking softly far left
-        '<g transform="translate(880,195)" opacity=".62">' +
+        '<g mask="url(#cosmosMaskL)">' +
+        // Editorial nebula cloud ribbons (smoothly tapered at both edges with zero vertical cutoff)
+        '<path d="M80 340 Q620 150 1160 280 T2280 220 T3340 300 V540 Q2560 420 1740 470 T620 430 Z" fill="url(#nebulaA)"/>' +
+        '<path d="M280 190 Q960 65 1560 215 T3320 185 V310 Q2320 245 1440 295 T280 275 Z" fill="url(#nebulaB)"/>' +
+        // Stylized two-tone ringed exoplanet (placed at farX = 4460 + 1320 = 5780, right above Ch. 5 AI LangGraph!)
+        '<g transform="translate(1320,195)" opacity=".62">' +
           '<ellipse cx="0" cy="4" rx="82" ry="16" transform="rotate(-14)" fill="none" stroke="#38bdf8" stroke-opacity=".38" stroke-width="5"/>' +
           '<circle cx="0" cy="0" r="34" fill="#1e3a8a"/>' +
           '<path d="M-24 -24 A34 34 0 0 1 24 24 A28 28 0 0 0 -24 -24 Z" fill="#38bdf8" opacity=".32"/>' +
           '<path d="M-78 16 A82 16 -14 0 0 78 -8" fill="none" stroke="#bae6fd" stroke-opacity=".55" stroke-width="3.5"/>' +
         '</g>' +
-        // Multi-tier neural constellation mesh & glowing node rings
-        '<g stroke="#38bdf8" stroke-opacity=".28" stroke-width="1.6" fill="none">' +
-          '<path d="M420 180 L670 110 L960 210 L1270 100 L1610 185 L1960 95 L2340 175 L2720 115"/>' +
-          '<path d="M540 340 L810 270 L1120 355 L1440 245 L1780 330 L2140 250 L2520 325"/>' +
-          '<path d="M670 110 L810 270 M960 210 L810 270 M1270 100 L1440 245 M1610 185 L1780 330 M1960 95 L2140 250 M2340 175 L2520 325"/>' +
-        '</g>' +
+        // Glowing distant cosmic beacon orbs
         '<g>' +
-          '<circle cx="670" cy="110" r="11" fill="#38bdf8" opacity=".16"/><circle cx="670" cy="110" r="4.5" fill="#7dd3fc"/>' +
-          '<circle cx="1270" cy="100" r="12" fill="#f59e0b" opacity=".18"/><circle cx="1270" cy="100" r="5" fill="#fde68a"/>' +
-          '<circle cx="1610" cy="185" r="10" fill="#38bdf8" opacity=".16"/><circle cx="1610" cy="185" r="4" fill="#7dd3fc"/>' +
-          '<circle cx="1960" cy="95" r="12" fill="#38bdf8" opacity=".18"/><circle cx="1960" cy="95" r="5" fill="#bae6fd"/>' +
-          '<circle cx="1440" cy="245" r="11" fill="#34d399" opacity=".18"/><circle cx="1440" cy="245" r="4.5" fill="#6ee7b7"/>' +
-          '<circle cx="2340" cy="175" r="10" fill="#38bdf8" opacity=".16"/><circle cx="2340" cy="175" r="4" fill="#7dd3fc"/>' +
+          '<circle cx="560" cy="110" r="11" fill="#38bdf8" opacity=".16"/><circle cx="560" cy="110" r="4.5" fill="#7dd3fc"/>' +
+          '<circle cx="1260" cy="100" r="12" fill="#f59e0b" opacity=".18"/><circle cx="1260" cy="100" r="5" fill="#fde68a"/>' +
+          '<circle cx="1640" cy="185" r="10" fill="#38bdf8" opacity=".16"/><circle cx="1640" cy="185" r="4" fill="#7dd3fc"/>' +
+          '<circle cx="2040" cy="95" r="12" fill="#38bdf8" opacity=".18"/><circle cx="2040" cy="95" r="5" fill="#bae6fd"/>' +
+          '<circle cx="1460" cy="245" r="11" fill="#34d399" opacity=".18"/><circle cx="1460" cy="245" r="4.5" fill="#6ee7b7"/>' +
+          '<circle cx="2480" cy="175" r="10" fill="#38bdf8" opacity=".16"/><circle cx="2480" cy="175" r="4" fill="#7dd3fc"/>' +
+        '</g>' +
         '</g>' +
       '</svg>'
     );
@@ -376,18 +630,22 @@
     return '' +
       '<g transform="translate(' + x + ',' + y + ') scale(' + sx + ',' + s + ')">' +
         '<g class="felucca-drift">' +
-          // Subtle upside-down sail reflection on the Nile water
-          '<polygon points="-14,6 24,6 6,34" fill="#fffbeb" opacity=".18"/>' +
-          // Lateen diagonal yardarm mast
-          '<line x1="-22" y1="-22" x2="26" y2="-66" stroke="#78350f" stroke-width="2.4" stroke-linecap="round"/>' +
-          '<line x1="-2" y1="-2" x2="-2" y2="-48" stroke="#5c3d2e" stroke-width="2"/>' +
-          // Crisp luminous lateen sail + subtle fold shadow
-          '<path d="M-21 -23 L25 -65 Q18 -30 -4 -6 Z" fill="#fffbeb"/>' +
-          '<path d="M11 -49 L25 -65 Q14 -26 -4 -6 Q7 -26 11 -49 Z" fill="#e2e8f0" opacity=".75"/>' +
-          // Mahogany boat hull + amber trim
-          '<path d="M-30 -6 Q-20 6 0 6 L28 6 Q36 -2 39 -9 L-30 -6 Z" fill="#451a03"/>' +
-          '<path d="M-28 -6 L37 -8 L35 -4 L-26 -3 Z" fill="#b45309"/>' +
-          '<circle cx="33" cy="-10" r="2" fill="#fde047"/>' +
+          // Soft horizontal water shadow & gentle Nile ripples directly beneath the hull
+          '<ellipse cx="2" cy="7" rx="31" ry="3.2" fill="#0c3a59" opacity=".42"/>' +
+          '<rect x="-24" y="11" width="46" height="2.4" rx="1.2" fill="#bae6fd" opacity=".24"/>' +
+          '<rect x="-15" y="16" width="32" height="2" rx="1" fill="#fffbeb" opacity=".18"/>' +
+          '<rect x="-8" y="21" width="18" height="1.8" rx=".9" fill="#bae6fd" opacity=".14"/>' +
+          // Sturdy wooden mast & classic curved Nile lateen yardarm
+          '<line x1="-2" y1="-2" x2="-4" y2="-46" stroke="#5c3d2e" stroke-width="2.2" stroke-linecap="round"/>' +
+          '<line x1="-18" y1="-10" x2="18" y2="-62" stroke="#78350f" stroke-width="2.2" stroke-linecap="round"/>' +
+          // Full billowed Egyptian triangular lateen sail seated neatly over the hull
+          '<path d="M-16 -11 C-2 -34 8 -50 17 -61 C18 -38 14 -18 8 -7 C0 -8 -8 -9 -16 -11 Z" fill="#fffbeb"/>' +
+          '<path d="M17 -61 C13 -40 8 -20 2 -8 C5 -8 7 -7 8 -7 C14 -18 18 -38 17 -61 Z" fill="#e8dec5" opacity=".78"/>' +
+          // Sleek curved Nile wooden felucca hull with gunwale stripe & small deck bench
+          '<rect x="-12" y="-9" width="16" height="4" rx="1.2" fill="#92400e"/>' +
+          '<path d="M-30 -7 Q-22 6 -2 6 L18 6 Q30 5 36 -8 Q14 -5 -30 -7 Z" fill="#5c2808"/>' +
+          '<path d="M-29 -7 Q12 -5 35 -8 L33 -4 Q12 -2 -27 -4 Z" fill="#d97706"/>' +
+          '<path d="M-24 2 Q0 5 24 2 L20 6 L-18 6 Z" fill="#3a1604" opacity=".65"/>' +
         '</g>' +
       '</g>';
   }
@@ -455,25 +713,43 @@
           '<rect x="2319" y="236" width="8" height="90"/><polygon points="2318,236 2323,212 2328,236"/><rect x="2316" y="266" width="14" height="4" rx="1"/>' +
         '</g>' +
 
-        // Multi-Arch Cairo Nile Bridge (x = 2420..3160) spanning gently into Ch.1
+        // Multi-Arch Cairo Nile Bridge (x = 2360..3220) with sloped stone approach ramps & solid end abutments
         '<g id="cairoBridge">' +
+          // Left sloped approach ramp & abutment connecting cleanly into East Bank land
+          '<path d="M2356 368 L2356 356 L2426 330 L2426 368 Z" fill="#1e293b"/>' +
+          '<path d="M2356 356 L2426 330 L2426 335 L2356 361 Z" fill="#64748b"/>' +
+          '<rect x="2414" y="328" width="16" height="40" fill="#334155"/>' +
+          // Right sloped approach ramp & abutment connecting cleanly into Nile embankment
+          '<path d="M3154 330 L3228 356 L3228 368 L3154 368 Z" fill="#1e293b"/>' +
+          '<path d="M3154 330 L3228 356 L3228 361 L3154 335 Z" fill="#64748b"/>' +
+          '<rect x="3150" y="328" width="16" height="40" fill="#334155"/>' +
+          // Main multi-arch concrete deck & piers
           '<rect x="2420" y="330" width="740" height="12" rx="2" fill="#334155"/>' +
           '<rect x="2420" y="326" width="740" height="4" fill="#64748b"/>' +
           '<path d="M2420 342 H3160 V368 H3130 V356 A62 18 0 0 0 3006 356 V368 H2976 V356 A62 18 0 0 0 2852 356 V368 H2822 V356 A62 18 0 0 0 2698 356 V368 H2668 V356 A62 18 0 0 0 2544 356 V368 H2514 V356 A46 18 0 0 0 2420 356 Z" fill="#1e293b"/>' +
-          '<g fill="#fef08a" opacity=".88">' +
-            '<circle cx="2480" cy="318" r="2.2"/><circle cx="2600" cy="318" r="2.2"/><circle cx="2720" cy="318" r="2.2"/>' +
-            '<circle cx="2840" cy="318" r="2.2"/><circle cx="2960" cy="318" r="2.2"/><circle cx="3080" cy="318" r="2.2"/>' +
+          // Bridge streetlamps with posts
+          '<g stroke="#475569" stroke-width="1.6">' +
+            '<line x1="2480" y1="326" x2="2480" y2="318"/><line x1="2600" y1="326" x2="2600" y2="318"/>' +
+            '<line x1="2720" y1="326" x2="2720" y2="318"/><line x1="2840" y1="326" x2="2840" y2="318"/>' +
+            '<line x1="2960" y1="326" x2="2960" y2="318"/><line x1="3080" y1="326" x2="3080" y2="318"/>' +
+          '</g>' +
+          '<g fill="#fef08a" opacity=".90">' +
+            '<circle cx="2480" cy="317" r="2.3"/><circle cx="2600" cy="317" r="2.3"/><circle cx="2720" cy="317" r="2.3"/>' +
+            '<circle cx="2840" cy="317" r="2.3"/><circle cx="2960" cy="317" r="2.3"/><circle cx="3080" cy="317" r="2.3"/>' +
           '</g>' +
         '</g>' +
 
-        // Organic Curved Nile Riverbanks fading smoothly before ICT Misr / PlanIt
-        '<path d="M0 354 Q340 342 680 356 T1360 348 T2060 358 T2760 349 T3460 358 L4120 368 H0 Z" fill="url(#bankGrad)"/>' +
-        '<path d="M0 364 Q360 354 740 365 T1520 360 T2320 366 T3120 360 L4120 370 V374 H0 Z" fill="url(#frontBankGrad)"/>' +
+        // Solid Curved Nile Riverbanks transitioning cleanly into the waterfront seawall (no patchy opacity fade!)
+        '<path d="M0 354 Q340 342 680 356 T1360 348 T2060 358 T2760 349 T3480 358 Q3700 352 3880 368 L3880 380 H0 Z" fill="#224a42"/>' +
+        '<path d="M0 364 Q360 354 740 365 T1520 360 T2320 366 T3140 360 Q3520 358 3860 374 H0 Z" fill="#2d5f50"/>' +
 
-        // THE FAMOUS EGYPTIAN NILE RIVER (full-bleed from far left x=0 and cleanly masked by x=4200)
-        '<rect x="0" y="366" width="4200" height="124" fill="url(#nileGrad)" mask="url(#nileRightMask)"/>' +
-        // Inverted Cairo Tower, Citadel & Dawn Solar Reflections + Shimmer Highlights
-        '<rect x="1802" y="368" width="12" height="96" fill="#e2e8f0" opacity=".10"/>' +
+        // THE FAMOUS EGYPTIAN NILE RIVER (100% opaque crisp river water curving cleanly behind the coastal headland!)
+        '<path d="M0 366 H3760 Q3825 415 3745 490 H0 Z" fill="url(#nileGrad)"/>' +
+        // Subtle horizontal Cairo Tower water shimmer bars (replaces vertical grey streak) + Dawn Solar Reflections
+        '<g fill="#e2e8f0" opacity=".22">' +
+          '<rect x="1796" y="378" width="24" height="2.4" rx="1.2"/><rect x="1799" y="390" width="18" height="2.2" rx="1.1"/>' +
+          '<rect x="1801" y="404" width="14" height="2" rx="1"/><rect x="1803" y="418" width="10" height="1.8" rx=".9"/>' +
+        '</g>' +
         '<rect x="1320" y="372" width="460" height="8" rx="4" fill="#f5c67a" opacity=".24"/>' +
         '<rect x="1380" y="388" width="340" height="5" rx="2.5" fill="#fde68a" opacity=".26"/>' +
         '<rect x="1440" y="405" width="220" height="4" rx="2" fill="#f5c67a" opacity=".22"/>' +
@@ -482,103 +758,52 @@
           '<rect x="880" y="392" width="150" height="3" rx="1.5"/><rect x="1140" y="424" width="190" height="3" rx="1.5"/>' +
           '<rect x="1880" y="396" width="160" height="3" rx="1.5"/><rect x="2180" y="440" width="210" height="3" rx="1.5"/>' +
           '<rect x="2620" y="404" width="170" height="3" rx="1.5"/><rect x="3160" y="426" width="180" height="3" rx="1.5"/>' +
-          '<rect x="3520" y="394" width="130" height="3" rx="1.5"/>' +
+          '<rect x="3460" y="398" width="130" height="3" rx="1.5"/>' +
         '</g>' +
 
-        // Sculpted Editorial Date Palm Groves along the Nile curves
+        // Solid Waterfront Headland curving smoothly from Nile bank down to road Y=720 and sloping cleanly into NYC!
+        '<path d="M3590 490 Q3685 394 3810 364 Q3915 352 4060 422 Q4200 456 4460 490 Z" fill="#224a42"/>' +
+        '<path d="M3625 490 Q3720 412 3845 390 Q3945 384 4090 442 Q4230 468 4430 490 Z" fill="#2c6252"/>' +
+
+        // Sculpted Editorial Date Palm Groves grounded firmly on solid riverbanks & waterfront headland
         editorialPalm(560, 366, 0.96, false) +
         editorialPalm(620, 366, 0.80, true) +
         editorialPalm(920, 366, 1.04, false) +
         editorialPalm(1285, 366, 0.96, false) +
         editorialPalm(1340, 366, 0.78, true) +
-        editorialPalm(2365, 366, 0.92, false) +
-        editorialPalm(3220, 366, 0.98, true) +
-        editorialPalm(3280, 366, 0.80, false) +
-        editorialPalm(3700, 366, 0.88, false) +
+        editorialPalm(2350, 366, 0.92, false) +
+        editorialPalm(3240, 366, 0.98, true) +
+        editorialPalm(3300, 366, 0.80, false) +
+        editorialPalm(3755, 412, 0.92, false) +
+        editorialPalm(3815, 404, 0.78, true) +
 
-        // Iconic Egyptian Felucca Sailboats gliding in clear Nile vistas (clear of Mohamed +248 & Roadster)
+        // Iconic Egyptian Felucca Sailboats gliding in clear Nile vistas
         feluccaSvg(1140, 414, 1.05, false) +
         feluccaSvg(1585, 422, 0.94, true) +
         feluccaSvg(2545, 418, 0.90, false) +
-
-        // Editorial Steel PlanIt Construction Crane + Under-Construction Skeletal Frame (-1500 + 4280 = +2780 behind PlanIt)
-        '<g transform="translate(4255,92)">' +
-          // Skeletal under-construction commercial frame (two-tone editorial steel + safety strips)
-          '<g transform="translate(-145,168)">' +
-            '<rect x="0" y="0" width="166" height="170" fill="#0f172a" fill-opacity=".35"/>' +
-            '<rect x="0" y="0" width="8" height="170" fill="#475569"/>' +
-            '<rect x="54" y="0" width="7" height="170" fill="#334155"/>' +
-            '<rect x="108" y="0" width="7" height="170" fill="#475569"/>' +
-            '<rect x="158" y="0" width="8" height="170" fill="#334155"/>' +
-            '<rect x="-4" y="0" width="174" height="8" rx="2" fill="#64748b"/>' +
-            '<rect x="-4" y="54" width="174" height="8" rx="2" fill="#475569"/>' +
-            '<rect x="-4" y="108" width="174" height="8" rx="2" fill="#475569"/>' +
-            '<rect x="-4" y="162" width="174" height="10" rx="2" fill="#1e293b"/>' +
-            // Floor glass panels on lower two bays
-            '<rect x="10" y="66" width="40" height="38" rx="2" fill="#38bdf8" fill-opacity=".24"/>' +
-            '<rect x="64" y="66" width="40" height="38" rx="2" fill="#38bdf8" fill-opacity=".18"/>' +
-            '<rect x="10" y="120" width="40" height="38" rx="2" fill="#7dd3fc" fill-opacity=".32"/>' +
-            '<rect x="64" y="120" width="40" height="38" rx="2" fill="#38bdf8" fill-opacity=".28"/>' +
-            '<rect x="118" y="120" width="36" height="38" rx="2" fill="#f59e0b" fill-opacity=".26"/>' +
-            // Cross bracing and safety guardrail band
-            '<path d="M8 8 L54 54 M54 8 L8 54 M108 54 L158 108" stroke="#64748b" stroke-width="2.2" opacity=".75"/>' +
-            '<rect x="0" y="45" width="166" height="5" fill="#f59e0b" opacity=".82"/>' +
-          '</g>' +
-          // Pedestal base & cross-braced lattice crane mast
-          '<rect x="28" y="322" width="58" height="18" rx="3" fill="#1e293b"/>' +
-          '<rect x="40" y="64" width="34" height="260" fill="#d97706" fill-opacity=".12"/>' +
-          '<rect x="40" y="64" width="5" height="260" fill="#f59e0b"/>' +
-          '<rect x="69" y="64" width="5" height="260" fill="#b45309"/>' +
-          '<path d="M44 74 H70 M44 114 H70 M44 154 H70 M44 194 H70 M44 234 H70 M44 274 H70 M44 314 H70" stroke="#f59e0b" stroke-width="2.5"/>' +
-          '<path d="M44 74 L70 114 L44 154 L70 194 L44 234 L70 274 L44 314" stroke="#f59e0b" stroke-width="2.2" fill="none"/>' +
-          '<path d="M70 74 L44 114 L70 154 L44 194 L70 234 L44 274 L70 314" stroke="#b45309" stroke-width="2.2" fill="none"/>' +
-          // Slewing ring & enclosed glass operator cabin
-          '<rect x="35" y="56" width="44" height="10" rx="3" fill="#334155"/>' +
-          '<path d="M74 36 H94 L98 62 H74 Z" fill="#1e293b"/>' +
-          '<polygon points="78,40 91,40 93,56 78,56" fill="#7dd3fc"/>' +
-          // Top apex cathead + horizontal truss jib + tension stays
-          '<polygon points="44,58 57,10 70,58" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linejoin="round"/>' +
-          '<line x1="57" y1="12" x2="-92" y2="54" stroke="#cbd5e1" stroke-width="2.5"/>' +
-          '<line x1="57" y1="12" x2="262" y2="54" stroke="#cbd5e1" stroke-width="2.5"/>' +
-          '<rect x="-102" y="52" width="376" height="16" fill="#f59e0b" fill-opacity=".2"/>' +
-          '<line x1="-102" y1="52" x2="274" y2="52" stroke="#f59e0b" stroke-width="4"/>' +
-          '<line x1="-102" y1="68" x2="274" y2="68" stroke="#d97706" stroke-width="4"/>' +
-          '<path d="M-92 68 L-70 52 L-48 68 L-26 52 L-4 68 L18 52 M88 52 L112 68 L136 52 L160 68 L184 52 L208 68 L232 52 L256 68" stroke="#f59e0b" stroke-width="2.4" fill="none"/>' +
-          // Counterweight concrete blocks
-          '<rect x="-98" y="38" width="24" height="34" rx="2" fill="#334155"/>' +
-          '<rect x="-71" y="42" width="20" height="30" rx="2" fill="#475569"/>' +
-          '<circle cx="272" cy="49" r="3.5" fill="#ef4444" class="andon-red"/>' +
-          // Moving trolley + swinging modular steel I-beam unit
-          '<g transform="translate(206,66)"><g class="crane-swing">' +
-            '<rect x="-14" y="0" width="28" height="8" rx="3" fill="#334155"/>' +
-            '<line x1="-6" y1="8" x2="-6" y2="108" stroke="#cbd5e1" stroke-width="2.2"/>' +
-            '<line x1="6" y1="8" x2="6" y2="108" stroke="#94a3b8" stroke-width="2.2"/>' +
-            '<rect x="-11" y="106" width="22" height="10" rx="3" fill="#f59e0b"/>' +
-            '<path d="M0 116 L-26 130 M0 116 L26 130" stroke="#94a3b8" stroke-width="2"/>' +
-            '<rect x="-34" y="130" width="68" height="10" rx="2" fill="#0284c7"/>' +
-            '<rect x="-26" y="140" width="52" height="12" fill="#0369a1"/>' +
-            '<rect x="-34" y="152" width="68" height="10" rx="2" fill="#38bdf8"/>' +
-          '</g></g>' +
-        '</g>' +
       '</svg>'
     );
 
-    // 2. NYC Dusk Midground Skyscrapers + Neo-Gothic Brooklyn Bridge (left: 3320px, ends cleanly at 4600 before Gulf)
+    // 2. NYC Dusk Midground Skyscrapers + Anchored Brooklyn Bridge + East Brooklyn Waterfront (left: 3120..5080, aligned with expanded NYC corridor 5050..7200!)
     html.push(
-      '<svg class="w-node" style="left:3320px;top:195px;width:1280px;height:525px" viewBox="0 0 1280 525">' +
+      '<svg class="w-node" style="left:3120px;top:195px;width:1960px;height:525px" viewBox="0 0 1960 525">' +
         '<defs>' +
-          '<linearGradient id="nycMidFadeG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="260" y2="0"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>' +
-          '<mask id="nycMidMask"><rect x="0" y="0" width="260" height="525" fill="url(#nycMidFadeG)"/><rect x="260" y="0" width="1020" height="525" fill="#fff"/></mask>' +
+          '<linearGradient id="nycMidFadeL" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="240" y2="0"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>' +
+          '<linearGradient id="nycMidFadeR" gradientUnits="userSpaceOnUse" x1="1680" y1="0" x2="1960" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>' +
+          '<mask id="nycMidMask"><rect x="0" y="0" width="240" height="525" fill="url(#nycMidFadeL)"/><rect x="240" y="0" width="1440" height="525" fill="#fff"/><rect x="1680" y="0" width="280" height="525" fill="url(#nycMidFadeR)"/></mask>' +
           '<linearGradient id="bridgeStoneLit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2e8f0"/><stop offset="1" stop-color="#94a3b8"/></linearGradient>' +
           '<linearGradient id="bridgeStoneShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#94a3b8"/><stop offset="1" stop-color="#475569"/></linearGradient>' +
         '</defs>' +
         '<g mask="url(#nycMidMask)">' +
-          // Distant dusk skyline layer for atmospheric depth behind mid-rise blocks
-          '<g fill="#312e81" opacity=".58">' +
+          // Distant dusk skyline layer spanning Manhattan through East Brooklyn
+          '<g fill="#312e81" opacity=".56">' +
             '<rect x="70" y="210" width="68" height="315"/><rect x="155" y="135" width="76" height="390"/>' +
             '<rect x="255" y="175" width="72" height="350"/><rect x="355" y="95" width="82" height="430"/>' +
             '<rect x="465" y="160" width="74" height="365"/><rect x="570" y="120" width="84" height="405"/>' +
-            '<rect x="685" y="195" width="72" height="330"/>' +
+            '<rect x="685" y="195" width="72" height="330"/><rect x="1180" y="205" width="78" height="320"/>' +
+            '<rect x="1280" y="155" width="84" height="370"/><rect x="1390" y="220" width="74" height="305"/>' +
+            '<rect x="1490" y="185" width="80" height="340"/><rect x="1600" y="245" width="76" height="280"/>' +
+            '<rect x="1710" y="280" width="84" height="245"/>' +
           '</g>' +
           // Two-tone flat-vector NYC skyscrapers with setbacks, penthouses & rooftop water towers
           // Building A (left transition block)
@@ -592,7 +817,6 @@
           '<g transform="translate(262,126)">' +
             '<rect x="0" y="46" width="84" height="353" fill="#1e293b"/><rect x="84" y="46" width="28" height="353" fill="#0f172a"/>' +
             '<rect x="12" y="16" width="60" height="30" fill="#334155"/><rect x="72" y="16" width="18" height="30" fill="#1e293b"/>' +
-            // Classic NYC cedar water tower on steel legs
             '<line x1="22" y1="16" x2="26" y2="-10" stroke="#475569" stroke-width="2.2"/><line x1="44" y1="16" x2="40" y2="-10" stroke="#475569" stroke-width="2.2"/>' +
             '<rect x="23" y="-26" width="20" height="18" rx="2" fill="#9a3412"/><rect x="36" y="-26" width="7" height="18" fill="#7c2d12"/>' +
             '<polygon points="21,-26 33,-36 45,-26" fill="#475569"/>' +
@@ -608,33 +832,35 @@
             '<g fill="#38bdf8" opacity=".52"><rect x="12" y="54" width="64" height="6" rx="1"/><rect x="12" y="76" width="64" height="6" rx="1"/><rect x="12" y="98" width="42" height="6" rx="1"/><rect x="12" y="142" width="64" height="6" rx="1"/><rect x="12" y="186" width="48" height="6" rx="1"/></g>' +
             '<g fill="#fbbf24" opacity=".78"><rect x="12" y="120" width="64" height="6" rx="1"/><rect x="12" y="164" width="64" height="6" rx="1"/></g>' +
           '</g>' +
-          // Building D (DUMBO Loft Building + rooftop water tank)
-          '<g transform="translate(534,175)">' +
-            '<rect x="0" y="20" width="76" height="330" fill="#1e1b4b"/><rect x="76" y="20" width="26" height="330" fill="#0f172a"/>' +
-            '<line x1="50" y1="20" x2="54" y2="-4" stroke="#475569" stroke-width="2"/><rect x="48" y="-18" width="18" height="15" rx="2" fill="#9a3412"/><polygon points="46,-18 57,-27 68,-18" fill="#475569"/>' +
-            '<g fill="#fbbf24" opacity=".72"><rect x="12" y="40" width="12" height="14" rx="1"/><rect x="34" y="40" width="12" height="14" rx="1"/><rect x="54" y="40" width="12" height="14" rx="1"/><rect x="12" y="72" width="12" height="14" rx="1"/><rect x="54" y="72" width="12" height="14" rx="1"/></g>' +
-            '<g fill="#38bdf8" opacity=".42"><rect x="34" y="72" width="12" height="14" rx="1"/><rect x="12" y="104" width="12" height="14" rx="1"/><rect x="34" y="104" width="12" height="14" rx="1"/></g>' +
-          '</g>' +
-          // Neo-Gothic Brooklyn Bridge (twin limestone double-arch towers, catenary cables, diagonal stays, deck lights)
+          // Neo-Gothic Brooklyn Bridge (twin limestone towers + solid West & East stone anchorages so cables & deck never float!)
           '<g transform="translate(650,95)">' +
-            // Catenary main suspension cables (back + coral dusk accent front)
-            '<path d="M-12 246 Q55 215 112 96 Q256 266 400 96 Q456 215 535 248" fill="none" stroke="#fb7185" stroke-width="4" opacity=".78"/>' +
-            '<path d="M-12 252 Q55 221 112 102 Q256 272 400 102 Q456 221 535 254" fill="none" stroke="#f43f5e" stroke-width="2.2" opacity=".48"/>' +
+            // Catenary main suspension cables anchored cleanly into West (-36) and East (548) stone anchorages
+            '<path d="M-36 300 Q45 256 112 96 Q256 266 400 96 Q468 256 548 300" fill="none" stroke="#fb7185" stroke-width="4" opacity=".78"/>' +
+            '<path d="M-36 306 Q45 262 112 102 Q256 272 400 102 Q468 262 548 306" fill="none" stroke="#f43f5e" stroke-width="2.2" opacity=".48"/>' +
             // Vertical suspenders & Roebling radial stay cables
             '<g stroke="#fda4af" stroke-width="1.35" opacity=".48">' +
               '<line x1="150" y1="158" x2="150" y2="305"/><line x1="185" y1="182" x2="185" y2="305"/><line x1="220" y1="196" x2="220" y2="305"/>' +
               '<line x1="256" y1="200" x2="256" y2="305"/><line x1="292" y1="196" x2="292" y2="305"/><line x1="327" y1="182" x2="327" y2="305"/>' +
               '<line x1="362" y1="158" x2="362" y2="305"/>' +
-              '<line x1="112" y1="98" x2="20" y2="305"/><line x1="112" y1="98" x2="55" y2="305"/><line x1="112" y1="98" x2="175" y2="305"/><line x1="112" y1="98" x2="235" y2="305"/>' +
-              '<line x1="400" y1="98" x2="275" y2="305"/><line x1="400" y1="98" x2="335" y2="305"/><line x1="400" y1="98" x2="455" y2="305"/><line x1="400" y1="98" x2="495" y2="305"/>' +
+              '<line x1="112" y1="98" x2="10" y2="305"/><line x1="112" y1="98" x2="50" y2="305"/><line x1="112" y1="98" x2="175" y2="305"/><line x1="112" y1="98" x2="235" y2="305"/>' +
+              '<line x1="400" y1="98" x2="275" y2="305"/><line x1="400" y1="98" x2="335" y2="305"/><line x1="400" y1="98" x2="462" y2="305"/><line x1="400" y1="98" x2="502" y2="305"/>' +
             '</g>' +
-            // Roadway truss deck + warm deck lamps
-            '<rect x="-15" y="302" width="555" height="14" rx="2" fill="#1e293b"/>' +
-            '<rect x="-15" y="302" width="555" height="3.5" fill="#fb7185" opacity=".7"/>' +
+            // Roadway truss deck extending continuously between West & East stone anchorages
+            '<rect x="-40" y="302" width="592" height="14" rx="2" fill="#1e293b"/>' +
+            '<rect x="-40" y="302" width="592" height="3.5" fill="#fb7185" opacity=".7"/>' +
             '<g fill="#fde047" opacity=".88">' +
               '<circle cx="40" cy="297" r="2.8"/><circle cx="165" cy="297" r="2.8"/><circle cx="215" cy="297" r="2.8"/>' +
               '<circle cx="256" cy="297" r="2.8"/><circle cx="297" cy="297" r="2.8"/><circle cx="347" cy="297" r="2.8"/><circle cx="465" cy="297" r="2.8"/>' +
             '</g>' +
+            // Solid Stone West Anchorage Pier tucked cleanly behind Building D
+            '<rect x="-66" y="286" width="48" height="144" fill="#475569"/><rect x="-32" y="286" width="14" height="144" fill="#334155"/>' +
+            '<rect x="-70" y="280" width="56" height="10" rx="2" fill="#94a3b8"/>' +
+            // Solid Stone East Anchorage Pier & Viaduct Ramp (x = 524..648) connecting cleanly into Brooklyn waterfront!
+            '<rect x="524" y="286" width="56" height="144" fill="url(#bridgeStoneLit)"/><rect x="564" y="286" width="16" height="144" fill="url(#bridgeStoneShade)"/>' +
+            '<rect x="520" y="280" width="64" height="10" rx="2" fill="#cbd5e1"/>' +
+            '<path d="M538 430 V356 A14 14 0 0 1 566 356 V430 Z" fill="#0f172a" opacity=".55"/>' +
+            '<path d="M580 302 L670 356 V430 H580 Z" fill="#1e293b"/>' +
+            '<path d="M580 302 L670 356 L670 361 L580 307 Z" fill="#fb7185" opacity=".55"/>' +
             // West Gothic Limestone Tower
             '<g transform="translate(82,82)">' +
               '<rect x="0" y="14" width="60" height="334" fill="url(#bridgeStoneLit)"/><rect x="46" y="14" width="14" height="334" fill="url(#bridgeStoneShade)"/>' +
@@ -651,6 +877,40 @@
               '<path d="M33 215 V86 Q41 56 49 86 V215 Z" fill="#1e1b4b"/>' +
               '<rect x="11" y="236" width="38" height="112" fill="#0f172a" opacity=".45"/>' +
             '</g>' +
+          '</g>' +
+          // Building D (DUMBO Loft Building drawn cleanly OVER West Bridge Anchorage)
+          '<g transform="translate(534,175)">' +
+            '<rect x="0" y="20" width="76" height="330" fill="#1e1b4b"/><rect x="76" y="20" width="26" height="330" fill="#0f172a"/>' +
+            '<line x1="50" y1="20" x2="54" y2="-4" stroke="#475569" stroke-width="2"/><rect x="48" y="-18" width="18" height="15" rx="2" fill="#9a3412"/><polygon points="46,-18 57,-27 68,-18" fill="#475569"/>' +
+            '<g fill="#fbbf24" opacity=".72"><rect x="12" y="40" width="12" height="14" rx="1"/><rect x="34" y="40" width="12" height="14" rx="1"/><rect x="54" y="40" width="12" height="14" rx="1"/><rect x="12" y="72" width="12" height="14" rx="1"/><rect x="54" y="72" width="12" height="14" rx="1"/></g>' +
+            '<g fill="#38bdf8" opacity=".42"><rect x="34" y="72" width="12" height="14" rx="1"/><rect x="12" y="104" width="12" height="14" rx="1"/><rect x="34" y="104" width="12" height="14" rx="1"/></g>' +
+          '</g>' +
+          // East Brooklyn / DUMBO Waterfront Twilight Skyline past the Bridge & Elevator (x = 1280..1860, eliminating empty right sky!)
+          // Building E (Brooklyn Brick Loft & Water Tower)
+          '<g transform="translate(1285,205)">' +
+            '<rect x="0" y="20" width="84" height="300" fill="#1e293b"/><rect x="84" y="20" width="26" height="300" fill="#0f172a"/>' +
+            '<line x1="26" y1="20" x2="30" y2="-4" stroke="#475569" stroke-width="2"/><line x1="46" y1="20" x2="42" y2="-4" stroke="#475569" stroke-width="2"/>' +
+            '<rect x="27" y="-18" width="18" height="15" rx="2" fill="#9a3412"/><polygon points="25,-18 36,-27 47,-18" fill="#475569"/>' +
+            '<g fill="#fbbf24" opacity=".74"><rect x="12" y="42" width="12" height="14" rx="1"/><rect x="36" y="42" width="12" height="14" rx="1"/><rect x="60" y="42" width="12" height="14" rx="1"/><rect x="12" y="76" width="12" height="14" rx="1"/><rect x="60" y="76" width="12" height="14" rx="1"/><rect x="36" y="110" width="12" height="14" rx="1"/></g>' +
+            '<g fill="#38bdf8" opacity=".42"><rect x="36" y="76" width="12" height="14" rx="1"/><rect x="12" y="110" width="12" height="14" rx="1"/><rect x="60" y="110" width="12" height="14" rx="1"/></g>' +
+          '</g>' +
+          // Building F (Mid-rise Navy Studio Tower)
+          '<g transform="translate(1425,148)">' +
+            '<rect x="0" y="28" width="82" height="349" fill="#172554"/><rect x="82" y="28" width="28" height="349" fill="#0b1332"/>' +
+            '<rect x="16" y="6" width="50" height="22" fill="#1e3a8a"/><rect x="0" y="28" width="82" height="3.5" fill="#38bdf8" opacity=".72"/>' +
+            '<g fill="#38bdf8" opacity=".46"><rect x="12" y="48" width="58" height="5" rx="1"/><rect x="12" y="70" width="58" height="5" rx="1"/><rect x="12" y="114" width="44" height="5" rx="1"/></g>' +
+            '<g fill="#fbbf24" opacity=".74"><rect x="12" y="92" width="58" height="5" rx="1"/><rect x="12" y="136" width="58" height="5" rx="1"/></g>' +
+          '</g>' +
+          // Building G (Lower Waterfront Warehouse & Brownstone Block)
+          '<g transform="translate(1560,248)">' +
+            '<rect x="0" y="16" width="90" height="261" fill="#1e1b4b"/><rect x="90" y="16" width="26" height="261" fill="#0f172a"/>' +
+            '<rect x="14" y="0" width="62" height="16" fill="#312e81"/>' +
+            '<g fill="#fde68a" opacity=".68"><rect x="14" y="34" width="12" height="13" rx="1"/><rect x="38" y="34" width="12" height="13" rx="1"/><rect x="62" y="34" width="12" height="13" rx="1"/><rect x="38" y="64" width="12" height="13" rx="1"/></g>' +
+            '<g fill="#38bdf8" opacity=".38"><rect x="14" y="64" width="12" height="13" rx="1"/><rect x="62" y="64" width="12" height="13" rx="1"/></g>' +
+          '</g>' +
+          '<g transform="translate(1700,295)">' +
+            '<rect x="0" y="0" width="76" height="230" fill="#1e293b"/><rect x="76" y="0" width="22" height="230" fill="#0f172a"/>' +
+            '<g fill="#fbbf24" opacity=".55"><rect x="14" y="24" width="12" height="12" rx="1"/><rect x="44" y="24" width="12" height="12" rx="1"/><rect x="29" y="54" width="12" height="12" rx="1"/></g>' +
           '</g>' +
         '</g>' +
       '</svg>'
@@ -767,89 +1027,108 @@
       '</svg>'
     );
 
-    // 4. Gulf Sky 3-Tier Volumetric Editorial Cloud Deck (Zone 3B, 4200px wide with smooth edge fade)
+    // 4. Gulf Sky 3-Tier Volumetric Editorial Cloud Deck (#midGulfClouds spans full ultrawide Launch #1..Riyadh down flush to Y=720 with zero nested SVG masks and zero sky gap underneath)
     html.push(
-      '<svg class="w-node" style="left:' + (pxMid(12800) - 2100) + 'px;top:325px;width:4200px;height:280px" viewBox="0 0 4200 280">' +
+      '<svg id="midGulfClouds" class="w-node" style="left:4400px;top:330px;width:6200px;height:390px" viewBox="0 0 6200 390">' +
         '<defs>' +
-          '<linearGradient id="gulfCloudFadeG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="4200" y2="0">' +
-            '<stop offset="0" stop-color="#000"/><stop offset=".09" stop-color="#fff"/><stop offset=".91" stop-color="#fff"/><stop offset="1" stop-color="#000"/>' +
+          '<linearGradient id="gulfCloudDeckFill" gradientUnits="userSpaceOnUse" x1="0" y1="150" x2="0" y2="390">' +
+            '<stop offset="0" stop-color="#ffffff"/><stop offset=".52" stop-color="#f8fcff"/><stop offset="1" stop-color="#e0f2fe"/>' +
           '</linearGradient>' +
-          '<mask id="gulfCloudMask"><rect x="0" y="0" width="4200" height="280" fill="url(#gulfCloudFadeG)"/></mask>' +
         '</defs>' +
-        '<g mask="url(#gulfCloudMask)">' +
-          // Back atmospheric haze layer
-          '<path d="M40 242 H4160 V220 C4060 220 4000 130 3880 142 C3760 80 3580 100 3470 158 C3340 90 3150 96 3030 164 C2900 108 2710 112 2590 168 C2440 86 2230 90 2100 162 C1960 95 1760 102 1640 168 C1500 92 1290 98 1170 164 C1030 98 830 108 710 168 C580 118 390 124 270 176 C170 148 95 172 40 220 Z" fill="#bae6fd" opacity=".52"/>' +
+        '<g>' +
+          // Back atmospheric cumulus layer
+          '<path d="M0 390 H6200 V192 C6060 120 5840 128 5680 174 C5500 94 5260 100 5100 168 C4920 96 4680 104 4520 166 C4340 88 4090 96 3930 162 C3760 96 3520 104 3360 166 C3180 86 2930 92 2770 164 C2600 98 2360 106 2200 168 C2020 90 1770 98 1610 164 C1440 96 1200 104 1040 168 C860 92 610 100 450 164 C280 104 120 126 0 184 Z" fill="#bae6fd" opacity=".54"/>' +
           // Mid soft cumulus bank
-          '<path d="M120 256 H4080 V236 C3980 236 3920 154 3790 168 C3670 112 3490 128 3380 182 C3250 120 3070 126 2950 188 C2820 132 2630 142 2510 192 C2360 116 2160 124 2030 188 C1890 126 1690 136 1570 194 C1430 122 1230 132 1110 190 C970 128 770 138 650 194 C520 144 340 154 220 198 C155 182 130 212 120 236 Z" fill="#e0f2fe" opacity=".82"/>' +
-          // Foreground crisp flat-bottomed white cloud shelves
-          '<path d="M240 264 H3960 C3880 264 3810 198 3700 202 C3590 146 3410 160 3300 210 C3180 154 3000 164 2890 214 C2760 162 2580 174 2470 218 C2330 150 2140 160 2020 214 C1880 158 1690 170 1570 218 C1440 156 1250 166 1130 216 C990 164 800 174 680 220 C560 176 390 184 240 264 Z" fill="#ffffff" opacity=".92"/>' +
+          '<path d="M0 390 H6200 V218 C6040 144 5810 152 5640 198 C5470 124 5230 132 5070 194 C4890 126 4650 136 4490 192 C4310 120 4060 128 3900 190 C3730 128 3490 138 3330 194 C3150 118 2910 128 2750 192 C2580 130 2340 140 2180 196 C2000 124 1760 132 1600 192 C1430 128 1190 138 1030 196 C850 124 610 134 450 194 C280 138 120 158 0 208 Z" fill="#e0f2fe" opacity=".86"/>' +
+          // Foreground solid billowed white cloud sea extending cleanly down to ground horizon Y=720
+          '<path d="M0 390 H6200 V236 C6030 172 5800 180 5630 220 C5460 156 5220 166 5060 218 C4880 160 4640 168 4480 216 C4300 152 4060 162 3900 216 C3730 160 3490 170 3330 218 C3150 152 2910 162 2750 216 C2580 162 2340 172 2180 220 C2000 156 1760 166 1600 216 C1430 160 1190 170 1030 220 C850 158 610 168 450 218 C280 170 120 186 0 228 Z" fill="url(#gulfCloudDeckFill)"/>' +
         '</g>' +
       '</svg>'
     );
 
-    // 5. BDS SmartX Factory Interior: Warren Roof Trusses, Gantry Crane, Robotic Assembly Arms, CNC & Gears (left: 8300px, width: 4400px)
+    // 5. BDS SmartX Factory Interior Backdrop Machinery: Clerestory Light Shafts, Structural H-Beams, Animated 6-Axis Robotic Arms, Futuristic Airlock Door & Gears (left: 8300px, width: 4700px)
     html.push(
-      '<svg class="w-node" style="left:8300px;top:910px;width:4400px;height:760px" viewBox="0 0 4400 760">' +
+      '<svg class="w-node" style="left:8300px;top:910px;width:4700px;height:760px" viewBox="0 0 4700 760">' +
         '<defs>' +
-          '<linearGradient id="factoryClerestoryL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8" stop-opacity=".11"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></linearGradient>' +
-          '<linearGradient id="factoryClerestoryR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f59e0b" stop-opacity=".09"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></linearGradient>' +
+          '<linearGradient id="factoryClerestoryL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8" stop-opacity="0"/><stop offset=".18" stop-color="#38bdf8" stop-opacity=".09"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></linearGradient>' +
+          '<linearGradient id="factoryClerestoryR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f59e0b" stop-opacity="0"/><stop offset=".18" stop-color="#f59e0b" stop-opacity=".08"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></linearGradient>' +
+          '<linearGradient id="airlockGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8" stop-opacity=".28"/><stop offset="1" stop-color="#0284c7" stop-opacity=".06"/></linearGradient>' +
         '</defs>' +
-        // Diagonal clerestory sunbeams inside industrial hall
-        '<polygon points="620,0 920,0 1320,760 960,760" fill="url(#factoryClerestoryL)"/>' +
-        '<polygon points="1860,0 2160,0 2560,760 2200,760" fill="url(#factoryClerestoryR)"/>' +
-        '<polygon points="3120,0 3420,0 3820,760 3460,760" fill="url(#factoryClerestoryL)"/>' +
-        // Warren steel roof truss + overhead gantry crane rail
-        '<rect x="0" y="54" width="4400" height="8" fill="#1e293b"/>' +
-        '<rect x="0" y="114" width="4400" height="8" fill="#1e293b"/>' +
-        '<path d="M80 114 L200 62 L320 114 L440 62 L560 114 L680 62 L800 114 L920 62 L1040 114 L1160 62 L1280 114 L1400 62 L1520 114 L1640 62 L1760 114 L1880 62 L2000 114 L2120 62 L2240 114 L2360 62 L2480 114 L2600 62 L2720 114 L2840 62 L2960 114 L3080 62 L3200 114 L3320 62 L3440 114 L3560 62 L3680 114 L3800 62 L3920 114 L4040 62 L4160 114 L4280 62" stroke="#334155" stroke-width="4" fill="none"/>' +
-        '<rect x="180" y="138" width="4040" height="12" rx="2" fill="#b45309"/>' +
-        '<rect x="180" y="138" width="4040" height="4" fill="#f59e0b"/>' +
-        // Overhead Gantry Trolley + Lifting Hoist
-        '<g transform="translate(1540,126)">' +
-          '<rect x="0" y="0" width="144" height="28" rx="4" fill="#f59e0b"/>' +
-          '<rect x="18" y="4" width="108" height="12" rx="2" fill="#1e293b"/>' +
-          '<circle cx="24" cy="28" r="6" fill="#94a3b8"/><circle cx="120" cy="28" r="6" fill="#94a3b8"/>' +
-          '<line x1="72" y1="28" x2="72" y2="108" stroke="#cbd5e1" stroke-width="3"/>' +
-          '<rect x="56" y="106" width="32" height="16" rx="4" fill="#334155"/><circle cx="72" cy="114" r="4" fill="#f59e0b"/>' +
-        '</g>' +
+        // Soft atmospheric clerestory light shafts inside main center bays (clear of Drop #2 and Launch #2 vertical corridors)
+        '<polygon points="1460,0 1760,0 2140,760 1780,760" fill="url(#factoryClerestoryL)"/>' +
+        '<polygon points="2480,0 2780,0 3160,760 2800,760" fill="url(#factoryClerestoryR)"/>' +
         // Structural vertical H-beams
         '<g fill="#111827">' +
           '<rect x="480" y="62" width="34" height="698"/><rect x="1340" y="62" width="34" height="698"/>' +
-          '<rect x="2420" y="62" width="34" height="698"/><rect x="3480" y="62" width="34" height="698"/>' +
+          '<rect x="2420" y="62" width="34" height="698"/><rect x="3640" y="62" width="34" height="698"/>' +
         '</g>' +
-        // Industrial Spinning Telemetry Gears (mounted on left & right machinery bays)
-        '<g transform="translate(1060,480)"><g class="gear-spin"><circle r="70" fill="none" stroke="#334155" stroke-opacity=".6" stroke-width="18" stroke-dasharray="16 14"/><circle r="38" fill="#0f172a" stroke="#475569" stroke-width="6"/><circle r="10" fill="#f59e0b"/></g></g>' +
-        '<g transform="translate(1192,542)"><g class="gear-spin-rev"><circle r="48" fill="none" stroke="#334155" stroke-opacity=".6" stroke-width="14" stroke-dasharray="12 10"/><circle r="24" fill="#0f172a" stroke="#475569" stroke-width="5"/></g></g>' +
-        '<g transform="translate(2740,490)"><g class="gear-spin"><circle r="76" fill="none" stroke="#334155" stroke-opacity=".6" stroke-width="18" stroke-dasharray="16 14"/><circle r="42" fill="#0f172a" stroke="#475569" stroke-width="6"/><circle r="11" fill="#38bdf8"/></g></g>' +
-        // Articulated 6-Axis Industrial Robotic Arm #1 (Bay 1)
-        '<g transform="translate(810,515)">' +
+        // Industrial Spinning Telemetry Gears (slow matched-tooth industrial torque, spaced cleanly clear of Drop #2 shaft and airlock door)
+        '<g transform="translate(1520,480)"><g class="gear-spin"><circle r="70" fill="none" stroke="#334155" stroke-opacity=".6" stroke-width="18" stroke-dasharray="16 14"/><circle r="38" fill="#0f172a" stroke="#475569" stroke-width="6"/><circle r="10" fill="#f59e0b"/></g></g>' +
+        '<g transform="translate(1652,542)"><g class="gear-spin-rev"><circle r="48" fill="none" stroke="#334155" stroke-opacity=".6" stroke-width="14" stroke-dasharray="12 10"/><circle r="24" fill="#0f172a" stroke="#475569" stroke-width="5"/></g></g>' +
+        '<g transform="translate(2260,455)"><g class="gear-spin"><circle r="76" fill="none" stroke="#334155" stroke-opacity=".6" stroke-width="18" stroke-dasharray="16 14"/><circle r="42" fill="#0f172a" stroke="#475569" stroke-width="6"/><circle r="11" fill="#38bdf8"/></g></g>' +
+        // Animated Articulated 6-Axis Industrial Robotic Arm #1 (Bay 1 West, spaced cleanly left of Drop #2 shaft)
+        '<g transform="translate(660,515)">' +
           '<rect x="0" y="210" width="96" height="35" rx="4" fill="#334155"/><rect x="14" y="182" width="68" height="28" rx="4" fill="#1e293b"/>' +
-          '<g transform="rotate(-24 48 182)">' +
-            '<rect x="34" y="68" width="28" height="122" rx="12" fill="#f59e0b"/><rect x="42" y="84" width="12" height="86" rx="4" fill="#d97706"/>' +
-            '<circle cx="48" cy="182" r="18" fill="#334155"/><circle cx="48" cy="182" r="8" fill="#94a3b8"/>' +
-            '<g transform="translate(48,68) rotate(58)">' +
+          '<g transform="translate(48,182)"><g class="robot-arm1-lower">' +
+            '<rect x="-14" y="-114" width="28" height="122" rx="12" fill="#f59e0b"/><rect x="-6" y="-98" width="12" height="86" rx="4" fill="#d97706"/>' +
+            '<circle cx="0" cy="0" r="18" fill="#334155"/><circle cx="0" cy="0" r="8" fill="#94a3b8"/>' +
+            '<g transform="translate(0,-114)"><g class="robot-arm1-upper">' +
               '<rect x="-12" y="-110" width="24" height="118" rx="10" fill="#fb923c"/>' +
               '<circle cx="0" cy="0" r="15" fill="#1e293b"/><circle cx="0" cy="0" r="6" fill="#38bdf8"/>' +
               '<rect x="-9" y="-128" width="18" height="22" rx="4" fill="#475569"/>' +
-              '<circle cx="0" cy="-132" r="4" fill="#22d3ee"/>' +
-            '</g>' +
-          '</g>' +
+              '<path d="M-7 -128 L-10 -140 L-4 -140 M7 -128 L10 -140 L4 -140" stroke="#94a3b8" stroke-width="2.6" stroke-linecap="round" fill="none"/>' +
+              '<circle cx="0" cy="-131" r="3.5" fill="#22d3ee"/>' +
+            '</g></g>' +
+          '</g></g>' +
         '</g>' +
-        // Articulated 6-Axis Robotic Arm #2 + CNC Assembly Enclosure (Bay 2)
-        '<g transform="translate(2910,490)">' +
-          '<rect x="-195" y="95" width="165" height="175" rx="6" fill="#0f172a" stroke="#334155" stroke-width="3"/>' +
-          '<rect x="-175" y="118" width="125" height="72" rx="4" fill="#0284c7" fill-opacity=".2" stroke="#38bdf8" stroke-width="2"/>' +
-          '<circle cx="-75" cy="108" r="4" fill="#22c55e" class="andon-green"/><circle cx="-60" cy="108" r="4" fill="#f59e0b"/>' +
+        // Futuristic Industrial Airlock Blast Door (Bay 2, grounded cleanly at y = 522..760 with wide open clearance on both sides)
+        '<g transform="translate(2640,522)">' +
+          // Chamfered steel outer portal bulkhead
+          '<polygon points="24,0 166,0 190,26 190,238 0,238 0,26" fill="#1e293b"/>' +
+          '<polygon points="28,7 162,7 183,30 183,238 7,238 7,30" fill="#0f172a"/>' +
+          // Illuminated overhead airlock header transom
+          '<rect x="44" y="15" width="102" height="8" rx="4" fill="#0284c7" opacity=".42"/>' +
+          '<rect x="64" y="17" width="62" height="4" rx="2" fill="#38bdf8"/>' +
+          // Left armored sliding blast-door leaf
+          '<polygon points="18,36 93,36 93,108 82,124 93,140 93,230 18,230" fill="#17253d"/>' +
+          '<polygon points="26,46 84,46 84,104 75,118 26,118" fill="#1e293b" opacity=".82"/>' +
+          '<rect x="44" y="58" width="16" height="52" rx="3" fill="url(#airlockGlow)"/>' +
+          '<rect x="48" y="62" width="8" height="44" rx="2" fill="#38bdf8" opacity=".24"/>' +
+          '<rect x="28" y="148" width="54" height="68" rx="3" fill="#0f172a" opacity=".52"/>' +
+          // Right armored sliding blast-door leaf
+          '<polygon points="97,36 172,36 172,230 97,230 97,140 86,124 97,108" fill="#17253d"/>' +
+          '<polygon points="106,46 164,46 164,118 115,118 106,104" fill="#1e293b" opacity=".82"/>' +
+          '<rect x="130" y="58" width="16" height="52" rx="3" fill="url(#airlockGlow)"/>' +
+          '<rect x="134" y="62" width="8" height="44" rx="2" fill="#38bdf8" opacity=".24"/>' +
+          '<rect x="108" y="148" width="54" height="68" rx="3" fill="#0f172a" opacity=".52"/>' +
+          // Interlocking chevron center pneumatic seal
+          '<path d="M95 36 V108 L84 124 L95 140 V230" stroke="#020617" stroke-width="3.5" fill="none"/>' +
+          '<path d="M95 52 V102 M95 146 V218" stroke="#38bdf8" stroke-opacity=".55" stroke-width="1.6"/>' +
+          '<circle cx="95" cy="124" r="6" fill="#0f172a"/><circle cx="95" cy="124" r="2.8" fill="#38bdf8"/>' +
+          // Side biometric access keypad mounted on right jamb
+          '<rect x="176" y="114" width="10" height="24" rx="2.5" fill="#0f172a"/>' +
+          '<rect x="178.5" y="118" width="5" height="9" rx="1" fill="#38bdf8" opacity=".7"/>' +
+          '<circle cx="181" cy="132" r="1.8" fill="#22c55e"/>' +
+          // Steel floor threshold plate with subtle amber clearance ticks
+          '<rect x="-4" y="230" width="198" height="8" rx="2" fill="#334155"/>' +
+          '<rect x="20" y="233" width="22" height="2.5" rx="1" fill="#f59e0b" opacity=".75"/>' +
+          '<rect x="84" y="233" width="22" height="2.5" rx="1" fill="#f59e0b" opacity=".75"/>' +
+          '<rect x="148" y="233" width="22" height="2.5" rx="1" fill="#f59e0b" opacity=".75"/>' +
+        '</g>' +
+        // Animated Articulated 6-Axis Industrial Robotic Arm #2 (Bay 2 East, spaced 350px right of airlock door)
+        '<g transform="translate(3160,490)">' +
           '<rect x="20" y="235" width="96" height="35" rx="4" fill="#334155"/><rect x="34" y="207" width="68" height="28" rx="4" fill="#1e293b"/>' +
-          '<g transform="rotate(20 68 207)">' +
-            '<rect x="54" y="90" width="28" height="122" rx="12" fill="#f59e0b"/>' +
-            '<circle cx="68" cy="207" r="18" fill="#334155"/><circle cx="68" cy="207" r="8" fill="#94a3b8"/>' +
-            '<g transform="translate(68,90) rotate(-64)">' +
+          '<g transform="translate(68,207)"><g class="robot-arm2-lower">' +
+            '<rect x="-14" y="-117" width="28" height="122" rx="12" fill="#f59e0b"/><rect x="-6" y="-101" width="12" height="86" rx="4" fill="#d97706"/>' +
+            '<circle cx="0" cy="0" r="18" fill="#334155"/><circle cx="0" cy="0" r="8" fill="#94a3b8"/>' +
+            '<g transform="translate(0,-117)"><g class="robot-arm2-upper">' +
               '<rect x="-12" y="-110" width="24" height="118" rx="10" fill="#fb923c"/>' +
               '<circle cx="0" cy="0" r="15" fill="#1e293b"/><circle cx="0" cy="0" r="6" fill="#38bdf8"/>' +
               '<rect x="-9" y="-128" width="18" height="22" rx="4" fill="#475569"/>' +
-            '</g>' +
-          '</g>' +
+              '<path d="M-7 -128 L-10 -140 L-4 -140 M7 -128 L10 -140 L4 -140" stroke="#94a3b8" stroke-width="2.6" stroke-linecap="round" fill="none"/>' +
+              '<circle cx="0" cy="-131" r="3.5" fill="#22d3ee"/>' +
+            '</g></g>' +
+          '</g></g>' +
         '</g>' +
       '</svg>'
     );
@@ -861,7 +1140,7 @@
   function buildBackdropsLayer() {
     return [
       // 1. Subterranean Solid Bedrock Enclosure with Layered Angular Basalt Strata (Zones 2B & 2C: X 5200..11500, Y 720..2450)
-      '<div class="w-node" style="left:5200px;top:720px;width:6300px;height:1730px;background:linear-gradient(180deg,#0f172a 0%,#0b101d 22%,#060913 100%)">' +
+      '<div id="vaultBedrock" class="w-node" style="left:5200px;top:720px;width:6300px;height:1730px;background:linear-gradient(180deg,#0f172a 0%,#0b101d 22%,#060913 100%)">' +
         '<svg style="position:absolute;left:0;top:0;width:6300px;height:1730px;display:block" viewBox="0 0 6300 1730">' +
           // Layered geometric basalt strata slabs across upper excavation ceiling
           '<polygon points="0,0 6300,0 6300,195 5720,165 5160,210 4520,170 3900,208 3280,164 2650,204 2020,168 1420,205 780,166 0,192" fill="#1e293b" opacity=".52"/>' +
@@ -874,13 +1153,15 @@
             '<rect x="3980" y="185" width="24" height="1545"/><rect x="4014" y="185" width="10" height="1545" fill="#1e293b"/>' +
             '<rect x="5240" y="185" width="22" height="1545"/><rect x="5272" y="185" width="10" height="1545" fill="#1e293b"/>' +
           '</g>' +
-          '<rect x="2115" y="0" width="3000" height="6" fill="#38bdf8" opacity=".48"/>' +
         '</svg>' +
       '</div>',
-      // 2. Full-Bleed Enclosed BDS Factory Building Hall with Acoustic Wall Baffles (Zone 4B: X 14500..20600, Y 840..2200)
-      '<div class="w-node" style="left:14500px;top:840px;width:6100px;height:1360px;background:linear-gradient(180deg,#0b1120 0%,#0f172a 55%,#060913 100%);border-top:8px solid #f59e0b">' +
-        '<div style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(30,41,59,.22) 0 18px,transparent 18px 180px)"></div>' +
-        '<div style="position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#f59e0b,#fbbf24,#f59e0b);opacity:.38"></div>' +
+      // 2. Full-Bleed Enclosed BDS Factory Building Hall with Acoustic Wall Baffles & Open Roof Hatches at Drop #2 (835..1065) and Launch #2 (4985..5215)
+      '<div class="w-node" style="left:14500px;top:840px;width:6300px;height:1360px;background:linear-gradient(180deg,#0b1120 0%,#0f172a 55%,#060913 100%)">' +
+        '<div style="position:absolute;left:0;right:0;top:8px;bottom:0;background:repeating-linear-gradient(90deg,rgba(30,41,59,.22) 0 18px,transparent 18px 180px)"></div>' +
+        // Segmented amber factory roof deck (physically open straight to the sky across Drop #2 15335..15565 and Launch #2 19485..19715)
+        '<div style="position:absolute;left:0;top:0;width:835px;height:8px;background:linear-gradient(180deg,#fbbf24 0%,#f59e0b 60%,#b45309 100%)"></div>' +
+        '<div style="position:absolute;left:1065px;top:0;width:3920px;height:8px;background:linear-gradient(180deg,#fbbf24 0%,#f59e0b 60%,#b45309 100%)"></div>' +
+        '<div style="position:absolute;left:5215px;top:0;width:1085px;height:8px;background:linear-gradient(180deg,#fbbf24 0%,#f59e0b 60%,#b45309 100%)"></div>' +
       '</div>'
     ].join('');
   }
@@ -891,30 +1172,89 @@
 
     /* -------------------- VERTICAL SHAFT TUNNELS & FLOORS -------------------- */
 
-    // 1. Drop #1 Reinforced Glass Elevator Shaft (X=7200) & Launch #1 Sky Chimney (X=10400)
+    // 1. Drop #1 Reinforced Glass Elevator Shaft (X=7200, flush open threshold at Y=720) & Launch #1 Sky Chimney (X=10400)
     html.push(
-      '<div class="w-node" style="left:7085px;top:700px;width:230px;height:1185px;background:linear-gradient(90deg,#081122,#172540 50%,#081122);border-left:5px solid #38bdf8;border-right:5px solid #38bdf8;box-shadow:inset 0 0 46px rgba(56,189,248,.18);z-index:0">' +
-        '<div style="position:absolute;left:-14px;top:10px;width:258px;height:16px;background:#1e293b;border:2px solid #38bdf8;border-radius:6px"></div>' +
-        '<div style="position:absolute;left:22px;top:24px;bottom:0;width:4px;background:#334155"></div>' +
-        '<div style="position:absolute;right:22px;top:24px;bottom:0;width:4px;background:#334155"></div>' +
-        '<div style="position:absolute;left:108px;top:24px;bottom:0;width:4px;background:repeating-linear-gradient(180deg,#38bdf8 0 16px,transparent 16px 32px);opacity:.44"></div>' +
-        '<div style="position:absolute;inset:190px 8px auto 8px;height:3px;background:rgba(56,189,248,.22)"></div>' +
-        '<div style="position:absolute;inset:380px 8px auto 8px;height:3px;background:rgba(56,189,248,.22)"></div>' +
-        '<div style="position:absolute;inset:570px 8px auto 8px;height:3px;background:rgba(56,189,248,.22)"></div>' +
-        '<div style="position:absolute;inset:760px 8px auto 8px;height:3px;background:rgba(56,189,248,.22)"></div>' +
-        '<div style="position:absolute;inset:950px 8px auto 8px;height:3px;background:rgba(56,189,248,.22)"></div>' +
+      '<div class="w-node" style="left:7085px;top:720px;width:230px;height:1165px;background:linear-gradient(90deg,#081122,#172540 50%,#081122);border-left:5px solid #38bdf8;border-right:5px solid #38bdf8;box-shadow:inset 0 0 46px rgba(56,189,248,.18);z-index:2">' +
+        // Sleek flush boarding threshold stanchions left & right (open walkway center, zero raised barrier lid!)
+        '<div style="position:absolute;left:-14px;top:0;width:24px;height:10px;background:#1e293b;border:2px solid #38bdf8;border-radius:4px"></div>' +
+        '<div style="position:absolute;right:-14px;top:0;width:24px;height:10px;background:#1e293b;border:2px solid #38bdf8;border-radius:4px"></div>' +
+        '<div style="position:absolute;left:22px;top:8px;bottom:0;width:4px;background:#334155"></div>' +
+        '<div style="position:absolute;right:22px;top:8px;bottom:0;width:4px;background:#334155"></div>' +
+        '<div style="position:absolute;left:108px;top:8px;bottom:0;width:4px;background:repeating-linear-gradient(180deg,#38bdf8 0 16px,transparent 16px 32px);opacity:.44"></div>' +
+        '<div style="position:absolute;inset:170px 8px auto 8px;height:3px;background:rgba(56,189,248,.22)"></div>' +
+        '<div style="position:absolute;inset:360px 8px auto 8px;height:3px;background:rgba(56,189,248,.22)"></div>' +
+        '<div style="position:absolute;inset:550px 8px auto 8px;height:3px;background:rgba(56,189,248,.22)"></div>' +
+        '<div style="position:absolute;inset:740px 8px auto 8px;height:3px;background:rgba(56,189,248,.22)"></div>' +
+        '<div style="position:absolute;inset:930px 8px auto 8px;height:3px;background:rgba(56,189,248,.22)"></div>' +
       '</div>',
-      '<div class="w-node" style="left:10285px;top:540px;width:230px;height:1350px;background:linear-gradient(180deg,rgba(56,189,248,.22) 0%,rgba(15,23,42,.9) 25%,#081122 100%);border-left:4px dashed #38bdf8;border-right:4px dashed #38bdf8;z-index:0">' +
-        '<div style="position:absolute;left:-12px;top:174px;width:254px;height:14px;background:#1e293b;border:2px solid #f59e0b;border-radius:6px"></div>' +
-        '<div style="position:absolute;left:24px;top:188px;bottom:0;width:4px;background:repeating-linear-gradient(180deg,rgba(245,158,11,.35) 0 24px,transparent 24px 48px)"></div>' +
-        '<div style="position:absolute;right:24px;top:188px;bottom:0;width:4px;background:repeating-linear-gradient(180deg,rgba(245,158,11,.35) 0 24px,transparent 24px 48px)"></div>' +
+      // Persistent World Glass Elevator Cabin (waits at top Y=720 until hero arrives, rides to bottom Y=1870, stays parked at bottom until hero returns!)
+      '<svg class="world-elev world-elev-back" id="glassElevBack" style="transform:translate3d(7200px,720px,0)" viewBox="0 0 168 168" aria-hidden="true">' +
+        '<rect x="58" y="2" width="52" height="10" rx="4" fill="#f59e0b"/>' +
+        '<rect x="76" y="-6" width="16" height="10" rx="2" fill="#94a3b8"/>' +
+        '<rect x="34" y="10" width="100" height="156" rx="14" fill="#0f172a"/>' +
+        '<rect x="38" y="14" width="92" height="148" rx="11" fill="#1e293b"/>' +
+        '<rect x="44" y="20" width="80" height="136" rx="8" fill="#0c1b36"/>' +
+        '<rect x="46" y="108" width="76" height="4" rx="2" fill="#64748b"/>' +
+        '<rect x="38" y="152" width="92" height="11" rx="4" fill="#334155"/>' +
+        '<rect x="46" y="155" width="76" height="3" rx="1.5" fill="#38bdf8" opacity=".75"/>' +
+      '</svg>',
+      '<svg class="world-elev world-elev-front" id="glassElevFront" style="transform:translate3d(7200px,720px,0);opacity:.45" viewBox="0 0 168 168" aria-hidden="true">' +
+        '<rect x="44" y="20" width="80" height="136" rx="8" fill="#38bdf8" fill-opacity=".11"/>' +
+        '<polygon points="50,22 72,22 44,88 44,54" fill="#bae6fd" opacity=".18"/>' +
+        '<rect x="44" y="20" width="80" height="136" rx="8" fill="none" stroke="#38bdf8" stroke-opacity=".62" stroke-width="2.2"/>' +
+      '</svg>',
+      // Launch #1 Underground Sky Chimney (starts flush AT ground roof Y=720 so ZERO glass box sticks up into the clouds!)
+      '<div class="w-node" style="left:10285px;top:720px;width:230px;height:1165px;background:linear-gradient(180deg,#111d36 0%,#081122 100%);border-left:4px dashed #38bdf8;border-right:4px dashed #38bdf8;z-index:2">' +
+        '<div style="position:absolute;left:-14px;top:0;width:28px;height:12px;background:#1e293b;border:2px solid #f59e0b;border-radius:4px"></div>' +
+        '<div style="position:absolute;right:-14px;top:0;width:28px;height:12px;background:#1e293b;border:2px solid #f59e0b;border-radius:4px"></div>' +
+        '<div style="position:absolute;left:24px;top:14px;bottom:0;width:4px;background:repeating-linear-gradient(180deg,rgba(245,158,11,.35) 0 24px,transparent 24px 48px)"></div>' +
+        '<div style="position:absolute;right:24px;top:14px;bottom:0;width:4px;background:repeating-linear-gradient(180deg,rgba(245,158,11,.35) 0 24px,transparent 24px 48px)"></div>' +
       '</div>'
     );
 
-    // 2. Drop #2 Skylight Shaft (X=15450) & Launch #2 Cosmic Chute (X=19600)
+    // 2. BDS Factory 1.0x Overhead Steel Warren Roof Truss, Orange Gantry Rail & 2 Animated Cranes (locked 1:1 with roof & cleanly open through Drop #2 and Launch #2!)
+    var trussSegs = ['M0 114'];
+    for (var tx = 120; tx <= 6360; tx += 240) {
+      trussSegs.push('L' + tx + ' 62 L' + (tx + 120) + ' 114');
+    }
     html.push(
-      '<div class="w-node" style="left:15335px;top:540px;width:230px;height:1160px;background:linear-gradient(180deg,rgba(245,158,11,.10),rgba(15,23,42,.9));border-left:4px dashed rgba(245,158,11,.6);border-right:4px dashed rgba(245,158,11,.6);z-index:0"></div>',
-      '<div class="w-node" style="left:19485px;top:420px;width:230px;height:1280px;background:linear-gradient(180deg,rgba(99,102,241,.24),rgba(15,23,42,.9));border-left:3px dashed rgba(129,140,248,.6);border-right:3px dashed rgba(129,140,248,.6);z-index:0"></div>'
+      '<svg class="w-node" style="left:14500px;top:910px;width:6300px;height:320px;z-index:1;pointer-events:none" viewBox="0 0 6300 320" aria-hidden="true">' +
+        '<defs>' +
+          '<mask id="factoryRoofOpenings">' +
+            '<rect x="0" y="0" width="6300" height="320" fill="#fff"/>' +
+            '<rect x="835" y="0" width="230" height="320" fill="#000"/>' +
+            '<rect x="4985" y="0" width="230" height="320" fill="#000"/>' +
+          '</mask>' +
+        '</defs>' +
+        '<g mask="url(#factoryRoofOpenings)">' +
+          '<rect x="0" y="54" width="6300" height="8" fill="#1e293b"/>' +
+          '<rect x="0" y="114" width="6300" height="8" fill="#1e293b"/>' +
+          '<path d="' + trussSegs.join(' ') + '" stroke="#334155" stroke-width="4" fill="none"/>' +
+          '<rect x="0" y="138" width="6300" height="12" rx="2" fill="#b45309"/>' +
+          '<rect x="0" y="138" width="6300" height="4" fill="#f59e0b"/>' +
+        '</g>' +
+        // Structural vertical steel bulkhead end-caps & crane rail bumper stops framing Drop #2 (835..1065) and Launch #2 (4985..5215) strictly outside the openings
+        '<rect x="827" y="52" width="8" height="102" rx="2" fill="#334155"/>' +
+        '<rect x="823" y="135" width="12" height="18" rx="2" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>' +
+        '<rect x="1065" y="52" width="8" height="102" rx="2" fill="#334155"/>' +
+        '<rect x="1065" y="135" width="12" height="18" rx="2" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>' +
+        '<rect x="4977" y="52" width="8" height="102" rx="2" fill="#334155"/>' +
+        '<rect x="4973" y="135" width="12" height="18" rx="2" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>' +
+        '<rect x="5215" y="52" width="8" height="102" rx="2" fill="#334155"/>' +
+        '<rect x="5215" y="135" width="12" height="18" rx="2" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>' +
+      '</svg>',
+      // Drop #2 Factory Roof Open Skylight Shaft (15335..15565, open straight from sky to floor)
+      '<div class="w-node" style="left:15335px;top:840px;width:230px;height:830px;background:linear-gradient(180deg,rgba(245,158,11,.08),rgba(15,23,42,.26));border-left:4px dashed rgba(245,158,11,.6);border-right:4px dashed rgba(245,158,11,.6);z-index:2">' +
+        '<div style="position:absolute;left:-30px;top:-1px;width:26px;height:10px;background:#1e293b;border:2px solid #f59e0b;border-radius:4px"></div>' +
+        '<div style="position:absolute;right:-30px;top:-1px;width:26px;height:10px;background:#1e293b;border:2px solid #f59e0b;border-radius:4px"></div>' +
+      '</div>',
+      // Launch #2 Open Factory Roof Rocket Launch Bay (19485..19715, open straight from launch stage through roof into starry space)
+      '<div class="w-node" style="left:19485px;top:840px;width:230px;height:830px;background:linear-gradient(180deg,rgba(56,189,248,.07),rgba(15,23,42,.44));border-left:3px dashed rgba(56,189,248,.48);border-right:3px dashed rgba(56,189,248,.48);z-index:2">' +
+        '<div style="position:absolute;left:-31px;top:-1px;width:28px;height:10px;background:#1e293b;border:2px solid #38bdf8;border-radius:4px"></div>' +
+        '<div style="position:absolute;right:-31px;top:-1px;width:28px;height:10px;background:#1e293b;border:2px solid #38bdf8;border-radius:4px"></div>' +
+        // Steel blast deflector launch stage at bottom of launch bay (top surface at exact world Y = 1658)
+        '<div style="position:absolute;left:24px;right:24px;bottom:0;height:12px;background:linear-gradient(180deg,#475569,#1e293b);border-top:2px solid #38bdf8;border-radius:4px 4px 0 0"></div>' +
+      '</div>'
     );
 
     // 3. Top Surface Floor: Full-Bleed Cairo Nile Corniche Promenade (-1600..1840) -> Highway Asphalt -> NYC Sidewalk (to 7085 at Y = 720)
@@ -926,19 +1266,30 @@
           '<div style="position:absolute;left:0;right:0;top:5px;height:9px;background:#c9b392"></div>' +
           '<div style="position:absolute;left:0;right:0;top:14px;height:32px;background:repeating-linear-gradient(90deg,transparent 0 118px,rgba(15,23,42,.45) 118px 120px)"></div>' +
         '</div>' +
-        // Zone 1 Clean Highway Asphalt (1840..5850)
-        '<div style="position:absolute;left:3440px;top:0;width:4010px;height:78px;background:linear-gradient(180deg,#1d2432,#111827);border-top:3px solid #94a3b8">' +
+        // Smooth sandstone-to-asphalt curb apron bridging Cairo Corniche into Highway (world x = 1815..1875)
+        '<div style="position:absolute;left:3415px;top:0;width:54px;height:14px;background:linear-gradient(90deg,#d8c4a4 0%,#94a3b8 58%,#1d2432 100%);z-index:2"></div>' +
+        // Zone 1 Clean Highway Asphalt (1840..5050)
+        '<div style="position:absolute;left:3440px;top:0;width:3210px;height:78px;background:linear-gradient(180deg,#1d2432,#111827);border-top:3px solid #94a3b8">' +
           '<div style="position:absolute;left:0;right:0;top:12px;height:2px;background:rgba(148,163,184,.25)"></div>' +
           '<div style="position:absolute;left:40px;right:60px;top:38px;height:6px;background:repeating-linear-gradient(90deg,#f59e0b 0 46px,transparent 46px 90px);opacity:.88"></div>' +
         '</div>' +
-        // Zone 2A NYC Sidewalk with Granite Pavers & Urban Curb (5850..7085)
-        '<div style="position:absolute;left:7450px;top:0;width:1235px;height:36px;background:linear-gradient(180deg,#475569,#1e293b);border-top:5px solid #94a3b8;border-bottom:4px solid #0f172a">' +
+        // Smooth highway-to-NYC granite curb transition apron matching 36px sidewalk strip (world x = 5020..5075)
+        '<div style="position:absolute;left:6620px;top:0;width:48px;height:36px;background:linear-gradient(90deg,#1d2432 0%,#334155 60%,#475569 100%);border-top:4px solid #94a3b8;z-index:2"></div>' +
+        // Zone 2A NYC Sidewalk with Granite Pavers & Urban Curb matching full road depth (5050..7085)
+        '<div style="position:absolute;left:6650px;top:0;width:2035px;height:78px;background:linear-gradient(180deg,#475569 0,#253247 34px,#111827 36px,#0f172a 100%);border-top:5px solid #94a3b8">' +
           '<div style="position:absolute;inset:0 0 auto 0;height:4px;background:#38bdf8;opacity:.62"></div>' +
-          '<div style="position:absolute;inset:5px 0 0 0;background:repeating-linear-gradient(90deg,transparent 0 88px,rgba(15,23,42,.55) 88px 90px)"></div>' +
+          '<div style="position:absolute;left:0;right:0;top:5px;height:30px;background:repeating-linear-gradient(90deg,transparent 0 88px,rgba(15,23,42,.55) 88px 90px)"></div>' +
+          '<div style="position:absolute;left:0;right:0;top:35px;height:3px;background:#090e1a"></div>' +
         '</div>' +
       '</div>',
-      // Cast-Iron NYC Streetlamps flanking the NYC Dusk sidewalk (X = 5950 & 7025, clear of hero & billboards)
-      [5950, 7025].map(function (lx) {
+      // Matching East NYC Granite Promenade continuing cleanly past the Glass Elevator Shaft (7315..8800)
+      '<div class="w-node" style="left:7315px;top:720px;width:1485px;height:78px;background:linear-gradient(180deg,#475569 0,#253247 34px,#111827 36px,#0f172a 100%);border-top:5px solid #94a3b8;z-index:1">' +
+        '<div style="position:absolute;inset:0 0 auto 0;height:4px;background:#38bdf8;opacity:.62"></div>' +
+        '<div style="position:absolute;left:0;right:0;top:5px;height:30px;background:repeating-linear-gradient(90deg,transparent 0 88px,rgba(15,23,42,.55) 88px 90px)"></div>' +
+        '<div style="position:absolute;left:0;right:0;top:35px;height:3px;background:#090e1a"></div>' +
+      '</div>',
+      // Cast-Iron NYC Streetlamps spaced cleanly clear of hero, crane & elevator threshold (X = 5240, 6260, 6960, 7460)
+      [5240, 6260, 6960, 7460].map(function (lx) {
         return '<svg class="w-grounded" style="left:' + lx + 'px;top:720px;width:72px;height:165px;z-index:2" viewBox="0 0 72 165">' +
           '<rect x="25" y="153" width="22" height="12" rx="2" fill="#0f172a"/>' +
           '<polygon points="31,153 41,153 39,122 33,122" fill="#1e293b"/>' +
@@ -976,30 +1327,30 @@
         // 5 Classic Twin-Globe Corniche Streetlamps (left widescreen +125 left of hero, +740 right of Phone, +1460)
         '<g id="cornicheLamps">' +
           '<g transform="translate(560,0)"><rect x="-2.5" y="14" width="5" height="60" fill="#1e293b"/><path d="M-13 18 Q0 10 13 18" stroke="#1e293b" stroke-width="2.5" fill="none"/><circle cx="-13" cy="14" r="10" fill="#fde68a" opacity=".24"/><circle cx="13" cy="14" r="10" fill="#fde68a" opacity=".24"/><circle cx="-13" cy="14" r="4.5" fill="#fef3c7"/><circle cx="13" cy="14" r="4.5" fill="#fef3c7"/></g>' +
-          '<g transform="translate(1140,0)"><rect x="-2.5" y="14" width="5" height="60" fill="#1e293b"/><path d="M-13 18 Q0 10 13 18" stroke="#1e293b" stroke-width="2.5" fill="none"/><circle cx="-13" cy="14" r="10" fill="#fde68a" opacity=".24"/><circle cx="13" cy="14" r="10" fill="#fde68a" opacity=".24"/><circle cx="-13" cy="14" r="4.5" fill="#fef3c7"/><circle cx="13" cy="14" r="4.5" fill="#fef3c7"/></g>' +
+          '<g transform="translate(859,0)"><rect x="-2.5" y="14" width="5" height="60" fill="#1e293b"/><path d="M-13 18 Q0 10 13 18" stroke="#1e293b" stroke-width="2.5" fill="none"/><circle cx="-13" cy="14" r="10" fill="#fde68a" opacity=".24"/><circle cx="13" cy="14" r="10" fill="#fde68a" opacity=".24"/><circle cx="-13" cy="14" r="4.5" fill="#fef3c7"/><circle cx="13" cy="14" r="4.5" fill="#fef3c7"/></g>' +
           '<g transform="translate(1725,0)"><rect x="-2.5" y="14" width="5" height="60" fill="#1e293b"/><path d="M-13 18 Q0 10 13 18" stroke="#1e293b" stroke-width="2.5" fill="none"/><circle cx="-13" cy="14" r="10" fill="#fde68a" opacity=".24"/><circle cx="13" cy="14" r="10" fill="#fde68a" opacity=".24"/><circle cx="-13" cy="14" r="4.5" fill="#fef3c7"/><circle cx="13" cy="14" r="4.5" fill="#fef3c7"/></g>' +
           '<g transform="translate(2340,0)"><rect x="-2.5" y="14" width="5" height="60" fill="#1e293b"/><path d="M-13 18 Q0 10 13 18" stroke="#1e293b" stroke-width="2.5" fill="none"/><circle cx="-13" cy="14" r="10" fill="#fde68a" opacity=".24"/><circle cx="13" cy="14" r="10" fill="#fde68a" opacity=".24"/><circle cx="-13" cy="14" r="4.5" fill="#fef3c7"/><circle cx="13" cy="14" r="4.5" fill="#fef3c7"/></g>' +
           '<g transform="translate(3060,0)"><rect x="-2.5" y="14" width="5" height="60" fill="#1e293b"/><path d="M-13 18 Q0 10 13 18" stroke="#1e293b" stroke-width="2.5" fill="none"/><circle cx="-13" cy="14" r="10" fill="#fde68a" opacity=".24"/><circle cx="13" cy="14" r="10" fill="#fde68a" opacity=".24"/><circle cx="-13" cy="14" r="4.5" fill="#fef3c7"/><circle cx="13" cy="14" r="4.5" fill="#fef3c7"/></g>' +
         '</g>' +
-      '</svg>'
+      '</svg>',
+      // Persistent World Parked Electric Scooter (waits at x=1850 before Highway, hidden while riding, stays parked at x=5850 after dismounting into NYC)
+      '<div class="world-scooter" id="parkedScooter" style="transform:translate3d(1850px,720px,0)" aria-hidden="true"></div>'
     );
 
-    // 4. Underground Server Vault Catwalk Floor (Zone 2C, X: 7080..10520 at Y = 1870)
+    // 4. Underground Server Vault Catwalk Floor (Zone 2C, full widescreen X: 5800..11500 at Y = 1870 so flanking DB silos sit solidly on steel deck!)
     html.push(
-      '<div class="w-node" style="left:7080px;top:1870px;width:3440px;height:440px;background:linear-gradient(180deg,#0f172a,#050814);border-top:5px solid #0284c7;z-index:2">' +
+      '<div class="w-node" style="left:5800px;top:1870px;width:5700px;height:440px;background:linear-gradient(180deg,#0f172a,#050814);border-top:5px solid #0284c7;z-index:2">' +
         '<div style="position:absolute;left:0;right:0;top:18px;height:8px;background:repeating-linear-gradient(90deg,rgba(56,189,248,.22) 0 28px,transparent 28px 56px)"></div>' +
       '</div>'
     );
 
-    // 5. Sky Cloud Bridge (Zone 3B, X: 10260..15340 at Y = 570)
-    html.push(
-      '<div class="w-node" style="left:10260px;top:570px;width:5080px;height:18px;background:linear-gradient(90deg,rgba(56,189,248,.22),rgba(255,255,255,.85),rgba(56,189,248,.22));border-radius:999px;box-shadow:0 8px 30px rgba(56,189,248,.28);z-index:2"></div>'
-    );
+    // 5. Zone 3B Gulf Flight Corridor (supported visually by the 3-tier #midGulfClouds volumetric deck without any rigid straight bar)
 
-    // 6. Factory Floor & Animated Sliding Barcode Crates Conveyor Belt (Zone 4B, X: 15200..19720 at Y = 1670)
+    // 6. Factory Floor & Animated Sliding Barcode Crates Conveyor Belt (Zone 4B, X: 14500..20800 at Y = 1670)
     html.push(
-      '<div class="w-node" style="left:15200px;top:1670px;width:4520px;height:440px;background:linear-gradient(180deg,#1e293b,#090d16);border-top:6px solid #f59e0b;z-index:2">' +
-        '<svg style="position:absolute;left:220px;top:-42px;width:3800px;height:52px;overflow:hidden" viewBox="0 0 3800 52">' +
+      '<div class="w-node" style="left:14500px;top:1670px;width:6300px;height:440px;background:linear-gradient(180deg,#1e293b,#090d16);border-top:6px solid #f59e0b;z-index:2">' +
+        '<svg style="position:absolute;left:1100px;top:-56px;width:3800px;height:52px;overflow:hidden" viewBox="0 0 3800 52">' +
+          '<defs><clipPath id="convClip"><rect x="14" y="0" width="3772" height="52"/></clipPath></defs>' +
           // Floor stanchion legs & base flanges anchored at y=42
           [160, 520, 880, 1240, 1600, 1960, 2320, 2680, 3040, 3400, 3700].map(function (lx) {
             return '<rect x="' + (lx - 4) + '" y="36" width="8" height="12" fill="#334155"/><rect x="' + (lx - 9) + '" y="46" width="18" height="4" rx="1" fill="#475569"/>';
@@ -1011,9 +1362,9 @@
           [90, 270, 450, 630, 810, 990, 1170, 1350, 1530, 1710, 1890, 2070, 2250, 2430, 2610, 2790, 2970, 3150, 3330, 3510, 3690].map(function (rx) {
             return '<circle cx="' + rx + '" cy="30" r="3" fill="#64748b"/>';
           }).join('') +
-          // Sliding industrial barcode crates
-          '<g class="crates-glide">' +
-            [180, 620, 1060, 1500, 1940, 2380, 2820, 3260, 3700, 4140].map(function (cx, idx) {
+          // Sliding industrial barcode crates (moving RIGHT in exact 1:1 speed sync with conveyor dashes!)
+          '<g clip-path="url(#convClip)"><g class="crates-glide">' +
+            [-700, -260, 180, 620, 1060, 1500, 1940, 2380, 2820, 3260, 3700].map(function (cx, idx) {
               var body = idx % 2 === 0 ? '#f59e0b' : '#0284c7';
               var shade = idx % 2 === 0 ? '#b45309' : '#0369a1';
               return '<g transform="translate(' + cx + ',0)">' +
@@ -1023,273 +1374,338 @@
                 '<rect x="8" y="7" width="2" height="6" fill="#0f172a"/><rect x="12" y="7" width="1" height="6" fill="#0f172a"/><rect x="15" y="7" width="3" height="6" fill="#0f172a"/><rect x="20" y="7" width="2" height="6" fill="#0f172a"/>' +
               '</g>';
             }).join('') +
+          '</g></g>' +
+        '</svg>' +
+      '</div>'
+    );
+
+    // 7. SpaceX-Style Launch Rocket (Launch #2 X=19600: carries hero cleanly into open starry space, releases hero right in spacesuit, then arcs away upper-left!) & Finale Full Small Round Planet (X=23240)
+    html.push(
+      '<div class="space-rocket" id="spaceRocket" style="transform:translate3d(19600px,1658px,0)" aria-hidden="true">' +
+        '<svg viewBox="0 0 152 286" style="width:100%;height:100%;overflow:visible">' +
+          '<defs>' +
+            '<linearGradient id="rkBodyL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f8fafc"/><stop offset=".58" stop-color="#e2e8f0"/><stop offset="1" stop-color="#94a3b8"/></linearGradient>' +
+            '<linearGradient id="rkFlameOut" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fef08a"/><stop offset=".45" stop-color="#f59e0b"/><stop offset="1" stop-color="#ea580c" stop-opacity="0"/></linearGradient>' +
+            '<linearGradient id="rkFlameIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#7dd3fc"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></linearGradient>' +
+            '<radialGradient id="rkExhaustGlow" cx="50%" cy="20%" r="60%"><stop offset="0" stop-color="#fbbf24" stop-opacity=".46"/><stop offset=".55" stop-color="#f97316" stop-opacity=".14"/><stop offset="1" stop-color="#f97316" stop-opacity="0"/></radialGradient>' +
+          '</defs>' +
+          // Dynamic Raptor/Merlin Engine Exhaust Plume (controlled by engine.js opacity during liftoff & escape arc)
+          '<g id="rocketFlame" opacity="0">' +
+            '<ellipse cx="76" cy="252" rx="44" ry="54" fill="url(#rkExhaustGlow)"/>' +
+            '<g class="rocket-flame-flicker">' +
+              '<path d="M56 218 Q48 262 76 312 Q104 262 96 218 Z" fill="url(#rkFlameOut)"/>' +
+              '<path d="M64 218 Q60 250 76 286 Q92 250 88 218 Z" fill="url(#rkFlameIn)"/>' +
+            '</g>' +
+          '</g>' +
+          // Retractable SpaceX carbon landing legs (deployed on launch pad, fold inward & disappear upon liftoff!)
+          '<g id="rocketLegs" style="transform-origin:76px 180px">' +
+            '<path d="M52 174 L26 234 L38 238 L58 202 Z" fill="#1e293b"/>' +
+            '<path d="M100 174 L126 234 L114 238 L94 202 Z" fill="#0f172a"/>' +
+            '<path d="M52 184 L32 232" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/>' +
+            '<path d="M100 184 L120 232" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/>' +
+          '</g>' +
+          // Titanium hypersonic grid fins near upper booster collar
+          '<rect x="42" y="114" width="12" height="7" rx="1.5" fill="#334155"/>' +
+          '<rect x="98" y="114" width="12" height="7" rx="1.5" fill="#1e293b"/>' +
+          // Engine cluster nozzles (3 Raptor bells)
+          '<path d="M57 210 L53 224 H67 L64 210 Z" fill="#334155"/>' +
+          '<path d="M70 210 L67 226 H85 L82 210 Z" fill="#1e293b"/>' +
+          '<path d="M88 210 L85 224 H99 L95 210 Z" fill="#334155"/>' +
+          // Main Sleek SpaceX Aerodynamic Rocket Hull (nosecone + Crew Capsule + Booster)
+          '<path d="M76 14 C94 34 102 68 102 104 V212 H50 V104 C50 68 58 34 76 14 Z" fill="url(#rkBodyL)"/>' +
+          // Crisp vertical highlight along sunlit left flank
+          '<path d="M74 20 C62 40 56 70 56 104 V208 H64 V104 C64 70 68 42 74 20 Z" fill="#ffffff" opacity=".48"/>' +
+          // Dark carbon nose tip cap & interstage stage-separation band
+          '<path d="M76 14 C82 21 86 29 89 38 H63 C66 29 70 21 76 14 Z" fill="#0f172a"/>' +
+          '<rect x="50" y="110" width="52" height="16" fill="#0f172a"/>' +
+          '<rect x="50" y="113" width="52" height="3" fill="#38bdf8" opacity=".75"/>' +
+          // Subtle aerospace fuselage stripe & vertical markings
+          '<rect x="73" y="138" width="6" height="44" rx="3" fill="#0f172a" opacity=".72"/>' +
+          '<rect x="64" y="196" width="24" height="5" rx="2" fill="#0284c7" opacity=".75"/>' +
+          // Crew Dragon Circular Porthole Viewport (dark glass when waiting, lights up with helmeted hero inside during liftoff!)
+          '<circle cx="76" cy="74" r="18" fill="#1e293b"/>' +
+          '<circle cx="76" cy="74" r="14.5" fill="#071426"/>' +
+          '<g id="rocketCrew" opacity="0">' +
+            '<circle cx="76" cy="74" r="14.5" fill="#0c2d4d"/>' +
+            // Mini illustrated hero inside white space helmet peering cleanly out the porthole
+            '<path d="M64 86 Q76 79 88 86 L86 89 H66 Z" fill="#e2e8f0"/>' +
+            '<circle cx="76" cy="73" r="8.8" fill="#f8fafc"/>' +
+            '<circle cx="76" cy="73.5" r="6.2" fill="#e5c29b"/>' +
+            '<path d="M70 71 Q76 66 82 71 Q81 67 76 66.5 Q71 67 70 71 Z" fill="#1e293b"/>' +
+            '<circle cx="74" cy="73.5" r="1.1" fill="#0f172a"/><circle cx="78.5" cy="73.5" r="1.1" fill="#0f172a"/>' +
+            '<path d="M74 76.5 Q76 78.2 78.2 76.5" stroke="#9a6b48" stroke-width="1.2" stroke-linecap="round" fill="none"/>' +
+            '<path d="M67.5 68 A11 11 0 0 1 83 66" stroke="#bae6fd" stroke-width="2" stroke-linecap="round" opacity=".68" fill="none"/>' +
+          '</g>' +
+          '<path d="M66 66 A13 13 0 0 1 82 62" stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round" opacity=".55" fill="none"/>' +
+        '</svg>' +
+      '</div>',
+      // Brief Soft Organic RCS Cold-Gas Separation Mist when Rocket Releases Hero into Zero-G Space
+      '<svg class="rocket-sep-puff" id="rocketSepPuff" viewBox="0 0 120 120" aria-hidden="true">' +
+        '<defs>' +
+          '<radialGradient id="rcsMist" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#e0f2fe" stop-opacity=".55"/><stop offset=".6" stop-color="#7dd3fc" stop-opacity=".20"/><stop offset="1" stop-color="#7dd3fc" stop-opacity="0"/></radialGradient>' +
+        '</defs>' +
+        '<circle cx="48" cy="54" r="24" fill="url(#rcsMist)"/>' +
+        '<circle cx="72" cy="64" r="20" fill="url(#rcsMist)"/>' +
+        '<circle cx="60" cy="40" r="16" fill="url(#rcsMist)"/>' +
+      '</svg>',
+      // Bigger Grey Cratered Lunar Moon at Finale (X=23205, Y=-72: 232px full round Moon at Y=-600 orbital band!)
+      '<div class="finale-planet" id="finalePlanet" style="transform:translate3d(23205px,-72px,0)" aria-hidden="true">' +
+        '<svg viewBox="0 0 320 320" style="width:100%;height:100%;overflow:visible">' +
+          '<defs>' +
+            '<radialGradient id="moonAtmo" cx="50%" cy="50%" r="50%"><stop offset=".68" stop-color="#e2e8f0" stop-opacity=".14"/><stop offset=".86" stop-color="#94a3b8" stop-opacity=".05"/><stop offset="1" stop-color="#94a3b8" stop-opacity="0"/></radialGradient>' +
+            '<radialGradient id="moonSphere" cx="32%" cy="28%" r="76%"><stop offset="0" stop-color="#f1f5f9"/><stop offset=".32" stop-color="#cbd5e1"/><stop offset=".68" stop-color="#94a3b8"/><stop offset=".90" stop-color="#64748b"/><stop offset="1" stop-color="#475569"/></radialGradient>' +
+            '<clipPath id="moonClip"><circle cx="160" cy="160" r="116"/></clipPath>' +
+          '</defs>' +
+          // Soft Pale Silver Moonlight Glow
+          '<circle cx="160" cy="160" r="146" fill="url(#moonAtmo)"/>' +
+          // Full Round Lunar Sphere (r = 116, top crest at y = 44, bottom edge at y = 276)
+          '<circle cx="160" cy="160" r="116" fill="url(#moonSphere)"/>' +
+          '<g clip-path="url(#moonClip)">' +
+            // Subtle darker grey lunar maria (basalt plains)
+            '<path d="M52 130 Q92 98 134 116 T208 102 Q242 114 268 148 L256 178 Q210 162 162 174 T72 168 Z" fill="#64748b" opacity=".22"/>' +
+            '<path d="M84 212 Q132 190 184 208 T268 196 L264 266 H72 Z" fill="#475569" opacity=".26"/>' +
+            // 12 Rich Varied Recessed Lunar Craters ("holes") with inner depth shadows & sunlit far rims
+            // Large dramatic crater upper-left
+            '<circle cx="112" cy="126" r="22" fill="#64748b" opacity=".55"/>' +
+            '<path d="M92 122 A21 21 0 0 1 131 116 A19 19 0 0 0 94 134 Z" fill="#475569" opacity=".62"/>' +
+            '<path d="M98 143 A20 20 0 0 0 132 128" fill="none" stroke="#f8fafc" stroke-opacity=".46" stroke-width="2" stroke-linecap="round"/>' +
+            // Large deep crater right-center
+            '<ellipse cx="206" cy="176" rx="25" ry="22" transform="rotate(14 206 176)" fill="#475569" opacity=".58"/>' +
+            '<path d="M184 170 A24 21 14 0 1 226 168 A21 18 14 0 0 186 184 Z" fill="#334155" opacity=".65"/>' +
+            '<path d="M192 194 A23 20 14 0 0 228 182" fill="none" stroke="#e2e8f0" stroke-opacity=".30" stroke-width="2" stroke-linecap="round"/>' +
+            // Medium crater upper-right
+            '<circle cx="196" cy="102" r="15" fill="#64748b" opacity=".52"/>' +
+            '<path d="M183 98 A14 14 0 0 1 209 96 A12 12 0 0 0 185 108 Z" fill="#475569" opacity=".58"/>' +
+            '<path d="M188 114 A14 14 0 0 0 209 105" fill="none" stroke="#f1f5f9" stroke-opacity=".40" stroke-width="1.6" stroke-linecap="round"/>' +
+            // Medium crater lower-left
+            '<circle cx="114" cy="204" r="18" fill="#475569" opacity=".54"/>' +
+            '<path d="M98 199 A17 17 0 0 1 129 196 A15 15 0 0 0 100 212 Z" fill="#334155" opacity=".62"/>' +
+            '<path d="M104 218 A17 17 0 0 0 130 208" fill="none" stroke="#cbd5e1" stroke-opacity=".32" stroke-width="1.8" stroke-linecap="round"/>' +
+            // Medium crater center
+            '<circle cx="156" cy="166" r="13" fill="#64748b" opacity=".52"/>' +
+            '<path d="M145 162 A12 12 0 0 1 167 161 A10 10 0 0 0 147 171 Z" fill="#475569" opacity=".56"/>' +
+            '<path d="M149 176 A12 12 0 0 0 167 168" fill="none" stroke="#f1f5f9" stroke-opacity=".38" stroke-width="1.5" stroke-linecap="round"/>' +
+            // Medium crater bottom-center
+            '<ellipse cx="164" cy="236" rx="16" ry="12" transform="rotate(-8 164 236)" fill="#334155" opacity=".58"/>' +
+            '<path d="M152 244 A15 11 -8 0 0 178 238" fill="none" stroke="#cbd5e1" stroke-opacity=".26" stroke-width="1.5" stroke-linecap="round"/>' +
+            // Small crisp lunar holes & pockmarks scattered naturally across surface
+            '<circle cx="148" cy="84" r="8.5" fill="#64748b" opacity=".52"/><path d="M142 90 A8 8 0 0 0 155 86" fill="none" stroke="#f8fafc" stroke-opacity=".46" stroke-width="1.3"/>' +
+            '<circle cx="82" cy="168" r="9.5" fill="#475569" opacity=".52"/><path d="M76 175 A9 9 0 0 0 90 170" fill="none" stroke="#e2e8f0" stroke-opacity=".38" stroke-width="1.3"/>' +
+            '<circle cx="176" cy="134" r="7" fill="#64748b" opacity=".50"/>' +
+            '<circle cx="242" cy="136" r="10.5" fill="#475569" opacity=".55"/>' +
+            '<circle cx="134" cy="152" r="5.5" fill="#475569" opacity=".48"/>' +
+            '<circle cx="228" cy="218" r="8" fill="#334155" opacity=".56"/>' +
+            '<circle cx="88" cy="94" r="6.5" fill="#64748b" opacity=".46"/>' +
+            '<circle cx="182" cy="204" r="6" fill="#475569" opacity=".50"/>' +
+            // Terminator lunar night-side crescent shadow for rich spherical volume
+            '<path d="M 232 62 A 116 116 0 0 1 82 254 A 126 126 0 0 0 232 62 Z" fill="#0f172a" opacity=".44"/>' +
+            // Crisp sunlit silver rim highlight along upper-left curve
+            '<path d="M 60 206 A 113 113 0 0 1 214 60" fill="none" stroke="#f8fafc" stroke-opacity=".50" stroke-width="3.2" stroke-linecap="round"/>' +
           '</g>' +
         '</svg>' +
       '</div>'
     );
 
-    // 7. Crystalline AI Starwalk & Full-Bleed Finale Launchpad Floor (Zone 5B + 6, X: 19450..25600 at Y = 420)
-    html.push(
-      '<div class="w-node" style="left:19450px;top:420px;width:6150px;height:460px;background:linear-gradient(180deg,rgba(15,23,42,.95),#040712 45%);border-top:4px solid #38bdf8;box-shadow:0 -12px 38px rgba(56,189,248,.22);z-index:2">' +
-        '<div style="position:absolute;inset:6px 0 auto 0;height:6px;background:repeating-linear-gradient(90deg,#38bdf8 0 6px,transparent 6px 48px);opacity:.48"></div>' +
-        '<div style="position:absolute;inset:20px 0 auto 0;height:2px;background:linear-gradient(90deg,transparent,rgba(129,140,248,.45) 18%,rgba(56,189,248,.65) 50%,rgba(129,140,248,.45) 82%,transparent)"></div>' +
-        '<div style="position:absolute;inset:24px 0 0 0;background:repeating-linear-gradient(90deg,rgba(56,189,248,.06) 0 1px,transparent 1px 160px)"></div>' +
-        // Glowing Finale Landing Pad Beacon centered under X = 23240..23700
-        '<div style="position:absolute;left:3680px;top:-8px;width:660px;height:14px;border-radius:999px;background:linear-gradient(90deg,transparent,#38bdf8,#f8fafc,#f59e0b,#38bdf8,transparent);box-shadow:0 0 26px rgba(56,189,248,.85)"></div>' +
-        '<div style="position:absolute;left:3830px;top:14px;width:360px;height:4px;border-radius:999px;background:linear-gradient(90deg,transparent,#22d3ee,transparent);opacity:.72"></div>' +
-      '</div>'
-    );
-
     /* ==================== ZONE 0: CAIRO DAWN (X: 0 .. 1850, Y: 0) ==================== */
-    // Prologue Card centered at X = 0 (cleanly fits mobile 390px AND sits left-center on desktop beside Phone with HUD breathing room!)
+    // Static control hint painted cleanly on the starting Cairo Prologue asphalt (scrolls away naturally as you move forward!)
     html.push(
-      '<div class="w-center" style="left:0px;top:108px;z-index:5" data-wx="0" data-wy="0">' +
-        '<div class="card card-light story-card pop-target">' +
-          '<p class="c-eyebrow">Prologue · 2007 to 2013 · The Spark</p>' +
-          '<h2>The Three Lines That Changed Everything</h2>' +
-          '<p>In university back in 2007, making even a simple JavaScript animation work across browsers took hundreds of fragile lines. The web felt slow and boring, so after graduating I spent six years teaching programming.</p>' +
-          '<p>Then in 2013, I opened the Android Play Store on my phone and saw three hamburger dashes smoothly morph into a crisp arrow right under my thumb. No Flash. Pure fluid UI. I opened Adobe Brackets, left teaching, and dove all-in into modern web engineering.</p>' +
-          '<div class="chip-row"><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">jQuery</span><span class="chip">Adobe Brackets</span></div>' +
-        '</div>' +
-      '</div>'
+      '<div class="asphalt-hint">Scroll, drag scrollbar, or press &larr; &rarr; / 1 to 7</div>'
     );
 
-    // Interactive Play Store Phone centered at X = 480 (cleanly visible right on Desktop AND centered on next mobile swipe!)
+    // Open-sky Robby-style CV Hero Header (sits cleanly in the blue sky between Pyramids left and Cairo Tower right; ZERO box covering landmarks!)
     html.push(
-      '<div class="w-center" style="left:480px;top:102px;z-index:5" data-wx="480" data-wy="0">' +
-        '<div class="hero-phone-wrap pop-target">' +
-          '<div class="phone" id="phone">' +
-            '<div class="phone-top">' +
-              '<button class="burger" id="burger" type="button" aria-label="Toggle Play Store menu" aria-pressed="false">' +
-                '<span class="b-icon"><i class="bar b1"></i><i class="bar b2"></i><i class="bar b3"></i></span>' +
-              '</button>' +
-              '<span class="phone-title">Play Store · 2013</span>' +
-              '<span class="phone-tag">Interactive</span>' +
-            '</div>' +
-            '<div class="phone-body">' +
-              '<div class="app-mock-grid" aria-hidden="true">' +
-                '<div class="app-tile"><i></i><span></span><span></span></div>' +
-                '<div class="app-tile alt"><i></i><span></span><span></span></div>' +
-                '<div class="app-tile alt"><i></i><span></span><span></span></div>' +
-                '<div class="app-tile"><i></i><span></span><span></span></div>' +
-              '</div>' +
-              '<div class="phone-scrim" id="phoneScrim"></div>' +
-              '<nav class="drawer" id="phoneDrawer" aria-label="World chapter shortcuts">' +
-                '<div class="d-head">' +
-                  '<img class="d-avatar" src="assets/images/mohamed-medhat.webp" alt="Mohamed Medhat">' +
-                  '<div><b>Mohamed Medhat</b><span>Interactive Resume</span></div>' +
-                '</div>' +
-                '<button type="button" class="d-item active" data-jump-id="story"><span>Cairo Dawn</span><small>2007</small></button>' +
-                '<button type="button" class="d-item" data-jump-id="ch1"><span>Motion Highway</span><small>2013</small></button>' +
-                '<button type="button" class="d-item" data-jump-id="ch2"><span>NYC &amp; Backend</span><small>2017</small></button>' +
-                '<button type="button" class="d-item" data-jump-id="ch3"><span>1M+ Sky Scale</span><small>2021</small></button>' +
-                '<button type="button" class="d-item" data-jump-id="ch4"><span>BDS SmartX Factory</span><small>2026</small></button>' +
-                '<button type="button" class="d-item" data-jump-id="ch5"><span>AI Cosmos</span><small>Agents</small></button>' +
-                '<button type="button" class="d-item" data-jump-id="contact"><span>Hire / CV</span><small>Now</small></button>' +
-              '</nav>' +
-            '</div>' +
+      '<div class="w-center" style="left:0px;top:152px;z-index:5" data-wx="0" data-wy="0">' +
+        '<div class="cv-hero-sky pop-target">' +
+          '<h1>Mohamed Medhat</h1>' +
+          '<p class="cv-hero-role">Senior Software Engineer · Node.js · NestJS · TypeScript · Laravel · Applied AI</p>' +
+          '<div class="cv-hero-stats">' +
+            '<div class="cv-hero-stat"><b>1M+</b><span>Users Served</span></div>' +
+            '<div class="cv-hero-stat"><b>12+ Yrs</b><span>Backend &amp; Full-Stack</span></div>' +
+            '<div class="cv-hero-stat"><b>Giza, Egypt</b><span>EMEA &amp; US Remote</span></div>' +
           '</div>' +
-          '<div class="ide-badge"><b>Adobe Brackets</b> (2013) <span class="ide-arrow">&rarr;</span> <b>VS Code + Claude Code</b> (2026)</div>' +
         '</div>' +
       '</div>'
     );
 
+    /* ==================== ZONE 1: CHAPTER 1 HIGHWAY (X: 1850 .. 5050, Y: 0) ==================== */
+    // Tighter 5-banner highway spacing giving +800px extra room to NYC Crane & Helicopter!
     html.push(
-      '<div class="w-grounded" style="left:1180px;top:720px;z-index:4">' +
-        '<div class="sign-board sign-day"><small>6 YEARS TEACHING &rarr; MODERN WEB</small><span>Enter the Motion Highway &rarr;</span></div>' +
-        '<div style="width:14px;height:66px;background:#334155;margin:0 auto"></div>' +
+      '<div class="w-grounded rig-mounted diegetic-rig" style="left:2120px;top:720px;z-index:4" data-wx="2120" data-wy="0">' +
+        '<div class="cv-card cv-card-sky pop-target">' +
+          '<p class="c-eyebrow">2013 to 2017 · Frontend &amp; Full-Stack Foundations</p>' +
+          '<h2>Interactive Web &amp; Motion</h2>' +
+          '<ul class="cv-list">' +
+            '<li>Built scroll-driven 2D web sites, parallax scenes &amp; custom UI motion</li>' +
+            '<li>Shipped Phommunity, Egypt\'s first full-stack photographers community</li>' +
+            '<li>Moved from 6 years teaching programming into full-time web engineering</li>' +
+          '</ul>' +
+          '<div class="chip-row"><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">JavaScript</span><span class="chip">jQuery</span><span class="chip">PHP</span></div>' +
+        '</div>' +
+        '<div class="hw-card-pillars"><div class="bb-pillar"></div><div class="bb-pillar"></div></div>' +
       '</div>'
     );
 
-    /* ==================== ZONE 1: CHAPTER 1 HIGHWAY (X: 1850 .. 5850, Y: 0) ==================== */
+    html.push(billboardHtml({ x: 2740, groundY: 720, theme: 'day', kind: 'video', src: 'assets/videos/rentex.mp4', poster: 'assets/images/rentex-poster.jpg', title: 'Rentex Car Rental', tag: '2014', caption: 'Scroll-driven 2D highway & skyline parallax.' }));
+    html.push(billboardHtml({ x: 3300, groundY: 720, theme: 'day', kind: 'video', src: 'assets/videos/inspire.mp4', poster: 'assets/images/inspire-poster.jpg', title: 'Inspire Events', tag: '2015', caption: 'Multi-layer nature, lake & sunset scroll scene.' }));
+    html.push(billboardHtml({ x: 3860, groundY: 720, theme: 'day', kind: 'video', src: 'assets/videos/ict-misr.mp4', poster: 'assets/images/ict-misr-poster.jpg', title: 'ICT Misr', tag: '2016', caption: 'Full-viewport architectural scroll transitions.' }));
+    html.push(billboardHtml({ x: 4420, groundY: 720, theme: 'day', kind: 'image', src: 'assets/images/phommunity.webp', title: 'Phommunity', tag: 'First Full-Stack', caption: 'School, marketplace & studio booking platform.' }));
+
+    /* ==================== ZONE 2A: NEW YORK DUSK (X: 5050 .. 7200, Y: 0) ==================== */
+    // Spacious 2150px NYC promenade: Tower Crane hoisting Venue (5680) + wide twilight gap + Helicopter hoisting Venue Manager NYC over Brooklyn Bridge (6660)!
+    html.push(nycTowerCraneHtml());
     html.push(
-      '<div class="w-center" style="left:1850px;top:105px;z-index:5" data-wx="1850" data-wy="0">' +
-        '<div class="card card-light story-card pop-target">' +
-          '<p class="c-eyebrow">Chapter 1 · 2013 to 2017 · Frontend Motion</p>' +
-          '<h2>Making the Screen Move</h2>' +
-          '<p>To prove myself in frontend, I turned static web pages into illustrated moving worlds: 2D cars driving down parallax highways, layered sunset lakes, architectural transitions, construction cranes, and Egypt\'s first photographers community.</p>' +
-          '<div class="chip-row"><span class="chip">Rentex</span><span class="chip">Inspire</span><span class="chip">ICT Misr</span><span class="chip">PlanIt</span><span class="chip">Phommunity</span></div>' +
+      '<div class="w-center rig-mounted" style="left:5680px;top:204px;z-index:5" data-wx="5680" data-wy="0">' +
+        '<div class="cv-card cv-card-dark pop-target">' +
+          '<p class="c-eyebrow">2017 to 2018 · New York (Remote)</p>' +
+          '<h2>Venue (VnuMngr)</h2>' +
+          '<p class="cv-sub">Full-Stack Software Engineer</p>' +
+          '<ul class="cv-list">' +
+            '<li>US hospitality platform for table bookings, bottle service &amp; mobile POS</li>' +
+            '<li>Owned Laravel REST APIs, relational MySQL schemas &amp; admin portals</li>' +
+            '<li>Mentored in backend architecture by a senior Algerian engineering team</li>' +
+          '</ul>' +
+          '<div class="chip-row"><span class="chip">PHP</span><span class="chip">Laravel</span><span class="chip">MySQL</span><span class="chip">POS APIs</span></div>' +
         '</div>' +
       '</div>'
     );
 
-    html.push(billboardHtml({ x: 2550, groundY: 720, theme: 'day', kind: 'video', src: 'assets/videos/rentex.mp4', poster: 'assets/images/rentex-poster.jpg', title: 'Rentex Car Rental', tag: '2014', caption: 'Scroll-driven 2D highway car driving into a parallax city skyline.' }));
-    html.push(billboardHtml({ x: 3300, groundY: 720, theme: 'day', kind: 'video', src: 'assets/videos/inspire.mp4', poster: 'assets/images/inspire-poster.jpg', title: 'Inspire Event Management', tag: '2015', caption: 'Multi-layer nature illustration with trees, lake, and sunset depth.' }));
-    html.push(billboardHtml({ x: 4050, groundY: 720, theme: 'day', kind: 'video', src: 'assets/videos/ict-misr.mp4', poster: 'assets/images/ict-misr-poster.jpg', title: 'ICT Misr', tag: '2016', caption: 'Full-viewport architectural scroll transitions and animated grids.' }));
-    html.push(billboardHtml({ x: 4800, groundY: 720, theme: 'day', kind: 'video', src: 'assets/videos/planit.mp4', poster: 'assets/images/planit-poster.jpg', title: 'PlanIt Printing Solutions', tag: '2016', caption: 'Animated 2D construction cityscape with cranes and moving trucks.' }));
-    html.push(billboardHtml({ x: 5550, groundY: 720, theme: 'day', kind: 'image', src: 'assets/images/phommunity.webp', title: 'Phommunity', tag: 'First Full-Stack', caption: 'First photographers community in Egypt: School, I-Sell, I-Rent, Studio booking.' }));
-
-    /* ==================== ZONE 2A: NEW YORK DUSK (X: 5850 .. 7200, Y: 0) ==================== */
-    html.push(
-      '<div class="w-center" style="left:6180px;top:105px;z-index:5" data-wx="6180" data-wy="0">' +
-        '<div class="card card-dark story-card pop-target">' +
-          '<p class="c-eyebrow">Chapter 2 · 2017 to 2018 · Going Full-Stack in NYC</p>' +
-          '<h2>Venue &amp; The Algerian Team</h2>' +
-          '<p>I joined <b>Venue (VnuMngr)</b> remotely in New York and worked alongside an extraordinary Algerian engineering team. They mentored me in PHP, Laravel, relational data modeling, and real API architecture.</p>' +
-          '<p>Together we built the US hospitality platform for table bookings, bottle service, and multi-device POS apps.</p>' +
-          '<div class="chip-row"><span class="chip">PHP</span><span class="chip">Laravel</span><span class="chip">MySQL</span><span class="chip">Hospitality POS</span></div>' +
-        '</div>' +
-      '</div>'
-    );
-
-    html.push(
-      '<figure class="billboard bb-dark w-grounded" style="left:6780px;top:720px;z-index:5" data-lightbox="image" data-src="assets/images/venue-manager.webp" data-wx="6780" data-wy="720" tabindex="0" role="button" aria-label="Inspect Venue Manager NYC">' +
-        '<div class="bb-screen pop-target">' +
-          '<div class="venue-media"><img src="assets/images/venue-manager.webp" alt="Venue Manager NYC platform"><span class="bb-expand">Hover to pan · Click to inspect</span></div>' +
-          '<figcaption class="bb-cap">' +
-            '<div class="bb-cap-top"><b>Venue Manager NYC</b><span class="bb-era-tag">Jun 2013 to Sep 2018</span></div>' +
-            '<span>Complete NYC hospitality ecosystem: marketing site, admin portal, and mobile POS.</span>' +
-          '</figcaption>' +
-        '</div>' +
-        '<div class="bb-pillars"><div class="bb-pillar"></div><div class="bb-pillar"></div></div>' +
-      '</figure>'
-    );
-
-    html.push(
-      '<div class="w-grounded" style="left:7200px;top:695px;z-index:5">' +
-        '<div class="sign-board sign-amber"><small>DIVE UNDERGROUND</small><span>Backend Glass Elevator &darr;</span></div>' +
-        '<div style="width:14px;height:40px;background:#475569;margin:0 auto"></div>' +
-      '</div>'
-    );
+    html.push(monitorHtml({ x: 6660, top: 204, camY: 0, theme: 'dark', kind: 'image', src: 'assets/images/venue-manager.webp', title: 'Venue Manager NYC', tag: 'US Hospitality', caption: 'Marketing site, admin portal & mobile POS.', rigTop: heliLiftHtml() }));
 
     /* ==================== ZONE 2B: VERTICAL DROP #1 MARKERS (X = 7200, Y: 0 .. 1150) ==================== */
     html.push(
-      '<div class="shaft-marker shaft-left w-node" data-shaft-x="7200" style="left:7050px;top:830px;z-index:6"><b>Depth -120m · Backend Core</b><span>Shifting from UI motion to clean relational schemas, foreign keys, transactions, and REST APIs.</span></div>',
-      '<div class="shaft-marker shaft-right w-node" data-shaft-x="7200" style="left:7350px;top:1120px;z-index:6"><b>Depth -280m · Node.js + Electron.js</b><span>Packaging cross-platform Windows accounting and warehouse ERPs running offline and online.</span></div>',
-      '<div class="shaft-marker shaft-left w-node" data-shaft-x="7200" style="left:7050px;top:1410px;z-index:6"><b>Depth -440m · CLI Automation</b><span>Built custom CRUD code generators that cut repetitive feature scaffolding time by 70%.</span></div>'
+      '<div class="shaft-marker shaft-left w-node" data-shaft-x="7200" style="left:7050px;top:850px;z-index:6"><b>Backend Core</b><span>Relational data modeling, transactions, queues, and clean REST APIs.</span></div>',
+      '<div class="shaft-marker shaft-right w-node" data-shaft-x="7200" style="left:7350px;top:1050px;z-index:6"><b>Node.js + Electron.js</b><span>Cross-platform Windows accounting and warehouse ERPs.</span></div>',
+      '<div class="shaft-marker shaft-left w-node" data-shaft-x="7200" style="left:7050px;top:1420px;z-index:6"><b>CLI Codegen · -70% CRUD</b><span>Custom scaffolding generators for rapid enterprise module delivery.</span></div>'
     );
 
-    /* ==================== ZONE 2C: UNDERGROUND FORGE (X: 7200 .. 10400, Y: 1150) ==================== */
+    /* ==================== ZONE 2C: UNDERGROUND SERVER VAULT (X: 7200 .. 10400, Y: 1150) ==================== */
+    // All 4 Vault boxes suspended cleanly via steel pipe clamps from the overhead cyan fiber conduit (world Y=1269..1291)!
     html.push(
-      '<div class="w-center" style="left:8140px;top:1255px;z-index:5" data-wx="8140" data-wy="1150">' +
-        '<div class="card card-dark story-card pop-target">' +
-          '<p class="c-eyebrow">Oct 2018 to Mar 2021 · Z Novation &amp; Desktop ERPs</p>' +
-          '<h2>Under the Hood</h2>' +
-          '<p>At <b>Z Novation</b> and parallel enterprise projects, I built healthcare CRMs, mobile REST APIs, and cross-platform <b>Node.js + Electron.js</b> accounting and warehouse software with multi-ledger financial reporting.</p>' +
-          '<div class="chip-row"><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">Electron.js</span><span class="chip">Laravel</span><span class="chip amber">-70% CRUD Codegen</span></div>' +
+      '<div class="w-center rig-mounted" style="left:7980px;top:1348px;z-index:5" data-wx="7980" data-wy="1150">' +
+        vaultHangerHtml(360) +
+        '<div class="cv-card cv-card-dark cv-skill-rack pop-target" id="skillRack">' +
+          '<p class="c-eyebrow">Core Engineering Stack · Verified Production Proficiency</p>' +
+          '<h3>Technical Skills Matrix</h3>' +
+          '<div class="sk-grid">' +
+            skillRowHtml('Node.js / NestJS', 10, '') +
+            skillRowHtml('TypeScript / JS', 10, '') +
+            skillRowHtml('PHP / Laravel', 9, '') +
+            skillRowHtml('PostgreSQL / MySQL', 9, '') +
+            skillRowHtml('Redis / Queues / WS', 9, '') +
+            skillRowHtml('React / Next.js / Vue', 9, '') +
+            skillRowHtml('LangGraph / RAG / AI', 8, 'em') +
+            skillRowHtml('Docker / Linux / CI', 8, 'am') +
+          '</div>' +
         '</div>' +
       '</div>'
     );
 
-    html.push(billboardHtml({ x: 8760, groundY: 1870, theme: 'dark', kind: 'video', src: 'assets/videos/salyjolie-erp.mp4', poster: 'assets/images/salyjolie-erp-poster.jpg', title: 'SalyJolie Desktop ERP', tag: 'Electron.js', caption: 'Cross-platform Windows desktop commerce, warehouse, and analytics suite.' }));
-    html.push(billboardHtml({ x: 9360, groundY: 1870, theme: 'dark', kind: 'video', src: 'assets/videos/lazet-hala.mp4', poster: 'assets/images/lazet-hala-poster.jpg', title: 'Lazet Hala CRM', tag: 'Z Novation', caption: 'Healthcare CRM with full Arabic and English RTL multi-role dashboards.' }));
-    html.push(billboardHtml({ x: 9960, groundY: 1870, theme: 'dark', kind: 'video', src: 'assets/videos/tenant-erp.mp4', poster: 'assets/images/tenant-erp-poster.jpg', title: 'Tenant Accounting ERP', tag: 'Ledgers', caption: 'Real-estate property ledgers and automated multi-account financial reports.' }));
-
-    html.push(
-      '<div class="w-grounded" style="left:10400px;top:1835px;z-index:5">' +
-        '<div class="sign-board sign-day"><small>2021 REGIONAL SCALE</small><span>Fire Jetpack &amp; Launch &uarr;</span></div>' +
-        '<div style="width:14px;height:40px;background:#334155;margin:0 auto"></div>' +
-      '</div>'
-    );
+    html.push(monitorHtml({ x: 8740, top: 1348, camY: 1150, theme: 'dark', kind: 'video', src: 'assets/videos/salyjolie-erp.mp4', poster: 'assets/images/salyjolie-erp-poster.jpg', title: 'SalyJolie Desktop ERP', tag: 'Electron.js', caption: 'Windows desktop commerce, warehouse & analytics.', rigTop: vaultHangerHtml(280) }));
+    html.push(monitorHtml({ x: 9260, top: 1348, camY: 1150, theme: 'dark', kind: 'video', src: 'assets/videos/lazet-hala.mp4', poster: 'assets/images/lazet-hala-poster.jpg', title: 'Lazet Hala CRM', tag: 'Z Novation', caption: 'Arabic & English RTL healthcare CRM dashboards.', rigTop: vaultHangerHtml(280) }));
+    html.push(monitorHtml({ x: 9780, top: 1348, camY: 1150, theme: 'dark', kind: 'video', src: 'assets/videos/tenant-erp.mp4', poster: 'assets/images/tenant-erp-poster.jpg', title: 'Tenant Accounting ERP', tag: 'Ledgers', caption: 'Real-estate property ledgers & automated reports.', rigTop: vaultHangerHtml(280) }));
 
     /* ==================== ZONE 3A: VERTICAL LAUNCH #1 MARKERS (X = 10400) ==================== */
     html.push(
-      '<div class="shaft-marker shaft-left w-node" data-shaft-x="10400" style="left:10250px;top:1160px;z-index:6"><b>Apr 2021 · Mobile World UAE</b><span>Led 5 developers and introduced Agile Scrum, cutting delivery cycles from 1 month to 1 week.</span></div>',
-      '<div class="shaft-marker shaft-right w-node" data-shaft-x="10400" style="left:10550px;top:850px;z-index:6"><b>Dec 2022 · Squadio KSA</b><span>Team Lead on Aklat (+35% conversion, Moyasar + Odoo ERP), Eat-Hub, and Soiree Portal.</span></div>'
+      '<div class="shaft-marker shaft-left w-node" data-shaft-x="10400" style="left:10250px;top:1160px;z-index:6"><b>2021 · Mobile World UAE</b><span>Led 5 engineers · cut release cycles from 1 month to 1 week.</span></div>',
+      '<div class="shaft-marker shaft-right w-node" data-shaft-x="10400" style="left:10550px;top:850px;z-index:6"><b>2022 to 2026 · Squadio KSA</b><span>Embedded Senior Engineer across Aklat, Telgani &amp; Zimam.</span></div>'
     );
 
     /* ==================== ZONE 3B: UAE & KSA 1M+ SKY SCALE (X: 10400 .. 15450, Y: -150) ==================== */
+    // One unified 6-banner sky train pulled across the Gulf by ONE navy & sky-blue propeller airplane!
+    html.push(gulfBannerTrainHtml({
+      gaps: [
+        [11500, 11620],
+        [12360, 12480],
+        [12990, 13110],
+        [13466, 13586],
+        [14096, 14216]
+      ],
+      frontRight: 14572,
+      y: 164
+    }));
     html.push(
-      '<div class="w-center" style="left:10940px;top:-45px;z-index:5" data-wx="10940" data-wy="-150">' +
-        '<div class="card card-light story-card pop-target">' +
-          '<p class="c-eyebrow">Chapter 3 · Apr 2021 to Jan 2024 · Leadership &amp; Velocity</p>' +
-          '<h2>UAE &amp; Saudi Arabia Scale</h2>' +
-          '<p>At <b>Mobile World (UAE)</b> I built a low-code Bot Builder and shipped 15+ WhatsApp Business chatbot engines under 200ms latency.</p>' +
-          '<p>Then at <b>Squadio (KSA)</b> I led client engineering teams before embedding inside Telgani and Zimam.</p>' +
-          '<div class="chip-row"><span class="chip">Mobile World</span><span class="chip">Squadio</span><span class="chip">Odoo ERP</span><span class="chip">Moyasar</span></div>' +
+      '<div class="w-center rig-mounted" style="left:11245px;top:50px;z-index:5" data-wx="11245" data-wy="-150">' +
+        '<div class="cv-card cv-card-sky pop-target">' +
+          '<p class="c-eyebrow">Apr 2021 to Jan 2024 · UAE &amp; KSA</p>' +
+          '<h3>Mobile World &amp; Squadio</h3>' +
+          '<p class="cv-sub">Full-Stack Engineer &amp; Tech Lead (5 Devs)</p>' +
+          '<ul class="cv-list">' +
+            '<li>Shipped low-code Bot Builder &amp; 15+ WhatsApp engines (&lt;200ms)</li>' +
+            '<li>Introduced Agile Scrum, cutting release cycles from 1 month to 1 week</li>' +
+            '<li>Led Squadio KSA builds: Aklat (+35% conversion), Eat-Hub &amp; Soiree</li>' +
+          '</ul>' +
+          '<div class="chip-row"><span class="chip">Node.js</span><span class="chip">Vue</span><span class="chip">Odoo ERP</span><span class="chip">Moyasar</span></div>' +
         '</div>' +
       '</div>'
     );
 
     html.push(
-      '<div class="w-center" style="left:11580px;top:-45px;z-index:5" data-wx="11580" data-wy="-150">' +
-        '<div class="card card-light impact-monument pop-target" id="impactMonument">' +
-          '<p class="c-eyebrow">Verified Production Numbers · 2021 to 2026</p>' +
-          '<h2>Regional Engineering Impact</h2>' +
-          '<div class="impact-grid">' +
-            '<div class="impact-cell"><div class="impact-num" data-count="1000000" data-suffix="+">0</div><span>Active Users (Telgani &amp; Imtithal)</span></div>' +
-            '<div class="impact-cell"><div class="impact-num" data-count="60" data-prefix="-" data-suffix="%">0</div><span>API Latency Cut via SQL + Redis</span></div>' +
-            '<div class="impact-cell"><div class="impact-num" data-count="200" data-prefix="&lt;" data-suffix="ms">0</div><span>Chatbot Webhook Speed</span></div>' +
-            '<div class="impact-cell"><div class="impact-num">1 Mo &rarr; 1 Wk</div><span>Sprint Release Acceleration</span></div>' +
+      '<div class="w-center rig-mounted" style="left:11990px;top:86px;z-index:5" data-wx="11990" data-wy="-150">' +
+        '<div class="cv-card cv-card-sky cv-kpi-strip pop-target" id="impactMonument">' +
+          '<p class="c-eyebrow">Verified Production Scale · 2021 to 2026</p>' +
+          '<div class="cv-kpi-row">' +
+            '<div class="cv-kpi-cell"><div class="impact-num" data-count="1000000" data-suffix="+">0</div><span>Active Users</span></div>' +
+            '<div class="cv-kpi-cell"><div class="impact-num" data-count="60" data-prefix="-" data-suffix="%">0</div><span>API Latency Cut</span></div>' +
+            '<div class="cv-kpi-cell"><div class="impact-num" data-count="200" data-prefix="&lt;" data-suffix="ms">0</div><span>Bot Webhooks</span></div>' +
+            '<div class="cv-kpi-cell"><div class="impact-num">1 Mo &rarr; 1 Wk</div><span>Sprint Velocity</span></div>' +
           '</div>' +
         '</div>' +
       '</div>'
     );
 
     html.push(
-      '<div class="w-center" style="left:12220px;top:-45px;z-index:5" data-wx="12220" data-wy="-150">' +
-        '<div class="card card-light story-card pop-target">' +
-          '<p class="c-eyebrow">Feb 2024 to Nov 2025 · Telgani · via Squadio</p>' +
-          '<h3>Multinational Engineering Standards</h3>' +
-          '<p>Working with Polish team lead Kasper and Telgani\'s CTO elevated how I architect systems: high-concurrency booking APIs for 1M+ users, double-entry wallets, DataDog/Bugsnag observability, and 90%+ automated test coverage.</p>' +
+      '<div class="w-center rig-mounted" style="left:12735px;top:56px;z-index:5" data-wx="12735" data-wy="-150">' +
+        '<div class="cv-card cv-card-sky pop-target">' +
+          '<p class="c-eyebrow">Feb 2024 to Jul 2025 · Telgani (via Squadio)</p>' +
+          '<h3>Senior Backend Engineer</h3>' +
+          '<ul class="cv-list">' +
+            '<li>1M+ user KSA mobility marketplace across Saudi airports &amp; cities</li>' +
+            '<li>Re-architected booking &amp; double-entry wallet APIs (-60% latency)</li>' +
+            '<li>Moyasar, Apple Pay, MADA &amp; Odoo ERP with 90%+ automated coverage</li>' +
+          '</ul>' +
           '<div class="chip-row"><span class="chip">Laravel</span><span class="chip">TypeScript</span><span class="chip">MySQL + Redis</span><span class="chip">DataDog</span></div>' +
         '</div>' +
       '</div>'
     );
 
-    html.push(billboardHtml({ x: 12840, groundY: 570, theme: 'day', kind: 'image', src: 'assets/images/telgani-hero.webp', title: 'Telgani KSA (1M+ Users)', tag: 'Senior Backend', caption: 'Saudi mobility marketplace · -60% latency · double-entry wallet ledger.' }));
-    html.push(billboardHtml({ x: 13460, groundY: 570, theme: 'day', kind: 'video', src: 'assets/videos/zimam.mp4', poster: 'assets/images/zimam-poster.jpg', title: 'Zimam / Imtithal (1M+ Users)', tag: 'Dec 2025 to Jun 2026', caption: 'National workforce compliance portal in TypeScript, Vue 3, GSAP, and Laravel.' }));
+    html.push(monitorHtml({ x: 13288, top: 36, camY: -150, theme: 'sky', kind: 'image', src: 'assets/images/telgani-hero.webp', title: 'Telgani KSA (1M+ Users)', tag: '2024 to 2025', caption: 'High-concurrency booking, payments & wallet ledger.' }));
 
     html.push(
-      '<div class="w-center" style="left:14040px;top:-40px;z-index:5" data-wx="14040" data-wy="-150">' +
-        '<div class="card card-light case-pillar pop-target">' +
-          '<div class="case-num">ZIMAM SYSTEM 01</div>' +
-          '<h3>Two-Way RMS / OMS Sync</h3>' +
-          '<p>Syncs employees, RBAC roles, and credentials across distributed services, plus an idempotent CLI sync command for zero-drift recovery after outages.</p>' +
-          '<div class="flow-pills"><span>RMS</span><span>&harr; Employees</span><span>&harr; RBAC</span><span>OMS</span></div>' +
-        '</div>' +
-      '</div>',
-      '<div class="w-center" style="left:14500px;top:-40px;z-index:5" data-wx="14500" data-wy="-150">' +
-        '<div class="card card-light case-pillar pop-target">' +
-          '<div class="case-num">ZIMAM SYSTEM 02</div>' +
-          '<h3>DOCX to PDF Legal Pipeline</h3>' +
-          '<p>Generates Contract, NDA, Custody, and Handover PDFs via unoserver with dynamic template variables, cropped signatures, Hijri dates, and hash caching.</p>' +
-          '<div class="case-why"><b>Why:</b> Legal wording changed daily. Keeping Word templates meant zero code redeploys.</div>' +
-        '</div>' +
-      '</div>',
-      '<div class="w-center" style="left:14960px;top:-40px;z-index:5" data-wx="14960" data-wy="-150">' +
-        '<div class="card card-light case-pillar pop-target">' +
-          '<div class="case-num">ZIMAM SYSTEM 03</div>' +
-          '<h3>Unified Local / GCS / S3</h3>' +
-          '<p>Single storage interface over local disk, Google Cloud Storage, and AWS S3 using signed URLs and backward-compatible legacy path resolution.</p>' +
-          '<div class="flow-pills"><span>App Storage</span><span>GCS / S3</span><span>Signed URLs</span></div>' +
+      '<div class="w-center rig-mounted" style="left:13841px;top:56px;z-index:5" data-wx="13841" data-wy="-150">' +
+        '<div class="cv-card cv-card-sky pop-target">' +
+          '<p class="c-eyebrow">Jul 2025 to Jul 2026 · Zimam / Imtithal (via Squadio)</p>' +
+          '<h3>Senior Backend Engineer · 1M+ Users</h3>' +
+          '<ul class="cv-list">' +
+            '<li><b>RMS &harr; OMS Sync:</b> two-way employee/RBAC sync &amp; CLI recovery</li>' +
+            '<li><b>Legal PDF Pipeline:</b> DOCX templates, signatures, Hijri &amp; cache</li>' +
+            '<li><b>Unified Storage:</b> single Local / GCS / S3 layer with signed URLs</li>' +
+          '</ul>' +
+          '<div class="chip-row"><span class="chip">Laravel</span><span class="chip">Vue 3</span><span class="chip">GCS / S3</span><span class="chip">unoserver</span></div>' +
         '</div>' +
       '</div>'
     );
 
-    html.push(
-      '<div class="w-grounded" style="left:15450px;top:545px;z-index:5">' +
-        '<div class="sign-board sign-amber"><small>BDS FACTORY ROOFTOP</small><span>Descend to Shop Floor &darr;</span></div>' +
-        '<div style="width:14px;height:40px;background:#475569;margin:0 auto"></div>' +
-      '</div>'
-    );
+    html.push(monitorHtml({ x: 14394, top: 36, camY: -150, theme: 'sky', kind: 'video', src: 'assets/videos/zimam.mp4', poster: 'assets/images/zimam-poster.jpg', title: 'Zimam / Imtithal Portal', tag: '2025 to 2026', caption: 'National workforce compliance & legal doc platform.' }));
 
     /* ==================== ZONE 4A: VERTICAL DROP #2 MARKERS (X = 15450) ==================== */
     html.push(
-      '<div class="shaft-marker shaft-left w-node" data-shaft-x="15450" style="left:15300px;top:675px;z-index:6"><b>The Cafe Spark</b><span>"Can you build me a web app on my phone to monitor the Andon buttons on our factory machines?"</span></div>',
-      '<div class="shaft-marker shaft-right w-node" data-shaft-x="15450" style="left:15600px;top:970px;z-index:6"><b>Back to Classroom at ITI</b><span>Studied Embedded Systems (C++), learned OEE mathematics, and engineered custom ESP32 hardware gateways.</span></div>'
+      '<div class="shaft-marker shaft-right w-node" data-shaft-x="15450" style="left:15600px;top:1095px;z-index:6"><b>ITI Embedded Systems</b><span>Completed Embedded C++ track to engineer custom ESP32 industrial gateways.</span></div>'
     );
 
     /* ==================== ZONE 4B: BDS ERP & SMARTX FACTORY (X: 15450 .. 19600, Y: 950) ==================== */
+    // All 3 Factory boxes suspended cleanly at top: 1138px from orange Overhead Gantry Crane Trolleys riding the I-beam (Y=1048..1060)!
     html.push(
-      '<div class="w-center" style="left:16120px;top:1045px;z-index:5" data-wx="16120" data-wy="950">' +
-        '<div class="card card-dark story-card pop-target">' +
-          '<p class="c-eyebrow">Jun 2026 to Oct 2026 · Business Development Services (BDS)</p>' +
-          '<h2>Multi-Tenant ERP &amp; SmartX IIoT</h2>' +
-          '<p>For BDS, I re-architected their core <b>Next.js 16, React 19, TypeScript &amp; Prisma 7 ERP</b> with strict <b>DB-per-tenant PostgreSQL 16 isolation</b>, automated <b>pg_dump</b> backups, and ZATCA QR across Egypt and KSA.</p>' +
-          '<p>Engineered <b>pg-boss + Decimal.js</b> snapshot workers across 450k+ ledger rows (0.1 to 0.4s dashboards) and wrote <b>633 automated Vitest tests</b>.</p>' +
-          '<div class="chip-row"><span class="chip">Next.js 16</span><span class="chip">Prisma 7</span><span class="chip">PostgreSQL 16</span><span class="chip emerald">633 Vitest Tests</span></div>' +
-        '</div>' +
-      '</div>'
-    );
-
-    html.push(
-      '<div class="w-center" style="left:16760px;top:1045px;z-index:5" data-wx="16760" data-wy="950">' +
-        '<div class="card card-dark story-card pop-target">' +
-          '<p class="c-eyebrow">Forward-Deployed Execution · Physical to Cloud</p>' +
-          '<h3>SmartX Manufacturing Platform</h3>' +
-          '<p>Starting from a cafe napkin idea about factory Andon buttons, I delivered the full <b>SmartX Industrial IoT</b> ecosystem for BDS: custom <b>C++ ESP32</b> gateways, AI vision cameras, <b>MES / OEE / CMMS</b> boards, and ported the alert escalation engine to <b>NestJS + TypeScript</b>.</p>' +
-          '<div class="chip-row"><span class="chip">NestJS</span><span class="chip">TypeScript</span><span class="chip amber">ESP32 C++</span><span class="chip">MQTT &amp; WebSockets</span></div>' +
+      '<div class="w-center rig-mounted" style="left:16320px;top:1138px;z-index:5" data-wx="16320" data-wy="950">' +
+        factoryCraneHtml(360) +
+        '<div class="cv-card cv-card-dark pop-target">' +
+          '<p class="c-eyebrow">2023 to 2026 · BDS (Business Development Services)</p>' +
+          '<h3>Multi-Tenant ERP &amp; SmartX IIoT</h3>' +
+          '<ul class="cv-list">' +
+            '<li>DB-per-tenant PostgreSQL 16 across Egypt &amp; KSA + pg_dump backups</li>' +
+            '<li>pg-boss &amp; Decimal.js workers over 450k+ ledger rows (0.1 to 0.4s)</li>' +
+            '<li>633 automated Vitest unit &amp; DB-backed integration tests in CI</li>' +
+          '</ul>' +
+          '<div class="chip-row"><span class="chip">Next.js 16</span><span class="chip">Prisma 7</span><span class="chip">NestJS</span><span class="chip emerald">633 Tests</span></div>' +
         '</div>' +
       '</div>'
     );
@@ -1304,25 +1720,41 @@
         '<rect x="16" y="88" width="44" height="46" rx="5" fill="#1e293b"/>' +
         '<rect x="20" y="92" width="36" height="38" rx="3" fill="#0f172a"/>' +
         '<rect x="25" y="98" width="26" height="10" rx="2" fill="#0284c7" fill-opacity=".35"/>' +
-        '<circle cx="29" cy="103" r="2" fill="#38bdf8"/><circle cx="36" cy="103" r="2" fill="#22c55e" class="andon-green"/>' +
+        '<circle cx="29" cy="103" r="2" fill="#38bdf8"/><circle id="andonBoxLed" cx="36" cy="103" r="2" fill="#22c55e"/>' +
         '<rect x="25" y="114" width="16" height="3" rx="1.5" fill="#475569"/>' +
         '<rect x="49" y="76" width="3" height="14" rx="1.5" fill="#94a3b8"/>' +
-        // 3-Tier Industrial Andon Stack Light with chrome spacers & translucent halos
-        '<rect x="27" y="8" width="22" height="58" rx="6" fill="#0f172a"/>' +
-        '<circle cx="38" cy="20" r="13" fill="#22c55e" opacity=".18" class="andon-green"/>' +
-        '<rect x="30" y="12" width="16" height="14" rx="3" fill="#22c55e" class="andon-green"/>' +
-        '<rect x="27" y="27" width="22" height="3" fill="#475569"/>' +
-        '<circle cx="38" cy="37" r="13" fill="#f59e0b" opacity=".18" class="andon-amber"/>' +
-        '<rect x="30" y="31" width="16" height="12" rx="2" fill="#f59e0b" class="andon-amber"/>' +
-        '<rect x="27" y="44" width="22" height="3" fill="#475569"/>' +
-        '<circle cx="38" cy="54" r="13" fill="#ef4444" opacity=".2" class="andon-red"/>' +
-        '<rect x="30" y="48" width="16" height="14" rx="3" fill="#ef4444" class="andon-red"/>' +
+        // 3-Tier Industrial Andon Stack Light (Top->Bottom: Red, Yellow, Green; switches Green->Red cleanly without outer glow when hero passes x=17140!)
+        '<rect x="28" y="7" width="20" height="5" rx="2.5" fill="#334155"/>' +
+        '<rect x="28" y="11" width="20" height="53" rx="3" fill="#0f172a"/>' +
+        // Tier 1 (Top): Red OFF base + crisp lit Red ON overlay (ZERO outer halo glow)
+        '<rect x="30" y="13" width="16" height="13" rx="2" fill="#450a0a"/>' +
+        '<rect x="32" y="14.5" width="3" height="10" rx="1.5" fill="#991b1b" opacity=".4"/>' +
+        '<g id="andonRedOn" opacity="0">' +
+          '<rect x="30" y="13" width="16" height="13" rx="2" fill="#ef4444"/>' +
+          '<rect x="32.5" y="14.5" width="11" height="10" rx="1.5" fill="#f87171"/>' +
+          '<rect x="32" y="14.5" width="3.5" height="10" rx="1.5" fill="#fee2e2" opacity=".82"/>' +
+        '</g>' +
+        '<rect x="27" y="27" width="22" height="3" rx="1" fill="#64748b"/>' +
+        // Tier 2 (Middle): Yellow OFF (dark unlit amber polycarbonate)
+        '<rect x="30" y="31" width="16" height="12" rx="2" fill="#451a03"/>' +
+        '<rect x="32" y="32.5" width="3" height="9" rx="1.5" fill="#b45309" opacity=".38"/>' +
+        '<rect x="27" y="44" width="22" height="3" rx="1" fill="#64748b"/>' +
+        // Tier 3 (Bottom): Green OFF base + crisp lit Green ON overlay (ZERO outer halo glow)
+        '<rect x="30" y="48" width="16" height="13" rx="2" fill="#052e16"/>' +
+        '<rect x="32" y="49.5" width="3" height="10" rx="1.5" fill="#166534" opacity=".4"/>' +
+        '<g id="andonGreenOn" opacity="1">' +
+          '<rect x="30" y="48" width="16" height="13" rx="2" fill="#22c55e"/>' +
+          '<rect x="32.5" y="49.5" width="11" height="10" rx="1.5" fill="#4ade80"/>' +
+          '<rect x="32" y="49.5" width="3.5" height="10" rx="1.5" fill="#dcfce7" opacity=".82"/>' +
+        '</g>' +
+        '<rect x="27" y="61" width="22" height="4" rx="1.5" fill="#334155"/>' +
       '</svg>'
     );
 
     html.push(
-      '<div class="w-center" style="left:17560px;top:1035px;z-index:5" data-wx="17560" data-wy="950">' +
-        '<div class="card card-dark smartx-wall pop-target">' +
+      '<div class="w-center rig-mounted" style="left:17560px;top:1138px;z-index:5" data-wx="17560" data-wy="950">' +
+        factoryCraneHtml(340) +
+        '<div class="cv-card cv-card-dark smartx-wall pop-target">' +
           '<div class="sx-tabs" role="tablist" aria-label="SmartX live video selector">' +
             '<button type="button" class="sx-tab on" data-sx-idx="0">01 Landing</button>' +
             '<button type="button" class="sx-tab" data-sx-idx="1">02 Smart MES</button>' +
@@ -1331,27 +1763,27 @@
           '<div class="sx-stage" id="sxStage" role="button" tabindex="0" aria-label="Open current SmartX video full screen">' +
             '<img class="sx-poster" id="sxPoster" src="assets/images/smartx-landing-poster.jpg" alt="SmartX IIoT Factory Preview">' +
             '<video id="sxVideo" muted loop playsinline preload="none" data-src="assets/videos/smartx-landing.mp4"></video>' +
-            '<span class="bb-expand">Tap / Click to inspect</span>' +
           '</div>' +
-          '<p class="sx-caption" id="sxCaption">Animated conveyor belt landing showcase for BDS\'s SmartX IIoT system.</p>' +
+          '<p class="sx-caption" id="sxCaption">SmartX IIoT platform · MES, OEE &amp; multi-tenant dashboards.</p>' +
         '</div>' +
       '</div>'
     );
 
     html.push(
-      '<div class="w-center" style="left:18380px;top:1045px;z-index:5" data-wx="18380" data-wy="950">' +
-        '<div class="card card-dark pipe-box pop-target">' +
-          '<p class="c-eyebrow">Real-Time Factory Telemetry Flow</p>' +
-          '<h3>Sensor &rarr; ESP32 &rarr; MQTT &rarr; NestJS</h3>' +
-          '<svg class="pipe-svg" viewBox="0 0 500 120">' +
-            '<path d="M 38 60 H 462" class="pipe-track"/>' +
-            '<path d="M 38 60 H 462" class="pipe-glow"/>' +
-            '<g class="pipe-node" transform="translate(8,36)"><rect width="84" height="48" rx="10"/><text x="42" y="29" text-anchor="middle">ESP32 C++</text></g>' +
-            '<g class="pipe-node" transform="translate(138,36)"><rect width="84" height="48" rx="10"/><text x="42" y="29" text-anchor="middle">MQTT Bus</text></g>' +
-            '<g class="pipe-node" transform="translate(268,36)"><rect width="92" height="48" rx="10"/><text x="46" y="29" text-anchor="middle">NestJS Core</text></g>' +
-            '<g class="pipe-node" transform="translate(396,36)"><rect width="94" height="48" rx="10"/><text x="47" y="29" text-anchor="middle">WS Live UI</text></g>' +
+      '<div class="w-center rig-mounted" style="left:18440px;top:1138px;z-index:5" data-wx="18440" data-wy="950">' +
+        factoryCraneHtml(320) +
+        '<div class="cv-card cv-card-dark pipe-box pop-target">' +
+          '<p class="c-eyebrow">SmartX Hardware-to-Cloud Pipeline</p>' +
+          '<h3>ESP32 &rarr; MQTT &rarr; NestJS &rarr; Live UI</h3>' +
+          '<svg class="pipe-svg" viewBox="0 0 500 100">' +
+            '<path d="M 38 50 H 462" class="pipe-track"/>' +
+            '<path d="M 38 50 H 462" class="pipe-glow"/>' +
+            '<g class="pipe-node" transform="translate(8,26)"><rect width="84" height="48" rx="10"/><text x="42" y="29" text-anchor="middle">ESP32 C++</text></g>' +
+            '<g class="pipe-node" transform="translate(138,26)"><rect width="84" height="48" rx="10"/><text x="42" y="29" text-anchor="middle">MQTT Bus</text></g>' +
+            '<g class="pipe-node" transform="translate(268,26)"><rect width="92" height="48" rx="10"/><text x="46" y="29" text-anchor="middle">NestJS Core</text></g>' +
+            '<g class="pipe-node" transform="translate(396,26)"><rect width="94" height="48" rx="10"/><text x="47" y="29" text-anchor="middle">WS Live UI</text></g>' +
           '</svg>' +
-          '<p>Delivered and running in production for BDS, opening full availability for my next long-term Senior Software Engineering role.</p>' +
+          '<div class="chip-row"><span class="chip amber">ESP32 C++</span><span class="chip">AI Vision</span><span class="chip">OEE / MES</span><span class="chip">MQTT</span></div>' +
         '</div>' +
       '</div>'
     );
@@ -1361,11 +1793,6 @@
       '<div class="factory-drone" id="factoryDrone" style="transform:translate3d(16350px,1490px,0)" aria-hidden="true">' +
         '<div class="drone-bob">' +
           '<svg viewBox="0 0 140 84">' +
-            '<defs>' +
-              '<linearGradient id="droneScanBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ef4444" stop-opacity=".34"/><stop offset="1" stop-color="#ef4444" stop-opacity="0"/></linearGradient>' +
-            '</defs>' +
-            // Optical defect-inspection laser scan cone
-            '<polygon points="70,58 34,84 106,84" fill="url(#droneScanBeam)"/>' +
             // Landing skids & shock struts
             '<path d="M52 46 L42 68 H34 M88 46 L98 68 H106 M40 68 H100" stroke="#475569" stroke-width="2.6" stroke-linecap="round" fill="none"/>' +
             // Swept carbon-slate rotor booms & alloy motor pods
@@ -1388,73 +1815,56 @@
       '</div>'
     );
 
+    /* ==================== ZONE 5B: APPLIED AI & AGENTS (X: 19600 .. 22900, Y: -600) ==================== */
+    // All 3 deep-space AI cards powered by twin smoking orbital rocket thrusters bolted underneath!
     html.push(
-      '<div class="w-grounded" style="left:19600px;top:1635px;z-index:5">' +
-        '<div class="sign-board sign-day"><small>2026 &amp; APPLIED AI</small><span>Launch to AI Cosmos &uarr;</span></div>' +
-        '<div style="width:14px;height:40px;background:#334155;margin:0 auto"></div>' +
-      '</div>'
-    );
-
-    /* ==================== ZONE 5A: VERTICAL LAUNCH #2 MARKERS (X = 19600) ==================== */
-    html.push(
-      '<div class="shaft-marker shaft-left w-node" data-shaft-x="19600" style="left:19450px;top:670px;z-index:6"><b>LangGraph.js &amp; Claude API</b><span>Deterministic code guards paired with LLM intelligence for zero-hallucination citations.</span></div>',
-      '<div class="shaft-marker shaft-right w-node" data-shaft-x="19600" style="left:19750px;top:320px;z-index:6"><b>pgvector HNSW + SQL Filters</b><span>Combining exact PostgreSQL filtering with vector ranking and automated CI eval suites.</span></div>'
-    );
-
-    /* ==================== ZONE 5B: APPLIED AI & AGENTS (X: 19600 .. 22900, Y: -300) ==================== */
-    html.push(
-      '<div class="w-center" style="left:20180px;top:-210px;z-index:5" data-wx="20180" data-wy="-300">' +
-        '<div class="card card-dark story-card pop-target">' +
-          '<p class="c-eyebrow">Chapter 5 · 2026 · Core Architecture &amp; Applied AI</p>' +
-          '<h2>12+ Years Multiplied by AI</h2>' +
-          '<p>Today I combine deep production backend architecture in <b>Node.js, NestJS, TypeScript &amp; Laravel</b> with practical production AI agents built using <b>LangGraph.js, Anthropic SDK, and PostgreSQL pgvector RAG</b>.</p>' +
-          '<p>I also orchestrate parallel AI coding agents across isolated git branches while personally auditing migrations and tests.</p>' +
+      '<div class="w-center rig-mounted" style="left:20220px;top:-434px;z-index:5" data-wx="20220" data-wy="-600">' +
+        '<div class="cv-card cv-card-dark cv-ai-card pop-target">' +
+          '<p class="c-eyebrow">2026 · Applied AI &amp; Open Source</p>' +
+          '<h3>Production AI Agents &amp; RAG</h3>' +
+          '<ul class="cv-list">' +
+            '<li>Bilingual Arabic &amp; English LangGraph.js + Claude API + pgvector RAG</li>' +
+            '<li>Deterministic Zod routing, code-level citation guards &amp; CI evals</li>' +
+            '<li>Multi-agent parallel git workflow with hands-on architecture review</li>' +
+          '</ul>' +
           '<div class="repo-links">' +
             '<a class="repo-link" href="https://github.com/m-medhat-dev/real-estate-agent" target="_blank" rel="noopener">real-estate-agent &#8599;</a>' +
             '<a class="repo-link" href="https://github.com/m-medhat-dev/Order-and-Payment-Management-API" target="_blank" rel="noopener">Order-Payment-API &#8599;</a>' +
             '<a class="repo-link" href="https://github.com/m-medhat-dev/mini-wallet" target="_blank" rel="noopener">mini-wallet &#8599;</a>' +
           '</div>' +
         '</div>' +
+        spaceBoosterHtml(360) +
       '</div>'
     );
 
-    html.push(billboardHtml({ x: 20880, groundY: 420, theme: 'dark', kind: 'video', src: 'assets/videos/real-estate-agent.mp4', poster: 'assets/images/real-estate-agent-poster.jpg', title: 'Bilingual Real-Estate AI Agent', tag: 'Open Source', caption: 'Arabic (Egyptian dialect) + English + Arabizi · bookings by chat · NestJS + LangGraph.' }));
+    html.push(monitorHtml({ x: 20940, top: -438, camY: -600, theme: 'dark', kind: 'video', src: 'assets/videos/real-estate-agent.mp4', poster: 'assets/images/real-estate-agent-poster.jpg', title: 'Bilingual Real-Estate AI Agent', tag: 'Open Source', caption: 'Arabic + English + Arabizi · NestJS + LangGraph.', rigBot: spaceBoosterHtml(270) }));
 
     html.push(
-      '<div class="w-center" style="left:21580px;top:-215px;z-index:5" data-wx="21580" data-wy="-300">' +
-        '<div class="card card-dark story-card pop-target" id="langGraphCard">' +
-          '<p class="c-eyebrow">Deterministic Agent Pipeline</p>' +
-          '<h3>How One Chat Turn Works</h3>' +
+      '<div class="w-center rig-mounted" style="left:21660px;top:-470px;z-index:5" data-wx="21660" data-wy="-600">' +
+        '<div class="cv-card cv-card-dark cv-ai-eval pop-target" id="langGraphCard">' +
+          '<p class="c-eyebrow">LangGraph State Machine &amp; CI Evals</p>' +
+          '<h3>Deterministic Turn Architecture</h3>' +
           '<div class="ai-step-list">' +
-            '<div class="ai-step"><b>understand</b><span>Structured LLM call validated strictly with Zod</span></div>' +
+            '<div class="ai-step"><b>understand</b><span>Structured Zod LLM extraction for intent &amp; filters</span></div>' +
             '<div class="ai-step"><b>route</b><span>search · details · book · small talk · refuse</span></div>' +
-            '<div class="ai-step"><b>retrieve</b><span>SQL filters pick candidates, pgvector ranks top 5</span></div>' +
-            '<div class="ai-step"><b>answer</b><span>Streamed reply grounded strictly in retrieved data</span></div>' +
-            '<div class="ai-step"><b>code guards</b><span>Drops unretrieved citations &amp; resolves references</span></div>' +
+            '<div class="ai-step"><b>retrieve</b><span>Exact SQL filters + pgvector semantic top-5 rank</span></div>' +
+            '<div class="ai-step"><b>answer</b><span>Streamed bilingual reply grounded in retrieved rows</span></div>' +
+            '<div class="ai-step"><b>guards</b><span>Code-level citation check drops unretrieved listings</span></div>' +
           '</div>' +
+          '<div class="cv-eval-badges">' +
+            '<span class="cv-eval-badge">100% Eval Pass (22 cases)</span>' +
+            '<span class="cv-eval-badge">643 Vitest Tests</span>' +
+            '<span class="cv-eval-badge">3.5s Avg</span>' +
+          '</div>' +
+          '<div class="repo-links"><a class="repo-link" href="https://github.com/m-medhat-dev/real-estate-agent#evals" target="_blank" rel="noopener">Inspect CI Evals on GitHub &#8599;</a></div>' +
         '</div>' +
-      '</div>',
-      '<div class="w-center" style="left:22240px;top:-215px;z-index:5" data-wx="22240" data-wy="-300">' +
-        '<div class="card card-dark story-card pop-target">' +
-          '<p class="c-eyebrow">Measured, Not Guessed · 22 Real Eval Cases</p>' +
-          '<h3>CI Eval Regression Gate</h3>' +
-          '<table class="eval-table">' +
-            '<tbody>' +
-              '<tr><th>Intent &amp; Filter Accuracy</th><td>100%</td></tr>' +
-              '<tr><th>Retrieval Hit@5</th><td>100%</td></tr>' +
-              '<tr><th>Reference &amp; Groundedness</th><td>100%</td></tr>' +
-              '<tr><th>Refusal Correctness</th><td>100%</td></tr>' +
-              '<tr><th>Avg Latency · API Tests</th><td>3.5s · 643 Vitest</td></tr>' +
-            '</tbody>' +
-          '</table>' +
-          '<div class="repo-links"><a class="repo-link" href="https://github.com/m-medhat-dev/real-estate-agent#evals" target="_blank" rel="noopener">Inspect Evals on GitHub &#8599;</a></div>' +
-        '</div>' +
+        spaceBoosterHtml(350) +
       '</div>'
     );
 
-    /* ==================== ZONE 6: FINALE LANDING PAD (X: 23700, Y: -300) ==================== */
+    /* ==================== ZONE 6: FINALE LANDING PAD (X: 23700, Y: -600) ==================== */
     html.push(
-      '<div class="w-center" style="left:23700px;top:-212px;z-index:5" data-wx="23700" data-wy="-300">' +
+      '<div class="w-center finale-wrap" style="left:23700px;top:-348px;z-index:5" data-wx="23700" data-wy="-600">' +
         '<div class="card card-dark finale-card pop-target">' +
           '<div class="finale-top">' +
             '<div class="finale-avatar-wrap">' +
@@ -1462,12 +1872,12 @@
               '<i class="finale-dot" aria-hidden="true"></i>' +
             '</div>' +
             '<div>' +
-              '<p class="c-eyebrow" style="margin-bottom:4px">Journey Complete</p>' +
-              '<h2 style="font-size:24px;margin-bottom:2px">Mohamed Medhat Kamal</h2>' +
-              '<span style="font-size:13px;color:#94a3b8">Senior Software Engineer · Giza, Egypt (GMT+2)</span>' +
+              '<p class="c-eyebrow" style="margin-bottom:4px">Available Now</p>' +
+              '<h2 style="font-size:23px;margin-bottom:2px">Mohamed Medhat Kamal</h2>' +
+              '<span style="font-size:12.5px;color:#94a3b8">Senior Software Engineer · Giza, Egypt (GMT+2)</span>' +
             '</div>' +
           '</div>' +
-          '<p>Need a senior engineer who owns core backend architecture, delivers tested production AI systems, and ships reliably? Let\'s talk.</p>' +
+          '<p>Open to Senior Backend, Full-Stack, Applied AI, and Forward-Deployed Engineering roles (Full-Time or B2B Remote across EMEA &amp; US timezones).</p>' +
           '<div class="finale-cta-grid">' +
             '<a class="f-btn primary" href="mailto:m.medhat.developer@gmail.com">Email Me</a>' +
             '<a class="f-btn primary" href="https://calendly.com/m-medhat-developer/let-s-talk" target="_blank" rel="noopener">Book a 20-Min Call</a>' +
@@ -1476,7 +1886,8 @@
             '<a class="f-btn" href="https://www.linkedin.com/in/mohamed-medhat-4b646b165/" target="_blank" rel="noopener">LinkedIn</a>' +
             '<a class="f-btn" href="https://github.com/m-medhat-dev" target="_blank" rel="noopener">GitHub</a>' +
             '<a class="f-btn" href="assets/cv/cv-node.pdf" download="Mohamed Medhat CV.pdf">CV PDF</a>' +
-            '<button type="button" class="f-btn" id="replayJourneyBtn">Replay 2007</button>' +
+            '<a class="f-btn" href="classic.html">Classic</a>' +
+            '<button type="button" class="f-btn" id="replayJourneyBtn">Replay</button>' +
           '</div>' +
         '</div>' +
       '</div>'
@@ -1487,18 +1898,18 @@
 
   function buildForeLayer() {
     var html = [];
-    // Highway tapered safety reflector bollards sweeping across Zone 1 (1840..5850 -> pxFore 2098..6669)
+    // Low-profile foreground road edge reflector bollards along the very bottom highway shoulder (below yellow dashes & ending cleanly before NYC curb!)
     html.push(
-      '<svg class="w-node" style="left:1650px;top:666px;width:5100px;height:90px" viewBox="0 0 5100 90">' +
-        '<g opacity=".92">' +
-          [520, 1040, 1560, 2080, 2600, 3120, 3640, 4160, 4680, 4980].map(function (bx) {
+      '<svg class="w-node" style="left:1650px;top:768px;width:4600px;height:34px" viewBox="0 0 4600 34">' +
+        '<g opacity=".90">' +
+          [560, 1180, 1800, 2420, 3040, 3660, 4280].map(function (bx) {
             return '<g transform="translate(' + bx + ',0)">' +
-              '<rect x="-12" y="76" width="24" height="14" rx="3" fill="#090d16"/>' +
-              '<polygon points="-8,76 -5,18 5,18 8,76" fill="#0f172a"/>' +
-              '<polygon points="0,76 0,18 5,18 8,76" fill="#1e293b"/>' +
-              '<ellipse cx="0" cy="18" rx="5" ry="2.5" fill="#475569"/>' +
-              '<polygon points="-6,34 -5.5,27 5.5,27 6,34" fill="#f59e0b"/>' +
-              '<polygon points="-6.6,47 -6.2,40 6.2,40 6.6,47" fill="#38bdf8"/>' +
+              '<rect x="-10" y="25" width="20" height="8" rx="2.5" fill="#070a12"/>' +
+              '<polygon points="-6,25 -4,4 4,4 6,25" fill="#0f172a"/>' +
+              '<polygon points="0,25 0,4 4,4 6,25" fill="#1e293b"/>' +
+              '<ellipse cx="0" cy="4" rx="4" ry="1.6" fill="#475569"/>' +
+              '<polygon points="-4.6,12 -4.3,8 4.3,8 4.6,12" fill="#f59e0b"/>' +
+              '<polygon points="-5.1,19 -4.8,15 4.8,15 5.1,19" fill="#38bdf8"/>' +
             '</g>';
           }).join('') +
         '</g>' +
@@ -1507,165 +1918,12 @@
     return html.join('');
   }
 
-  /* ================= UPGRADED 6-STATE CHARACTER RIG ================= */
+  /* ================= 12x3 DUAL-DIRECTION ILLUSTRATED SPRITE SHEET RIG ================= */
   function buildHeroRig() {
     return '' +
-      '<svg viewBox="0 0 150 140">' +
-        '<g class="char-flip">' +
-          // 1. EDITORIAL ENGINEER RIG (Cairo Dawn, NYC, Underground Lamp, BDS Factory & Finale)
-          '<g class="hero-mode mode-person">' +
-            '<ellipse cx="75" cy="133" rx="22" ry="5" fill="rgba(15,23,42,.34)"/>' +
-            '<polygon class="hero-mode lamp-cone" points="86,32 168,2 168,72" fill="rgba(56,189,248,.18)"/>' +
-            // Articulated trousers & sneakers (clean flat shaded planes, zero cartoon outlines)
-            '<g class="leg-l"><rect x="63" y="92" width="10" height="33" rx="4.5" fill="#1e293b"/><path d="M60 123 H76 Q78 123 78 126 V130 H59 V125 Q59 123 60 123 Z" fill="#0284c7"/><rect x="59" y="128" width="19" height="3" rx="1.5" fill="#f8fafc"/></g>' +
-            '<g class="leg-r"><rect x="78" y="92" width="10" height="33" rx="4.5" fill="#0f172a"/><path d="M76 123 H92 Q94 123 94 126 V130 H75 V125 Q75 123 76 123 Z" fill="#0369a1"/><rect x="75" y="128" width="19" height="3" rx="1.5" fill="#e2e8f0"/></g>' +
-            // Left sleeve subtly behind torso
-            '<rect x="51" y="59" width="8" height="24" rx="4" fill="#0369a1"/>' +
-            // Tailored engineer jacket + shaded side + clean white tee V-neck + chest pocket
-            '<rect x="56" y="54" width="38" height="42" rx="11" fill="#0284c7"/>' +
-            '<path d="M56 65 Q56 54 66 54 H70 V96 H66 Q56 96 56 85 Z" fill="#0369a1"/>' +
-            '<path d="M68 54 L75 72 L82 54 Z" fill="#f8fafc"/>' +
-            '<rect x="81" y="67" width="8" height="7" rx="1.5" fill="#0369a1" opacity=".65"/>' +
-            // Neck with subtle cast chin shadow
-            '<rect x="71" y="47" width="8" height="9" rx="3" fill="#d99f72"/>' +
-            // Expressive Head: warm skin, sculpted hair + subtle top highlight, minimal pill eyes, eyebrows, smile & beard contour
-            '<circle cx="75" cy="34" r="15.5" fill="#ebb88b"/>' +
-            '<path d="M59.5 32 C59 14 91 13 91 30 C86 23 78 21 70 23 C64 25 61 28 59.5 32 Z" fill="#131b2e"/>' +
-            '<path d="M65 20 Q76 15 86 21 Q77 20 65 20 Z" fill="#283757"/>' +
-            '<path d="M59.5 31 L59.5 38 C60 46 66.5 50.5 75.5 50.5 C84.5 50.5 90.5 46 91 38 L91 31 L89.5 38 C84.5 44.5 67.5 44.5 62.5 38 Z" fill="#1e293b" opacity=".92"/>' +
-            '<path d="M74 41 Q79 43.5 83.5 40.5" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round" fill="none"/>' +
-            '<rect x="71.5" y="28.5" width="4" height="1.4" rx=".7" fill="#131b2e"/><rect x="80.5" y="28.5" width="4" height="1.4" rx=".7" fill="#131b2e"/>' +
-            '<g class="eye-blink"><ellipse cx="73.5" cy="33" rx="1.7" ry="2.2" fill="#131b2e"/><ellipse cx="82.5" cy="33" rx="1.7" ry="2.2" fill="#131b2e"/></g>' +
-            // Articulated front arm + sleek glowing laptop/tablet (hidden when waving in Finale)
-            '<g class="arm-swing idle-arm"><rect x="90" y="59" width="8.5" height="23" rx="4.2" fill="#0284c7"/><rect x="93" y="69" width="14" height="18" rx="3" fill="#0f172a"/><rect x="95.5" y="71.5" width="9" height="13" rx="1.5" fill="#1e293b"/><line x1="97" y1="75" x2="103" y2="75" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round"/><line x1="97" y1="79" x2="101.5" y2="79" stroke="#38bdf8" stroke-width="1.4" stroke-linecap="round"/></g>' +
-            // Clean tapered waving arm in Finale
-            '<g class="hero-mode wave-arm"><g class="wave-anim"><path d="M 89 60 Q 109 42 117 24" stroke="#0284c7" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="118" cy="22" r="4.5" fill="#ebb88b"/></g></g>' +
-            // Factory Matte-Amber Safety Hard Hat + orange safety collar
-            '<g class="hero-mode factory-helmet">' +
-              '<rect x="57" y="56" width="36" height="4.5" rx="2" fill="#f59e0b"/>' +
-              '<path d="M57 28 C57 12 93 12 93 28 Z" fill="#f59e0b"/>' +
-              '<path d="M62 24 C66 15 80 15 84 21 Z" fill="#fcd34d" opacity=".65"/>' +
-              '<rect x="52" y="26" width="46" height="4.5" rx="2.2" fill="#d97706"/>' +
-            '</g>' +
-          '</g>' +
-
-          // 2. EDITORIAL AERODYNAMIC CONVERTIBLE ROADSTER (Zone 1 Highway)
-          '<g class="hero-mode mode-car">' +
-            '<ellipse cx="75" cy="131" rx="60" ry="6.5" fill="rgba(15,23,42,.36)"/>' +
-            '<circle cx="10" cy="108" r="6" fill="#cbd5e1" class="exhaust-puff"/>' +
-            // Subtle warm LED headlight beam cone
-            '<polygon points="134,97 166,90 166,108" fill="rgba(253,230,138,.28)"/>' +
-            // Redesigned driver torso & head inside open cabin
-            '<rect x="64" y="71" width="16" height="14" rx="4" fill="#0369a1"/>' +
-            '<circle cx="71" cy="66.5" r="9.5" fill="#ebb88b"/>' +
-            '<path d="M61.5 65 C61.5 52 81 52 80.5 63.5 C76 59 66 59 61.5 65 Z" fill="#131b2e"/>' +
-            '<ellipse cx="75.5" cy="66" rx="1.4" ry="1.8" fill="#131b2e"/>' +
-            // Angled tinted glass windshield
-            '<path d="M54 81 L74 60 L96 81 Z" fill="rgba(186,230,253,.88)"/>' +
-            '<line x1="74" y1="60" x2="96" y2="81" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>' +
-            // Sleek coupe body + upper sky highlight + shaded lower skirt + tail/head lights
-            '<path d="M16 101 Q22 79 48 79 H104 L134 94 Q137 97 136 105 V114 H16 Z" fill="#0284c7"/>' +
-            '<path d="M26 83 H102 L126 94 H22 Z" fill="#38bdf8" opacity=".42"/>' +
-            '<path d="M16 106 H136 V114 H16 Z" fill="#0369a1"/>' +
-            '<rect x="16" y="92" width="6" height="9" rx="2" fill="#fb7185"/>' +
-            '<rect x="125" y="95" width="11" height="6" rx="2.5" fill="#fef08a"/>' +
-            '<g transform="translate(108,116)"><g class="wheel-front"><circle r="14.5" fill="#0f172a"/><circle r="8.5" fill="#cbd5e1"/><circle r="4.5" fill="#38bdf8"/><line x1="-8" y1="0" x2="8" y2="0" stroke="#334155" stroke-width="2"/><line x1="0" y1="-8" x2="0" y2="8" stroke="#334155" stroke-width="2"/></g></g>' +
-            '<g transform="translate(40,116)"><g class="wheel-rear"><circle r="14.5" fill="#0f172a"/><circle r="8.5" fill="#cbd5e1"/><circle r="4.5" fill="#38bdf8"/><line x1="-8" y1="0" x2="8" y2="0" stroke="#334155" stroke-width="2"/><line x1="0" y1="-8" x2="0" y2="8" stroke="#334155" stroke-width="2"/></g></g>' +
-          '</g>' +
-
-          // 3. REINFORCED GLASS ELEVATOR CABIN (Zone 2B Drop, editorial stroke-free flat-vector)
-          '<g class="hero-mode mode-elevator">' +
-            // Overhead suspension beam & brass cable clamp
-            '<rect x="52" y="8" width="46" height="9" rx="4" fill="#f59e0b"/>' +
-            '<rect x="68" y="0" width="14" height="10" rx="2" fill="#94a3b8"/>' +
-            // Cabin enclosure & frosted sky-tint panoramic glass
-            '<rect x="33" y="15" width="84" height="116" rx="14" fill="#0f172a"/>' +
-            '<rect x="37" y="19" width="76" height="108" rx="11" fill="#1e293b"/>' +
-            '<rect x="42" y="24" width="66" height="92" rx="8" fill="#0c1b36"/>' +
-            '<rect x="42" y="24" width="66" height="92" rx="8" fill="#38bdf8" fill-opacity=".14"/>' +
-            // Interior handrail & floor plate
-            '<rect x="44" y="86" width="62" height="3.5" rx="1.7" fill="#64748b"/>' +
-            '<rect x="37" y="114" width="76" height="13" rx="4" fill="#334155"/>' +
-            '<rect x="44" y="117" width="62" height="3" rx="1.5" fill="#38bdf8" opacity=".7"/>' +
-            // Character inside elevator cabin
-            '<rect x="59" y="96" width="12" height="18" rx="3" fill="#0f172a"/>' +
-            '<rect x="77" y="96" width="12" height="18" rx="3" fill="#1e293b"/>' +
-            '<rect x="55" y="70" width="40" height="32" rx="10" fill="#0284c7"/>' +
-            '<rect x="75" y="70" width="20" height="32" rx="6" fill="#0369a1"/>' +
-            '<path d="M68 70 L75 84 L82 70 Z" fill="#f8fafc"/>' +
-            '<circle cx="75" cy="53" r="13.5" fill="#f1c27d"/>' +
-            '<path d="M61.5 56 C62 66 88 66 88.5 56 C88.5 61 81 64.5 75 64.5 C69 64.5 61.5 61 61.5 56 Z" fill="#0f172a"/>' +
-            '<path d="M60 52 C60 35 90 35 90 50 C84 44 66 44 60 52 Z" fill="#0f172a"/>' +
-            '<g class="eye-blink"><circle cx="70" cy="52" r="2.1" fill="#0f172a"/><circle cx="80" cy="52" r="2.1" fill="#0f172a"/></g>' +
-            '<path d="M71 58 Q75 61 79 58" stroke="#f8fafc" stroke-width="1.4" stroke-linecap="round" fill="none"/>' +
-            // Subtle diagonal glass specular reflection streak across front pane
-            '<polygon points="48,26 64,26 42,74 42,50" fill="#bae6fd" opacity=".18"/>' +
-            '<rect x="42" y="24" width="66" height="92" rx="8" fill="none" stroke="#38bdf8" stroke-opacity=".55" stroke-width="2"/>' +
-          '</g>' +
-
-          // 4. DUAL-THRUSTER JETPACK FLIGHT (Zone 3A, 3B, 4A, editorial stroke-free flat-vector)
-          '<g class="hero-mode mode-jetpack">' +
-            // Dual-nozzle carbon jetpack + harness + twin exhaust flames
-            '<rect x="37" y="51" width="24" height="40" rx="8" fill="#1e293b"/>' +
-            '<rect x="41" y="54" width="16" height="18" rx="4" fill="#334155"/>' +
-            '<rect x="39" y="88" width="9" height="6" rx="2" fill="#64748b"/>' +
-            '<rect x="50" y="88" width="9" height="6" rx="2" fill="#64748b"/>' +
-            '<g transform="translate(43.5,94)"><polygon class="jet-flame" points="-5.5,0 0,32 5.5,0" fill="#f59e0b"/><polygon class="jet-flame" points="-3,0 0,19 3,0" fill="#fef08a"/></g>' +
-            '<g transform="translate(54.5,94)"><polygon class="jet-flame" points="-5.5,0 0,28 5.5,0" fill="#f59e0b"/><polygon class="jet-flame" points="-3,0 0,17 3,0" fill="#fef08a"/></g>' +
-            // Flight trousers & boots
-            '<rect x="61" y="90" width="11" height="27" rx="4" fill="#1e293b"/>' +
-            '<rect x="76" y="88" width="11" height="23" rx="4" fill="#0f172a"/>' +
-            '<rect x="59" y="112" width="16" height="7" rx="3.5" fill="#334155"/>' +
-            '<rect x="74" y="106" width="16" height="7" rx="3.5" fill="#475569"/>' +
-            // Flight jacket + chest harness straps
-            '<rect x="56" y="50" width="38" height="44" rx="13" fill="#0284c7"/>' +
-            '<rect x="76" y="50" width="18" height="44" rx="9" fill="#0369a1"/>' +
-            '<rect x="62" y="50" width="5" height="43" rx="2" fill="#334155"/>' +
-            '<rect x="82" y="50" width="5" height="43" rx="2" fill="#1e293b"/>' +
-            '<rect x="58" y="69" width="34" height="5" rx="2" fill="#f59e0b"/>' +
-            // Sculpted head + beard + sleek aero cyan flight visor
-            '<circle cx="76" cy="33" r="15" fill="#f1c27d"/>' +
-            '<path d="M62 36 C62.5 46 89.5 46 90 36 C89.5 41 82 44.5 76 44.5 C70 44.5 62.5 41 62 36 Z" fill="#0f172a"/>' +
-            '<path d="M60 31 C60 12 92 12 92 29 C85 22 66 22 60 31 Z" fill="#0f172a"/>' +
-            '<rect x="68" y="25" width="24" height="9.5" rx="4.5" fill="#0c4a6e"/>' +
-            '<rect x="70" y="26.5" width="20" height="6.5" rx="3.2" fill="#38bdf8"/>' +
-            '<line x1="73" y1="28.5" x2="82" y2="28.5" stroke="#bae6fd" stroke-width="1.6" stroke-linecap="round"/>' +
-          '</g>' +
-
-          // 5. AI COSMOS ORBITING AGENT SATELLITES & EVA SUIT (Zone 5, editorial stroke-free flat-vector)
-          '<g class="hero-mode mode-space">' +
-            // Dotted orbital telemetry track + 3 AI Agent Satellites
-            '<ellipse cx="75" cy="64" rx="58" ry="44" fill="none" stroke="#38bdf8" stroke-opacity=".24" stroke-width="1.5" stroke-dasharray="5 5"/>' +
-            '<g class="space-orbit">' +
-              '<circle cx="75" cy="10" r="10" fill="#38bdf8" opacity=".18"/><circle cx="75" cy="10" r="5.2" fill="#38bdf8"/><circle cx="75" cy="10" r="2" fill="#f8fafc"/>' +
-              '<circle cx="23" cy="86" r="10" fill="#f59e0b" opacity=".18"/><circle cx="23" cy="86" r="5.2" fill="#f59e0b"/><circle cx="23" cy="86" r="2" fill="#fef3c7"/>' +
-              '<circle cx="127" cy="86" r="10" fill="#34d399" opacity=".18"/><circle cx="127" cy="86" r="5.2" fill="#34d399"/><circle cx="127" cy="86" r="2" fill="#ecfdf5"/>' +
-            '</g>' +
-            // EVA Space Suit legs & boots
-            '<rect x="61" y="92" width="11" height="26" rx="4.5" fill="#cbd5e1"/>' +
-            '<rect x="78" y="92" width="11" height="26" rx="4.5" fill="#94a3b8"/>' +
-            '<rect x="59" y="113" width="15" height="7" rx="3.5" fill="#38bdf8"/>' +
-            '<rect x="76" y="113" width="15" height="7" rx="3.5" fill="#0284c7"/>' +
-            // Two-tone EVA Space Suit torso + life-support chest HUD
-            '<rect x="54" y="51" width="42" height="45" rx="15" fill="#f8fafc"/>' +
-            '<rect x="75" y="51" width="21" height="45" rx="10" fill="#cbd5e1"/>' +
-            '<rect x="63" y="61" width="24" height="16" rx="4" fill="#0f172a"/>' +
-            '<rect x="66" y="64" width="12" height="4" rx="2" fill="#38bdf8"/>' +
-            '<circle cx="82" cy="69" r="2.2" fill="#34d399"/>' +
-            '<rect x="58" y="84" width="34" height="4" rx="2" fill="#38bdf8" opacity=".65"/>' +
-            // Dome helmet + glowing visor + Mohamed inside
-            '<circle cx="75" cy="34" r="21" fill="#0f172a"/>' +
-            '<circle cx="75" cy="34" r="19" fill="#38bdf8" fill-opacity=".16"/>' +
-            '<circle cx="75" cy="35" r="12.5" fill="#f1c27d"/>' +
-            '<path d="M62.5 38 C63 46 87 46 87.5 38 C87 42 81 45 75 45 C69 45 63 42 62.5 38 Z" fill="#0f172a"/>' +
-            '<path d="M62.5 33 C62.5 21 87.5 21 87.5 32 C82 27 68 27 62.5 33 Z" fill="#0f172a"/>' +
-            '<rect x="65" y="29" width="20" height="8.5" rx="4" fill="#0f172a" opacity=".92"/>' +
-            '<circle cx="71.5" cy="33.2" r="1.8" fill="#38bdf8"/><circle cx="79.5" cy="33.2" r="1.8" fill="#38bdf8"/>' +
-            '<path d="M61 23 A18 18 0 0 1 82 17" fill="none" stroke="#bae6fd" stroke-width="2.2" stroke-linecap="round" opacity=".65"/>' +
-            '<circle cx="75" cy="34" r="20" fill="none" stroke="#38bdf8" stroke-width="2"/>' +
-          '</g>' +
-        '</g>' +
-      '</svg>';
+      // Dual preloaded right/left 12x3 sprite layers (instant zero-flicker direction swap)
+      '<div class="hero-sprite sprite-right"></div>' +
+      '<div class="hero-sprite sprite-left"></div>';
   }
 
   function buildExecutiveModal() {

@@ -20,17 +20,33 @@
   var parallaxFore = document.getElementById('parallaxFore');
   var heroEl = document.getElementById('hero');
   var factoryDrone = document.getElementById('factoryDrone');
+  var parkedScooterEl = document.getElementById('parkedScooter');
+  var glassElevBackEl = document.getElementById('glassElevBack');
+  var glassElevFrontEl = document.getElementById('glassElevFront');
+  var spaceRocketEl = document.getElementById('spaceRocket');
+  var rocketLegsEl = document.getElementById('rocketLegs');
+  var rocketCrewEl = document.getElementById('rocketCrew');
+  var rocketFlameEl = document.getElementById('rocketFlame');
+  var rocketSepPuffEl = document.getElementById('rocketSepPuff');
+  var andonRedOnEl = document.getElementById('andonRedOn');
+  var andonGreenOnEl = document.getElementById('andonGreenOn');
+  var andonBoxLedEl = document.getElementById('andonBoxLed');
+  var finalePlanetEl = document.getElementById('finalePlanet');
+  var farNycEl = document.getElementById('farNyc');
+  var farGulfEl = document.getElementById('farGulf');
+  var farCosmosEl = document.getElementById('farCosmos');
+  var midGulfCloudsEl = document.getElementById('midGulfClouds');
+  var vaultBedrockEl = document.getElementById('vaultBedrock');
 
   var eraYearEl = document.getElementById('eraYear');
   var eraTitleEl = document.getElementById('eraTitle');
+  var illusCoordsEl = document.getElementById('illusCoords');
   var mmMobEraEl = document.getElementById('mmMobEra');
   var mmPctEl = document.getElementById('mmPct');
   var mmPathActive = document.getElementById('mmPathActive');
   var mmPlayer = document.getElementById('mmPlayer');
   var mmNodes = Array.prototype.slice.call(document.querySelectorAll('.mm-node'));
 
-  var wheelFront = heroEl ? heroEl.querySelector('.wheel-front') : null;
-  var wheelRear = heroEl ? heroEl.querySelector('.wheel-rear') : null;
   var impactCells = Array.prototype.slice.call(document.querySelectorAll('.impact-num[data-count]'));
   var aiSteps = Array.prototype.slice.call(document.querySelectorAll('#langGraphCard .ai-step'));
   var popEls = Array.prototype.slice.call(document.querySelectorAll('[data-wx]'));
@@ -68,12 +84,16 @@
     var CORNER_R = 85;
     if (segIdx > 0 && d - seg.startDist < CORNER_R) {
       var prev = SEGMENTS[segIdx - 1];
-      var u = (d - seg.startDist) / CORNER_R;
-      var blend = 0.5 * smoothstep(u);
-      var pxBack = seg.a.x - (prev.b.x - prev.a.x) / (prev.len || 1) * CORNER_R * (1 - u);
-      var pyBack = seg.a.y - (prev.b.y - prev.a.y) / (prev.len || 1) * CORNER_R * (1 - u);
-      x = lerp(pxBack, x, 0.5 + blend);
-      y = lerp(pyBack, y, 0.5 + blend);
+      var isAir = function (m) { return m === 'jetpack' || m === 'jetpack-up' || m === 'jetpack-down' || m === 'space'; };
+      // Only arc smooth flight curves when airborne on BOTH sides; keep ground landings & elevator shafts crisp so hero never floats in walk pose
+      if (isAir(prev.a.mode) && isAir(seg.a.mode)) {
+        var u = (d - seg.startDist) / CORNER_R;
+        var blend = 0.5 * smoothstep(u);
+        var pxBack = seg.a.x - (prev.b.x - prev.a.x) / (prev.len || 1) * CORNER_R * (1 - u);
+        var pyBack = seg.a.y - (prev.b.y - prev.a.y) / (prev.len || 1) * CORNER_R * (1 - u);
+        x = lerp(pxBack, x, 0.5 + blend);
+        y = lerp(pyBack, y, 0.5 + blend);
+      }
     }
 
     var isVertical = Math.abs(seg.b.y - seg.a.y) > 100;
@@ -83,7 +103,7 @@
       shaftShift = 128 * smoothstep(plateau);
     }
 
-    var finaleReached = p >= 0.965;
+    var finaleReached = p >= 0.992;
     return {
       x: x,
       y: y,
@@ -99,26 +119,27 @@
   var SKY_STOPS = [
     { p: 0.00, top: [22, 54, 99],   mid: [72, 134, 188], bot: [248, 198, 138], stars: 0.0, clouds: 0.88, sun: 0.90, aurora: 0.0 },
     { p: 0.12, top: [19, 98, 168],  mid: [91, 177, 228], bot: [232, 241, 248], stars: 0.0, clouds: 0.92, sun: 0.95, aurora: 0.0 },
-    { p: 0.23, top: [19, 20, 56],   mid: [74, 37, 108],  bot: [236, 114, 126], stars: 0.40, clouds: 0.22, sun: 0.25, aurora: 0.0 },
+    { p: 0.165, top: [26, 48, 98],  mid: [88, 72, 134],  bot: [232, 152, 146], stars: 0.12, clouds: 0.50, sun: 0.18, aurora: 0.0 },
+    { p: 0.195, top: [19, 20, 56],  mid: [74, 37, 108],  bot: [236, 114, 126], stars: 0.45, clouds: 0.22, sun: 0.00, aurora: 0.0 },
     { p: 0.32, top: [5, 8, 20],     mid: [11, 18, 36],   bot: [17, 24, 39],    stars: 0.0, clouds: 0.00, sun: 0.00, aurora: 0.0 },
     { p: 0.45, top: [8, 92, 152],   mid: [56, 168, 232], bot: [224, 242, 254], stars: 0.0, clouds: 0.90, sun: 0.95, aurora: 0.0 },
-    { p: 0.66, top: [7, 11, 20],    mid: [15, 23, 42],   bot: [30, 41, 59],    stars: 0.15, clouds: 0.00, sun: 0.00, aurora: 0.0 },
-    { p: 0.85, top: [3, 5, 16],     mid: [12, 18, 44],   bot: [30, 27, 75],    stars: 1.0, clouds: 0.00, sun: 0.00, aurora: 0.8 },
-    { p: 1.00, top: [6, 14, 34],    mid: [16, 39, 74],   bot: [42, 67, 101],   stars: 0.85, clouds: 0.00, sun: 0.00, aurora: 0.7 }
+    { p: 0.55, top: [14, 96, 162],  mid: [68, 158, 220], bot: [232, 234, 242], stars: 0.0, clouds: 0.78, sun: 0.76, aurora: 0.0 },
+    { p: 0.615, top: [11, 22, 48],  mid: [22, 38, 72],   bot: [44, 62, 96],    stars: 0.14, clouds: 0.00, sun: 0.00, aurora: 0.0 },
+    { p: 0.66, top: [7, 11, 20],    mid: [15, 23, 42],   bot: [30, 41, 59],    stars: 0.18, clouds: 0.00, sun: 0.00, aurora: 0.0 },
+    { p: 0.85, top: [3, 5, 16],     mid: [12, 18, 44],   bot: [30, 27, 75],    stars: 0.0, clouds: 0.00, sun: 0.00, aurora: 0.8 },
+    { p: 1.00, top: [6, 14, 34],    mid: [16, 39, 74],   bot: [42, 67, 101],   stars: 0.0, clouds: 0.00, sun: 0.00, aurora: 0.7 }
   ];
 
   var STARS = [];
   for (var si = 0; si < 95; si++) {
-    STARS.push({ rx: ((si * 137.5) % 100) / 100, ry: ((si * 73.1) % 72) / 100, r: 0.8 + (si % 3) * 0.65, tw: si * 0.9 });
+    STARS.push({ rx: ((si * 0.61803398875 + 0.13) % 1), ry: ((si * 0.38196601125 + 0.07) % 0.72), r: 0.8 + (si % 3) * 0.55, tw: si * 0.9 });
   }
   var CLOUDS = [
-    { x: 0.06, y: 0.17, w: 158, h: 30 },
-    { x: 0.24, y: 0.26, w: 122, h: 25 },
-    { x: 0.42, y: 0.16, w: 176, h: 32 },
-    { x: 0.60, y: 0.24, w: 136, h: 26 },
-    { x: 0.76, y: 0.18, w: 164, h: 30 },
-    { x: 0.92, y: 0.29, w: 128, h: 24 },
-    { x: 1.08, y: 0.21, w: 148, h: 28 }
+    { x: 0.04, y: 0.14, w: 146, h: 27 },
+    { x: 0.34, y: 0.12, w: 158, h: 29 },
+    { x: 0.62, y: 0.15, w: 134, h: 25 },
+    { x: 0.88, y: 0.11, w: 152, h: 28 },
+    { x: 1.12, y: 0.15, w: 138, h: 26 }
   ];
 
   function interpSky(p) {
@@ -172,9 +193,14 @@
     ctx.restore();
   }
 
-  function drawSky(w, h, p, time) {
+  var cloudWind = 0;
+  var cloudWindBlend = 1;
+  var cloudIdleMs = 1000;
+
+  function drawSky(w, h, p, time, camX, camY) {
     if (!skyCtx) return;
     var s = interpSky(p);
+    var skyLiftY = Math.max(0, camY || 0) * 0.55 * worldScale;
     var grad = skyCtx.createLinearGradient(0, 0, 0, h);
     grad.addColorStop(0, s.top);
     grad.addColorStop(0.45, s.mid);
@@ -203,7 +229,7 @@
 
     if (s.sun > 0.02) {
       var sunX = (isMobile ? w * 0.28 : w * 0.24) - p * w * 0.10;
-      var sunY = h * 0.26;
+      var sunY = h * 0.26 - skyLiftY;
       var sunGlow = skyCtx.createRadialGradient(sunX, sunY, 18, sunX, sunY, 185);
       sunGlow.addColorStop(0, 'rgba(253, 186, 116, ' + (0.42 * s.sun).toFixed(3) + ')');
       sunGlow.addColorStop(0.48, 'rgba(251, 146, 60, ' + (0.14 * s.sun).toFixed(3) + ')');
@@ -242,12 +268,14 @@
     }
 
     if (s.clouds > 0.02) {
-      var cloudCount = isMobile ? 4 : CLOUDS.length;
+      var cloudCount = isMobile ? 3 : CLOUDS.length;
       var warmTint = p < 0.18 ? s.sun : 0;
+      var cloudShift = ((camX || 0) * 0.12 * worldScale) / Math.max(1, w) - cloudWind;
       for (var c = 0; c < cloudCount; c++) {
         var cl = CLOUDS[c];
-        var cx = (((cl.x - p * 0.35 + time * 0.000014 * (1 + (c % 2) * 0.6)) % 1.26) + 1.26) % 1.26 - 0.13;
-        drawEditorialCloud(skyCtx, cx * w, cl.y * h, cl.w, cl.h, s.clouds, warmTint);
+        // Leftward parallax + matching gentle breeze (yields smoothly during reverse scroll so clouds never yank back on stop)
+        var cx = (((cl.x - cloudShift) % 1.26) + 1.26) % 1.26 - 0.13;
+        drawEditorialCloud(skyCtx, cx * w, cl.y * h - skyLiftY, cl.w, cl.h, s.clouds, warmTint);
       }
     }
   }
@@ -291,6 +319,7 @@
   });
 
   function updateVideos(camX, camY, halfLogW) {
+    if (document.body.classList.contains('illustrations-only')) return;
     if (isMobile) {
       // On phones, keep crisp posters in the 2D world and open video fullscreen on tap
       for (var m = 0; m < allVideos.length; m++) {
@@ -335,8 +364,16 @@
 
   var targetProgress = 0;
   var currentProgress = 0;
+  var prevProgress = 0;
+  var facingLeft = false;
   var prevX = 0;
-  var wheelDeg = 0;
+  var prevHeroX = null;
+  var walkPhase = 0;
+  var scooterDist = 0;
+  var lastAnimTime = 0;
+  var lastSpriteKey = '';
+  var lastMoveTime = 0;
+  var forcedCell = null;
   var countersDone = false;
   var lastMode = '';
   var lastEra = '';
@@ -351,11 +388,12 @@
       skyCanvas.height = Math.round(viewH * dpr);
       if (skyCtx) skyCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
+    var stageH = 808;
     worldScale = isMobile
-      ? Math.min(viewH / 900, viewW / 468)
-      : Math.min(viewH / 900, viewW / 1200);
+      ? Math.min(viewH / stageH, viewW / 468)
+      : Math.min(viewH / stageH, viewW / 1200);
     halfLogW = viewW / (2 * worldScale);
-    var yOrigin = (viewH - 900 * worldScale) / 2;
+    var yOrigin = (viewH - stageH * worldScale) / 2;
     if (worldStage) {
       worldStage.style.transform = 'translate3d(0,' + yOrigin.toFixed(2) + 'px,0) scale(' + worldScale.toFixed(5) + ')';
     }
@@ -430,7 +468,34 @@
     var camX = pt.x + (isMobile ? pt.shaftShift : 0);
     var camY = pt.y;
 
-    drawSky(viewW, viewH, currentProgress, time);
+    // Hero starts centered on Cairo Corniche (x=0) and lands cleanly on the left Moon at the Finale
+    var planetX = isMobile ? 23700 : 23205;
+    var planetTopY = isMobile ? 90 : -72;
+    var landApproach = 0;
+    if (!isMobile && pt.x > 22440) {
+      landApproach = smoothstep(clamp((pt.x - 22440) / 765, 0, 1));
+      heroX = pt.x >= planetX ? planetX : pt.x;
+    } else if (isMobile && pt.x > 23100) {
+      landApproach = smoothstep(clamp((pt.x - 23100) / 580, 0, 1));
+    }
+
+    var frameDt = lastAnimTime ? clamp(time - lastAnimTime, 0, 50) : 16;
+    var camDxPreview = camX - prevX;
+    if (camDxPreview < -0.25) {
+      cloudIdleMs = 0;
+      cloudWindBlend = Math.max(0, cloudWindBlend - frameDt * 0.006);
+    } else if (camDxPreview > 0.25) {
+      cloudIdleMs = 600;
+      cloudWindBlend = Math.min(1, cloudWindBlend + frameDt * 0.002);
+    } else {
+      cloudIdleMs += frameDt;
+      if (cloudIdleMs > 500) {
+        cloudWindBlend = Math.min(1, cloudWindBlend + frameDt * 0.00085);
+      }
+    }
+    cloudWind -= 0.0000055 * smoothstep(cloudWindBlend) * frameDt;
+
+    drawSky(viewW, viewH, currentProgress, time, camX, camY);
 
     if (worldBackdrops) worldBackdrops.style.transform = 'translate3d(' + (halfLogW - camX).toFixed(2) + 'px,' + (-camY).toFixed(2) + 'px,0)';
     if (worldLayer)     worldLayer.style.transform     = 'translate3d(' + (halfLogW - camX).toFixed(2) + 'px,' + (-camY).toFixed(2) + 'px,0)';
@@ -438,31 +503,240 @@
     if (parallaxFore)  parallaxFore.style.transform  = 'translate3d(' + (halfLogW - camX * 1.14).toFixed(2) + 'px,' + (-camY).toFixed(2) + 'px,0)';
     if (parallaxFar)   parallaxFar.style.transform   = 'translate3d(' + (halfLogW - camX * 0.28).toFixed(2) + 'px,' + (-camY * 0.55).toFixed(2) + 'px,0)';
 
-    // Smart character position at Prologue (desktop center gap left of Cairo Tower) & Finale (desktop left launchpad, mobile centered)
-    if (!isMobile && pt.x < 750) {
-      var introT = clamp(pt.x / 750, 0, 1);
-      heroX = lerp(248, pt.x, smoothstep(introT));
-    } else if (!isMobile && pt.x > 22600) {
-      var finT = clamp((pt.x - 22600) / 1100, 0, 1);
-      heroX = lerp(pt.x, 23240, smoothstep(finT));
+    // Widescreen-safe backdrop crossfades executed inside enclosed underground & factory rooms so neighboring worlds never bleed across monitors
+    if (farNycEl) {
+      farNycEl.style.opacity = (1 - smoothstep(clamp((camX - 7800) / 800, 0, 1))).toFixed(3);
+    }
+    if (farGulfEl) {
+      var gulfIn = smoothstep(clamp((camX - 8800) / 800, 0, 1));
+      var gulfNightDim = 1 - 0.62 * smoothstep(clamp((camX - 14300) / 1000, 0, 1));
+      var gulfOut = 1 - smoothstep(clamp((camX - 16600) / 1000, 0, 1));
+      farGulfEl.style.opacity = (gulfIn * gulfNightDim * gulfOut).toFixed(3);
+    }
+    if (midGulfCloudsEl) {
+      var gcIn = smoothstep(clamp((camX - 8800) / 800, 0, 1));
+      var gcOut = 1 - smoothstep(clamp((camX - 14100) / 1050, 0, 1));
+      midGulfCloudsEl.style.opacity = (gcIn * gcOut).toFixed(3);
+    }
+    if (vaultBedrockEl) {
+      var vbOut = camX > 10000 ? (1 - smoothstep(clamp((-90 - camY) / 55, 0, 1))) : 1;
+      vaultBedrockEl.style.opacity = vbOut.toFixed(3);
+    }
+    if (farCosmosEl) {
+      farCosmosEl.style.opacity = smoothstep(clamp((camX - 16800) / 1000, 0, 1)).toFixed(3);
     }
 
-    var floatY = (pt.mode === 'jetpack' || pt.mode === 'space') ? (-14 + Math.sin(time * 0.0036) * 7) : 0;
-    var heroY = camY + 720 + floatY;
+    if (!isMobile && pt.x >= planetX - 5) {
+      pt.mode = 'finale';
+      pt.era = PATH[PATH.length - 1].era;
+      pt.title = PATH[PATH.length - 1].title;
+    }
+    if (finalePlanetEl) {
+      finalePlanetEl.style.transform = 'translate3d(' + planetX + 'px,' + planetTopY + 'px,0)';
+    }
+
+    var floatY = (pt.mode === 'jetpack')
+      ? (-14 + Math.sin(time * 0.0036) * 7)
+      : (pt.mode === 'space'
+        ? (-12 + Math.sin(time * 0.0024) * 5) * (1 - landApproach)
+        : (pt.mode === 'jetpack-up' ? Math.sin(time * 0.025) * 1.5 : 0));
+    var heroY = lerp(camY + 720, planetTopY, landApproach) + floatY;
     var dx = camX - prevX;
     prevX = camX;
+    var hdx = prevHeroX === null ? 0 : (heroX - prevHeroX);
+    prevHeroX = heroX;
+    var dt = lastAnimTime ? clamp(time - lastAnimTime, 0, 50) : 16;
+    lastAnimTime = time;
+
+    // Persistent Parked Electric Scooter (waits facing right at x=1850 before Highway, hidden while riding segIdx===1, parks facing LEFT at x=5050 waiting for return!)
+    if (parkedScooterEl) {
+      if (pt.segIdx === 1) {
+        parkedScooterEl.style.opacity = '0';
+      } else {
+        var atNycDock = pt.segIdx > 1;
+        var scootDockX = atNycDock ? 5050 : 1850;
+        parkedScooterEl.classList.toggle('face-left', atNycDock);
+        parkedScooterEl.style.transform = 'translate3d(' + scootDockX + 'px,720px,0)';
+        parkedScooterEl.style.opacity = '1';
+      }
+    }
+
+    // Persistent Glass Elevator Cabin (waits at top Y=720 until hero boards, rides down to Y=1870, stays parked at bottom until hero returns!)
+    if (glassElevBackEl && glassElevFrontEl) {
+      var elevY = pt.segIdx < 3 ? 720 : (pt.segIdx === 3 ? heroY : 1870);
+      var elevTf = 'translate3d(7200px,' + elevY.toFixed(1) + 'px,0)';
+      glassElevBackEl.style.transform = elevTf;
+      glassElevFrontEl.style.transform = elevTf;
+      glassElevFrontEl.style.opacity = (pt.segIdx === 3) ? '1' : '0.45';
+    }
+
+    // SpaceX-style Rocket Launch & Scroll-Reversible Orbital Separation (Launch #2 at X = 19600 up to Y = -600!)
+    var heroOpacity = 1;
+    var heroScale = 1;
+    if (spaceRocketEl) {
+      var rkX = 19600;
+      var rkY = 1658;
+      var rkAngle = 0;
+      var rkScale = 1;
+      var rkOpacity = 1;
+      var rkZ = 19;
+      var crewOp = 0;
+      var flameOp = 0;
+      var legsOp = 1;
+      var legsScaleX = 1;
+      var puffOp = 0;
+      var puffX = 19635;
+      var puffY = -110;
+      var puffScale = 0.5;
+
+      if (pt.segIdx === 9 || (pt.segIdx >= 10 && pt.x <= 19625)) {
+        // Phase B: Hero boards capsule on steel launch stage, engines ignite, landing legs retract & disappear as rocket climbs cleanly to Y = -600!
+        var boardT = smoothstep(clamp((950 - pt.y) / 36, 0, 1));
+        var liftOffsetT = smoothstep(clamp((950 - pt.y) / 160, 0, 1));
+        var legsRetract = smoothstep(clamp((950 - pt.y) / 45, 0, 1));
+        heroOpacity = 1 - boardT;
+        heroScale = lerp(1, 0.72, boardT);
+        crewOp = boardT;
+        flameOp = smoothstep(clamp((950 - pt.y) / 22, 0, 1));
+        legsOp = 1 - legsRetract;
+        legsScaleX = lerp(1, 0.55, legsRetract);
+        rkX = pt.x + Math.sin(time * 0.048) * 1.1 * flameOp;
+        rkY = (pt.y + 708) - 134 * liftOffsetT;
+        rkZ = 21;
+      } else if (pt.segIdx >= 10 && pt.x > 19625) {
+        // Phase C: Orbital separation at Y = -600! Hero glides right out of capsule in spacesuit while rocket pitches nose-left and arcs away upper-left
+        var sepT = clamp((pt.x - 19625) / 860, 0, 1);
+        var ejectT = smoothstep(clamp(sepT / 0.16, 0, 1));
+        var ejectGlide = smoothstep(clamp(sepT / 0.30, 0, 1));
+        heroOpacity = ejectT;
+        heroScale = lerp(0.72, 1.0, ejectT);
+        heroY = lerp(-55, heroY, ejectGlide);
+        crewOp = 1 - ejectT;
+        legsOp = 0;
+        legsScaleX = 0.55;
+
+        var easeOutSep = 1 - Math.pow(1 - sepT, 2);
+        rkAngle = -52 * easeOutSep;
+        rkX = 19625 - sepT * sepT * 980;
+        rkY = -26 - Math.pow(sepT, 1.25) * 480;
+        rkScale = lerp(1.0, 0.38, sepT);
+        rkOpacity = 1 - smoothstep(clamp((sepT - 0.62) / 0.38, 0, 1));
+        flameOp = rkOpacity;
+        rkZ = 19;
+
+        var puffPhase = clamp((sepT - 0.02) / 0.32, 0, 1);
+        if (puffPhase > 0 && puffPhase < 1) {
+          puffOp = Math.sin(puffPhase * Math.PI) * 0.82;
+          puffScale = lerp(0.45, 1.55, puffPhase);
+          puffX = 19635 + puffPhase * 32;
+          puffY = -110 - puffPhase * 18;
+        }
+      }
+
+      spaceRocketEl.style.zIndex = String(rkZ);
+      spaceRocketEl.style.opacity = rkOpacity.toFixed(3);
+      spaceRocketEl.style.transform = 'translate3d(' + rkX.toFixed(1) + 'px,' + rkY.toFixed(1) + 'px,0) rotate(' + rkAngle.toFixed(1) + 'deg) scale(' + rkScale.toFixed(3) + ')';
+      if (rocketLegsEl) {
+        rocketLegsEl.setAttribute('opacity', legsOp.toFixed(3));
+        rocketLegsEl.style.transform = 'scaleX(' + legsScaleX.toFixed(3) + ')';
+      }
+      if (rocketCrewEl) rocketCrewEl.setAttribute('opacity', crewOp.toFixed(3));
+      if (rocketFlameEl) rocketFlameEl.setAttribute('opacity', flameOp.toFixed(3));
+      if (rocketSepPuffEl) {
+        rocketSepPuffEl.style.opacity = puffOp.toFixed(3);
+        rocketSepPuffEl.style.transform = 'translate3d(' + puffX.toFixed(1) + 'px,' + puffY.toFixed(1) + 'px,0) scale(' + puffScale.toFixed(3) + ')';
+      }
+    }
 
     if (heroEl) {
       if (pt.mode !== lastMode) {
-        heroEl.className = 'hero-rig state-' + pt.mode;
+        if (lastMode) heroEl.classList.remove('state-' + lastMode);
+        heroEl.classList.add('hero-rig', 'state-' + pt.mode);
         lastMode = pt.mode;
       }
-      var isMoving = Math.abs(targetProgress - currentProgress) > 0.00025;
-      heroEl.classList.toggle('is-moving', isMoving);
-      if (pt.x <= 2 || dx > 0.5) heroEl.classList.remove('face-left');
-      else if (dx < -0.5) heroEl.classList.add('face-left');
-      var lean = pt.mode === 'jetpack' || pt.mode === 'space' ? clamp(dx * 0.28, -10, 10) : 0;
-      heroEl.style.transform = 'translate3d(' + heroX.toFixed(1) + 'px,' + heroY.toFixed(1) + 'px,0) rotate(' + lean.toFixed(1) + 'deg)';
+      var isWalkMode = (pt.mode === 'walk' || pt.mode === 'walk-factory');
+      var isScooter = (pt.mode === 'scooter');
+      if (isWalkMode && Math.abs(hdx) > 0.35) {
+        var clampedWalkStep = Math.min(Math.abs(hdx), dt * 0.24);
+        walkPhase = (walkPhase + clampedWalkStep / 24) % 12;
+        lastMoveTime = time;
+        forcedCell = null;
+      }
+      if (isScooter && Math.abs(hdx) > 0.35) {
+        scooterDist += Math.min(Math.abs(hdx), dt * 0.35);
+        lastMoveTime = time;
+        forcedCell = null;
+      }
+
+      var row = 2;
+      var col = 0;
+      if (forcedCell) {
+        row = forcedCell.r;
+        col = forcedCell.c;
+      } else if (pt.mode === 'finale') {
+        row = 2;
+        col = 10;
+      } else if (isWalkMode) {
+        var movingWalk = Math.abs(hdx) > 0.35 || (lastMoveTime > 0 && (time - lastMoveTime) < 260);
+        if (movingWalk) {
+          row = (pt.mode === 'walk-factory') ? 1 : 0;
+          col = Math.floor(walkPhase) % 12;
+        } else {
+          row = 2;
+          col = (pt.mode === 'walk-factory') ? 2 : 0;
+        }
+      } else if (isScooter) {
+        row = 2;
+        var movingScoot = Math.abs(hdx) > 0.35 || (lastMoveTime > 0 && (time - lastMoveTime) < 260);
+        col = movingScoot ? (4 + (Math.floor(scooterDist / 30) % 2)) : 4;
+      } else if (pt.mode === 'elevator') {
+        row = 2;
+        col = 3;
+      } else if (pt.mode === 'jetpack-up') {
+        row = 2;
+        col = 8;
+      } else if (pt.mode === 'jetpack') {
+        row = 2;
+        col = 7;
+      } else if (pt.mode === 'jetpack-down') {
+        row = 2;
+        col = 8;
+      } else if (pt.mode === 'space') {
+        row = 2;
+        col = 9;
+      }
+
+      var key = row + ':' + col;
+      if (key !== lastSpriteKey) {
+        heroEl.style.setProperty('--sx', (-col * 168) + 'px');
+        heroEl.style.setProperty('--sy', (-row * 168) + 'px');
+        lastSpriteKey = key;
+      }
+
+      var dp = currentProgress - prevProgress;
+      prevProgress = currentProgress;
+      var scrollDiff = targetProgress - currentProgress;
+      if (dp < -0.000005 || scrollDiff < -0.00008) {
+        facingLeft = true;
+      } else if (pt.x <= 2 || dp > 0.000005 || scrollDiff > 0.00008) {
+        facingLeft = false;
+      }
+      var showLeft = (forcedCell && forcedCell.left !== undefined)
+        ? Boolean(forcedCell.left)
+        : ((pt.mode === 'finale' || pt.x <= 2) ? false : facingLeft);
+      heroEl.classList.toggle('face-left', showLeft);
+
+      var lean = pt.mode === 'jetpack' ? clamp(dx * 0.14, -5, 5) : (pt.mode === 'space' ? clamp(dx * 0.14, -6, 6) : 0);
+      heroEl.style.opacity = heroOpacity.toFixed(3);
+      heroEl.style.transform = 'translate3d(' + heroX.toFixed(1) + 'px,' + heroY.toFixed(1) + 'px,0) rotate(' + lean.toFixed(1) + 'deg) scale(' + heroScale.toFixed(3) + ')';
+    }
+
+    // Interactive SmartX Andon Stack Light at x=17140: Green ON before hero passes, switches to Red ON / Green OFF once hero bypasses it!
+    if (andonRedOnEl && andonGreenOnEl) {
+      var andonAlert = pt.segIdx >= 8 && heroX >= 17140;
+      andonRedOnEl.setAttribute('opacity', andonAlert ? '1' : '0');
+      andonGreenOnEl.setAttribute('opacity', andonAlert ? '0' : '1');
+      if (andonBoxLedEl) andonBoxLedEl.setAttribute('fill', andonAlert ? '#ef4444' : '#22c55e');
     }
 
     // Dynamic Escort Quadcopter Drone in BDS SmartX Factory (Zone 4B)
@@ -472,18 +746,15 @@
       factoryDrone.style.transform = 'translate3d(' + dX.toFixed(1) + 'px,' + dY.toFixed(1) + 'px,0)';
     }
 
-    if (pt.mode === 'car' && wheelFront && wheelRear) {
-      wheelDeg = (wheelDeg + dx * 0.9) % 360;
-      wheelFront.setAttribute('transform', 'rotate(' + wheelDeg.toFixed(1) + ')');
-      wheelRear.setAttribute('transform', 'rotate(' + wheelDeg.toFixed(1) + ')');
-    }
-
     if (!countersDone && camX > 10900 && camY < 200) animateImpactCounters();
     if (aiSteps.length && camX > 20200 && camY < -100) {
       var litCount = clamp(Math.floor((camX - 20800) / 210) + 1, 0, aiSteps.length);
       aiSteps.forEach(function (st, idx) { st.classList.toggle('lit', idx < litCount); });
     }
 
+    if (illusCoordsEl) {
+      illusCoordsEl.textContent = 'x: ' + Math.round(pt.x) + ' · y: ' + Math.round(pt.y) + ' · ' + pt.mode;
+    }
     updateProximityReveals(camX, camY);
     updateVideos(camX, camY, halfLogW);
     updateHudAndMinimap(currentProgress, pt);
@@ -503,11 +774,18 @@
   function jumpToProgress(p, immediate) {
     p = clamp(p, 0, 1);
     var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    var top = p * maxScroll;
+    var top = Math.round(p * maxScroll);
     if (immediate) {
       window.scrollTo(0, top);
-      targetProgress = p;
-      currentProgress = p;
+      readScroll();
+      currentProgress = targetProgress;
+      prevProgress = currentProgress;
+      facingLeft = false;
+      var jPt = evaluatePath(currentProgress);
+      prevX = jPt.x + (isMobile ? jPt.shaftShift : 0);
+      prevHeroX = null;
+      forcedCell = null;
+      if (heroEl) heroEl.classList.remove('face-left');
       renderFrame(performance.now());
     } else {
       window.scrollTo({ top: top, behavior: 'smooth' });
@@ -663,6 +941,19 @@
     openExecutiveView: openExecModal,
     closeExecutiveView: closeExecModal,
     openLightbox: openLightbox,
-    closeLightbox: closeLightbox
+    closeLightbox: closeLightbox,
+    setSpriteCell: function (r, c, left) {
+      if (r === null || r === undefined) {
+        forcedCell = null;
+        if (heroEl) heroEl.classList.remove('face-left');
+      } else {
+        forcedCell = {
+          r: clamp(Math.round(r), 0, 2),
+          c: clamp(Math.round(c), 0, 11),
+          left: left
+        };
+      }
+      renderFrame(performance.now());
+    }
   };
 })();

@@ -19,41 +19,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/world.css">
-<script defer src="https://analytics.smartx-solutions.com/script.js" data-website-id="8c369a99-0be8-4d7b-a278-9bf2e5432f55" data-domains="m-medhat-dev.github.io"></script>
+<link rel="stylesheet" href="css/world.css?v=33">
+<link rel="preload" as="image" href="assets/images/hero-spritesheet-right.png?v=9">
+<link rel="preload" as="image" href="assets/images/hero-spritesheet-left.png?v=9">
+<script async src="https://analytics.smartx-solutions.com/script.js" data-website-id="8c369a99-0be8-4d7b-a278-9bf2e5432f55" data-domains="m-medhat-dev.github.io"></script>
 </head>
 <body>
-
-<header class="hud" id="hud">
-  <a class="hud-brand" href="#start" id="hudHome" title="Back to start (2007)">
-    <span class="hud-avatar-wrap">
-      <img class="hud-avatar" src="assets/images/mohamed-medhat.webp" alt="Mohamed Medhat" width="36" height="36">
-      <i class="hud-dot" aria-hidden="true"></i>
-    </span>
-    <span class="hud-brand-text">
-      <b>Mohamed Medhat</b>
-      <span>Senior Software Engineer · Node.js · TypeScript · Laravel</span>
-    </span>
-  </a>
-
-  <div class="hud-era" id="hudEra" aria-live="polite">
-    <span class="era-year" id="eraYear">2007 to 2013</span>
-    <span class="era-title" id="eraTitle">Cairo Dawn · The Spark</span>
-  </div>
-
-  <div class="hud-actions">
-    <button class="hud-btn hud-btn-exec" id="execBtn" type="button" aria-haspopup="dialog">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
-      <span class="lbl-full">Executive View</span>
-      <span class="lbl-short">Summary</span>
-    </button>
-    <a class="hud-btn hud-btn-ghost" href="assets/cv/cv-node.pdf" download="Mohamed Medhat CV.pdf" id="hudCv">CV PDF</a>
-    <a class="hud-btn hud-btn-primary" href="https://calendly.com/m-medhat-developer/let-s-talk" target="_blank" rel="noopener" id="hudCall">
-      <span class="lbl-full">Book a call</span>
-      <span class="lbl-short">Book</span>
-    </a>
-  </div>
-</header>
 
 <main id="stage" aria-label="Interactive career world">
   <canvas id="skyCanvas" aria-hidden="true"></canvas>
@@ -70,44 +41,12 @@
 
 <div id="scrollSpacer" aria-hidden="true"></div>
 
-<nav class="minimap" id="minimap" aria-label="World route map">
-  <div class="mm-controls">
-    <span class="mm-hint" id="mmHint">Scroll, drag scrollbar, or press &larr; &rarr; keys</span>
-    <span class="mm-mob-era" id="mmMobEra">2007 to 2013 · Cairo Dawn</span>
-    <span class="mm-pct" id="mmPct">0%</span>
-  </div>
-  <div class="mm-track">
-    <svg class="mm-svg" viewBox="0 0 1000 50" preserveAspectRatio="none" aria-hidden="true">
-      <path id="mmPathBase" class="mm-line-base" d=""/>
-      <path id="mmPathActive" class="mm-line-active" d=""/>
-      <circle id="mmPlayer" class="mm-player" cx="36" cy="20" r="6"/>
-    </svg>
-    <div class="mm-nodes" id="mmNodes"></div>
-  </div>
-</nav>
-
-<dialog class="exec-modal" id="execModal" aria-labelledby="execTitle">
-  <div class="exec-shell" id="execShell">
-    <div class="exec-head">
-      <div>
-        <p class="exec-eyebrow">Executive Summary &middot; 20-Second Dossier</p>
-        <h2 id="execTitle">Mohamed Medhat Kamal</h2>
-      </div>
-      <div class="exec-head-actions">
-        <a class="hud-btn hud-btn-primary" href="assets/cv/cv-node.pdf" download="Mohamed Medhat CV.pdf">Download CV PDF</a>
-        <button class="exec-close" id="execClose" type="button" aria-label="Close Executive View">&times;</button>
-      </div>
-    </div>
-    <div class="exec-body" id="execBody"></div>
-  </div>
-</dialog>
-
 <dialog class="lightbox" id="lightbox" aria-label="Full screen media preview">
-  <button class="lb-close" id="lbClose" type="button" aria-label="Close preview">&times;</button>
+  <button class="lb-close" id="lbClose" type="button" aria-label="Close preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
   <div class="lb-body" id="lbBody"></div>
 </dialog>
 
-<script defer src="js/scenes.js"></script>
-<script defer src="js/engine.js"></script>
+<script defer src="js/scenes.js?v=41"></script>
+<script defer src="js/engine.js?v=30"></script>
 </body>
 </html>
