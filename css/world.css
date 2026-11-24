@@ -418,8 +418,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .rocket-smoke-2{animation:rSmokeDrop 1.8s ease-out infinite .9s}
 @keyframes rSmokeDrop{
   0%{transform:translateY(0) scale(.65);opacity:.56}
-  70%{transform:translateY(22px) scale(1.28);opacity:.22}
-  100%{transform:translateY(36px) scale(1.55);opacity:0}
+  70%{transform:translateY(11px) scale(1.28);opacity:.22}
+  100%{transform:translateY(18px) scale(1.55);opacity:0}
 }
 
 /* Broadway Panzoom Billboard */
