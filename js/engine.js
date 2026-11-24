@@ -52,7 +52,7 @@
 
   var craneAnim = 0;
   var heliTarget = 0, heliAnim = 0, heliFrom = 0, heliStartT = 0, HELI_DUR = 1250;
-  var finaleTarget = 0, finaleAnim = 0, finaleFrom = 0, finaleStartT = 0, FINALE_DUR = 1350;
+  var finaleAnim = 0;
 
   var eraYearEl = document.getElementById('eraYear');
   var eraTitleEl = document.getElementById('eraTitle');
@@ -213,9 +213,23 @@
   var cloudWindBlend = 1;
   var cloudIdleMs = 1000;
 
+  var lastSkyKey = null;
+  var twinkleEl = document.getElementById('skyTwinkle');
+  var skyCloudsEl = document.getElementById('skyClouds');
   function drawSky(w, h, p, time, camX, camY) {
     if (!skyCtx) return;
+    var skyKey = w + '|' + h + '|' + p.toFixed(5) + '|' + (camX||0).toFixed(1) + '|' + (camY||0).toFixed(1);
+    if (skyKey === lastSkyKey) return;
+    lastSkyKey = skyKey;
     var s = interpSky(p);
+    if (twinkleEl) {
+      twinkleEl.style.opacity = Math.min(1, s.stars).toFixed(2);
+      twinkleEl.classList.toggle('is-offscreen', s.stars <= 0.01);
+    }
+    if (skyCloudsEl) {
+      skyCloudsEl.style.opacity = Math.min(1, s.clouds).toFixed(2);
+      skyCloudsEl.classList.toggle('is-offscreen', s.clouds <= 0.01);
+    }
     var skyLiftY = Math.max(0, camY || 0) * 0.55 * worldScale;
     var grad = skyCtx.createLinearGradient(0, 0, 0, h);
     grad.addColorStop(0, s.top);
@@ -275,23 +289,11 @@
       var starCount = isMobile ? 48 : STARS.length;
       for (var i = 0; i < starCount; i++) {
         var st = STARS[i];
-        var a = s.stars * (0.45 + 0.55 * Math.sin(time * 0.002 + st.tw));
+        var a = s.stars * (0.45 + 0.55 * Math.sin(st.tw));
         skyCtx.fillStyle = 'rgba(226, 232, 240, ' + a.toFixed(2) + ')';
         skyCtx.beginPath();
         skyCtx.arc(st.rx * w, st.ry * h, st.r, 0, Math.PI * 2);
         skyCtx.fill();
-      }
-    }
-
-    if (s.clouds > 0.02) {
-      var cloudCount = isMobile ? 3 : CLOUDS.length;
-      var warmTint = p < 0.18 ? s.sun : 0;
-      var cloudShift = ((camX || 0) * 0.12 * worldScale) / Math.max(1, w) - cloudWind;
-      for (var c = 0; c < cloudCount; c++) {
-        var cl = CLOUDS[c];
-        // Leftward parallax + matching gentle breeze (yields smoothly during reverse scroll so clouds never yank back on stop)
-        var cx = (((cl.x - cloudShift) % 1.26) + 1.26) % 1.26 - 0.13;
-        drawEditorialCloud(skyCtx, cx * w, cl.y * h - skyLiftY, cl.w, cl.h, s.clouds, warmTint);
       }
     }
   }
@@ -401,10 +403,11 @@
     viewH = window.innerHeight;
     isMobile = viewW <= 767;
     if (skyCanvas) {
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var dpr = 1;
       skyCanvas.width = Math.round(viewW * dpr);
       skyCanvas.height = Math.round(viewH * dpr);
       if (skyCtx) skyCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      lastSkyKey = null;
     }
     var stageH = 808;
     worldScale = isMobile
@@ -416,12 +419,13 @@
       worldStage.style.transform = 'translate3d(0,' + yOrigin.toFixed(2) + 'px,0) scale(' + worldScale.toFixed(5) + ')';
     }
   }
-  window.addEventListener('resize', resize);
+  window.addEventListener('resize', function () { resize(); wake(); });
   resize();
 
   function readScroll() {
     var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     targetProgress = clamp(window.scrollY / maxScroll, 0, 1);
+    wake();
   }
   window.addEventListener('scroll', readScroll, { passive: true });
   readScroll();
@@ -480,7 +484,87 @@
     mmNodes.forEach(function (btn, idx) { btn.classList.toggle('on', idx === activeWp); });
   }
 
+  /* ================= OFF-SCREEN SCENE PAUSING ================= */
+  var sceneItems = null, lastSceneCam = null, lastSceneCamY = null, lastSceneHalf = 0;
+  function buildSceneItems() {
+    sceneItems = [];
+    var MOVING = '#hero, #factoryDrone, #spaceRocket, #heliRigWrap, #heliBannerCard, #finaleRocketLoad, #finalePlanet, #parkedScooter, #glassElevBack, #glassElevFront, #venueCraneLoad, #rocketCrew';
+    [[worldBackdrops, 1, 1], [parallaxFar, 0.28, 0.55], [parallaxMid, 0.60, 1], [worldLayer, 1, 1], [parallaxFore, 1.14, 1]].forEach(function (L) {
+      if (!L[0]) return;
+      var layerId = L[0].id || 'layer';
+      var registerElement = function (el, idx, offsetX, offsetY) {
+        if (el.matches && (el.matches(MOVING) || el.querySelector(MOVING))) return;
+        var style = el.style || {};
+        var x0 = parseFloat(style.left);
+        if (isNaN(x0)) x0 = el.offsetLeft;
+        var w = parseFloat(style.width);
+        if (isNaN(w)) w = el.offsetWidth;
+        if (isNaN(x0) || isNaN(w) || w <= 0) return;
+
+        var y0 = parseFloat(style.top);
+        if (isNaN(y0)) y0 = el.offsetTop;
+        var h = parseFloat(style.height);
+        if (isNaN(h)) h = el.offsetHeight;
+        var hasY = !isNaN(y0) && !isNaN(h) && h > 0;
+
+        var finalX0 = x0 + (offsetX || 0);
+        var finalY0 = hasY ? y0 + (offsetY || 0) : null;
+
+        el.setAttribute('data-scene', layerId + '-' + idx);
+        sceneItems.push({
+          el: el,
+          x0: finalX0,
+          x1: finalX0 + w,
+          y0: finalY0,
+          y1: finalY0 !== null ? finalY0 + h : null,
+          fx: L[1],
+          fy: L[2],
+          off: false
+        });
+      };
+
+      Array.prototype.forEach.call(L[0].children, function (el, i) {
+        if (el.hasAttribute && el.hasAttribute('data-scene-group')) {
+          var pStyle = el.style || {};
+          var px0 = parseFloat(pStyle.left);
+          if (isNaN(px0)) px0 = el.offsetLeft || 0;
+          var py0 = parseFloat(pStyle.top);
+          if (isNaN(py0)) py0 = el.offsetTop || 0;
+
+          Array.prototype.forEach.call(el.children, function (childEl, ci) {
+            registerElement(childEl, i + '-' + ci, px0, py0);
+          });
+        } else {
+          registerElement(el, i, 0, 0);
+        }
+      });
+    });
+  }
+  function updateScenes(camX, camY) {
+    if (!sceneItems) buildSceneItems();
+    if (lastSceneCam !== null && lastSceneCamY !== null &&
+        Math.abs(camX - lastSceneCam) < 40 &&
+        Math.abs(camY - lastSceneCamY) < 40 &&
+        halfLogW === lastSceneHalf) return;
+    lastSceneCam = camX; lastSceneCamY = camY; lastSceneHalf = halfLogW;
+    var mx = halfLogW * 2;
+    var my = 1200;
+    for (var i = 0; i < sceneItems.length; i++) {
+      var s = sceneItems[i];
+      var cx = camX * s.fx;
+      var offX = s.x1 < cx - mx || s.x0 > cx + mx;
+      var offY = false;
+      if (!offX && s.y0 !== null && s.y1 !== null) {
+        var cy = camY * s.fy;
+        offY = s.y1 < cy - my || s.y0 > cy + my;
+      }
+      var off = offX || offY;
+      if (off !== s.off) { s.off = off; s.el.classList.toggle('is-offscreen', off); }
+    }
+  }  var heroBobCls = '';
+  var ambientActive = false;
   function renderFrame(time) {
+    ambientActive = false;
     var pt = evaluatePath(currentProgress);
     var heroX = pt.x;
     var camX = pt.x + (isMobile ? pt.shaftShift : 0);
@@ -500,22 +584,8 @@
     }
 
     var frameDt = lastAnimTime ? clamp(time - lastAnimTime, 0, 50) : 16;
-    var camDxPreview = camX - prevX;
-    if (camDxPreview < -0.25) {
-      cloudIdleMs = 0;
-      cloudWindBlend = Math.max(0, cloudWindBlend - frameDt * 0.006);
-    } else if (camDxPreview > 0.25) {
-      cloudIdleMs = 600;
-      cloudWindBlend = Math.min(1, cloudWindBlend + frameDt * 0.002);
-    } else {
-      cloudIdleMs += frameDt;
-      if (cloudIdleMs > 500) {
-        cloudWindBlend = Math.min(1, cloudWindBlend + frameDt * 0.00085);
-      }
-    }
-    cloudWind -= 0.0000055 * smoothstep(cloudWindBlend) * frameDt;
-
     drawSky(viewW, viewH, currentProgress, time, camX, camY);
+    updateScenes(camX, camY);
 
     if (worldBackdrops) worldBackdrops.style.transform = 'translate3d(' + (halfLogW - camX).toFixed(2) + 'px,' + (-camY).toFixed(2) + 'px,0)';
     if (worldLayer)     worldLayer.style.transform     = 'translate3d(' + (halfLogW - camX).toFixed(2) + 'px,' + (-camY).toFixed(2) + 'px,0)';
@@ -556,10 +626,14 @@
     }
 
     var floatY = (pt.mode === 'jetpack')
-      ? (-14 + Math.sin(time * 0.0036) * 7)
+      ? -14
       : (pt.mode === 'space'
-        ? (-12 + Math.sin(time * 0.0024) * 5) * (1 - landApproach)
-        : (pt.mode === 'jetpack-up' ? Math.sin(time * 0.025) * 1.5 : 0));
+        ? -12 * (1 - landApproach)
+        : 0);
+    if (heroEl) {
+      var bobCls = pt.mode === 'jetpack' ? 'bob-j' : (pt.mode === 'jetpack-up' ? 'bob-ju' : (pt.mode === 'space' && landApproach < 0.5 ? 'bob-s' : ''));
+      if (bobCls !== heroBobCls) { if (heroBobCls) heroEl.classList.remove(heroBobCls); if (bobCls) heroEl.classList.add(bobCls); heroBobCls = bobCls; }
+    }
     var heroY = lerp(camY + 720, planetTopY, landApproach) + floatY;
     var dx = camX - prevX;
     prevX = camX;
@@ -620,7 +694,7 @@
         flameOp = smoothstep(clamp((950 - pt.y) / 22, 0, 1));
         legsOp = 1 - legsRetract;
         legsScaleX = lerp(1, 0.55, legsRetract);
-        rkX = pt.x + Math.sin(time * 0.048) * 1.1 * flameOp;
+        rkX = pt.x;
         rkY = (pt.y + 708) - 134 * liftOffsetT;
         rkZ = 21;
       } else if (pt.segIdx >= 10 && pt.x > 19625) {
@@ -656,6 +730,7 @@
       spaceRocketEl.style.zIndex = String(rkZ);
       spaceRocketEl.style.opacity = rkOpacity.toFixed(3);
       spaceRocketEl.style.transform = 'translate3d(' + rkX.toFixed(1) + 'px,' + rkY.toFixed(1) + 'px,0) rotate(' + rkAngle.toFixed(1) + 'deg) scale(' + rkScale.toFixed(3) + ')';
+      spaceRocketEl.classList.toggle('rk-rumble', flameOp > 0.15);
       if (rocketLegsEl) {
         rocketLegsEl.setAttribute('opacity', legsOp.toFixed(3));
         rocketLegsEl.style.transform = 'scaleX(' + legsScaleX.toFixed(3) + ')';
@@ -698,6 +773,7 @@
         col = 10;
       } else if (isWalkMode) {
         var movingWalk = Math.abs(hdx) > 0.35 || (lastMoveTime > 0 && (time - lastMoveTime) < 260);
+        if (lastMoveTime > 0 && (time - lastMoveTime) < 260) ambientActive = true;
         if (movingWalk) {
           row = (pt.mode === 'walk-factory') ? 1 : 0;
           col = Math.floor(walkPhase) % 12;
@@ -708,6 +784,7 @@
       } else if (isScooter) {
         row = 2;
         var movingScoot = Math.abs(hdx) > 0.35 || (lastMoveTime > 0 && (time - lastMoveTime) < 260);
+        if (lastMoveTime > 0 && (time - lastMoveTime) < 260) ambientActive = true;
         col = movingScoot ? (4 + (Math.floor(scooterDist / 30) % 2)) : 4;
       } else if (pt.mode === 'elevator') {
         row = 2;
@@ -762,7 +839,7 @@
     // Dynamic Escort Quadcopter Drone in BDS SmartX Factory (Zone 4B)
     if (factoryDrone && camX > 15200 && camX < 19700 && camY > 650) {
       var dX = clamp(heroX + (isMobile ? 95 : 185), 15920, 19380);
-      var dY = 1480 + Math.sin(time * 0.0024) * 12;
+      var dY = 1480;
       factoryDrone.style.transform = 'translate3d(' + dX.toFixed(1) + 'px,' + dY.toFixed(1) + 'px,0)';
     }
 
@@ -796,11 +873,12 @@
         heliTarget = nextHeli;
         heliStartT = time;
       }
+      if (heliTarget !== heliAnim) ambientActive = true;
       var hu = heliTarget === heliAnim ? 1 : clamp((time - heliStartT) / HELI_DUR, 0, 1);
       var he = 1 - Math.pow(1 - hu, 3);
       heliAnim = heliFrom + (heliTarget - heliFrom) * he;
       var heliMaxLift = isMobile ? 55 : 88;
-      var hoverBob = Math.sin(time * 0.0024) * 3.0;
+      var hoverBob = 0;
       var heliRigY = -(1 - heliAnim) * heliMaxLift + hoverBob;
       var cablePullY = -(1 - heliAnim) * 18;
       if (heliRigWrap) heliRigWrap.style.transform = 'translate3d(0,' + heliRigY.toFixed(2) + 'px,0)';
@@ -811,24 +889,14 @@
     }
 
     if (finaleRocketLoad) {
-      var nextFinale = finaleTarget;
-      if (camY < -200 && camX >= 23700 - Math.min(halfLogW * 0.85, 680)) {
-        nextFinale = 1;
-      } else if (camX < 22400 || camY > 0) {
-        nextFinale = 0;
-      }
-      if (nextFinale !== finaleTarget) {
-        finaleFrom = finaleAnim;
-        finaleTarget = nextFinale;
-        finaleStartT = time;
-      }
-      var fu = finaleTarget === finaleAnim ? 1 : clamp((time - finaleStartT) / FINALE_DUR, 0, 1);
-      var fe = 1 - Math.pow(1 - fu, 3);
-      finaleAnim = finaleFrom + (finaleTarget - finaleFrom) * fe;
+      var fSpan = isMobile ? 420 : 680;
+      var fStart = 23680 - fSpan;
+      var finaleRaw = (camY < -200 && camX > fStart) ? clamp((camX - fStart) / fSpan, 0, 1) : 0;
+      finaleAnim = smoothstep(finaleRaw);
       var finaleStartY = isMobile ? 240 : 320;
-      var finaleHover = finaleAnim > 0.08 ? Math.sin(time * 0.0024) * 3.0 * finaleAnim : 0;
+      var finaleHover = 0;
       var finaleY = (1 - finaleAnim) * finaleStartY + finaleHover;
-      var finaleOp = clamp(finaleAnim * 3.2, 0, 1);
+      var finaleOp = clamp(finaleAnim * 2.8, 0, 1);
       var boostScale = 1 + Math.sin(finaleAnim * Math.PI) * 0.55;
       finaleRocketLoad.style.transform = 'translate3d(0,' + finaleY.toFixed(2) + 'px,0)';
       finaleRocketLoad.style.opacity = finaleOp.toFixed(3);
@@ -838,9 +906,10 @@
     }
 
     if (skillRackEl) {
-      if (camY > 980 && Math.abs(7980 - camX) < halfLogW + 80) {
+      var skTrigDist = isMobile ? 280 : 400;
+      if (camY >= 1120 && Math.abs(7980 - camX) <= skTrigDist) {
         if (!skillRackEl.classList.contains('bars-lit')) skillRackEl.classList.add('bars-lit');
-      } else if (camY < 600 || Math.abs(7980 - camX) > halfLogW + 520) {
+      } else if (camY < 900 || Math.abs(7980 - camX) > skTrigDist + 360) {
         if (skillRackEl.classList.contains('bars-lit')) skillRackEl.classList.remove('bars-lit');
       }
     }
@@ -849,15 +918,21 @@
     updateHudAndMinimap(currentProgress, pt);
   }
 
+  var loopId;
+  function wake() {
+    if (!loopId && typeof tick === 'function') loopId = requestAnimationFrame(tick);
+  }
   function tick(time) {
-    requestAnimationFrame(tick);
+    loopId = 0;
     var diff = targetProgress - currentProgress;
     if (Math.abs(diff) < 0.00005) currentProgress = targetProgress;
     else currentProgress += diff * 0.14;
     renderFrame(time);
+    if (currentProgress !== targetProgress || ambientActive) wake();
+    else lastAnimTime = 0;
   }
   renderFrame(performance.now());
-  requestAnimationFrame(tick);
+  wake();
 
   /* ================= JUMP & KEYBOARD NAVIGATION ================= */
   function jumpToProgress(p, immediate) {
@@ -974,59 +1049,184 @@
   var lb = document.getElementById('lightbox');
   var lbBody = document.getElementById('lbBody');
   var lbClose = document.getElementById('lbClose');
+  var lbOriginEl = null;
+  var lbClosing = false;
+  var lbCloseTimer = null;
+  var lbOpenTimer = null;
+
+  function getOriginMedia(el) {
+    if (!el || !el.querySelector) return el || null;
+    return el.querySelector('.bb-media, .sx-stage, video, img') || el;
+  }
+
+  function computeFlipTransform(srcRect, destRect) {
+    if (!srcRect || !destRect || srcRect.width < 10 || srcRect.height < 10 || destRect.width < 10 || destRect.height < 10) {
+      return null;
+    }
+    var isTall = destRect.height > window.innerHeight;
+    if (isTall) {
+      var ts = Math.max(0.08, srcRect.width / destRect.width);
+      var tdx = (srcRect.left + srcRect.width / 2) - (destRect.left + destRect.width / 2);
+      var tdy = srcRect.top - destRect.top;
+      return { origin: '50% 0%', tf: 'translate3d(' + tdx.toFixed(2) + 'px,' + tdy.toFixed(2) + 'px,0) scale(' + ts.toFixed(4) + ')' };
+    }
+    var scale = Math.max(0.08, Math.min(srcRect.width / destRect.width, srcRect.height / destRect.height));
+    var dx = (srcRect.left + srcRect.width / 2) - (destRect.left + destRect.width / 2);
+    var dy = (srcRect.top + srcRect.height / 2) - (destRect.top + destRect.height / 2);
+    return { origin: '50% 50%', tf: 'translate3d(' + dx.toFixed(2) + 'px,' + dy.toFixed(2) + 'px,0) scale(' + scale.toFixed(4) + ')' };
+  }
+
   function clearLB() {
+    if (lbCloseTimer) { clearTimeout(lbCloseTimer); lbCloseTimer = null; }
+    if (lbOpenTimer) { clearTimeout(lbOpenTimer); lbOpenTimer = null; }
     if (!lbBody) return;
     Array.prototype.slice.call(lbBody.querySelectorAll('video')).forEach(function (v) {
       v.pause(); v.removeAttribute('src'); v.load();
     });
     lbBody.innerHTML = '';
   }
-  function openLightbox(kind, src) {
+
+  function openLightbox(kind, src, originEl) {
     if (!lb || !lbBody) return;
     clearLB();
+    lbClosing = false;
+    lbOriginEl = getOriginMedia(originEl);
+    var srcRect = lbOriginEl ? lbOriginEl.getBoundingClientRect() : null;
     var el;
     if (kind === 'video') {
       el = document.createElement('video');
       el.controls = true; el.loop = true; el.playsInline = true; el.autoplay = true;
+      var posterEl = originEl && originEl.querySelector ? originEl.querySelector('.bb-poster, .sx-poster, img') : null;
+      if (posterEl && (posterEl.currentSrc || posterEl.src)) el.poster = posterEl.currentSrc || posterEl.src;
+      if (srcRect && srcRect.width > 10 && srcRect.height > 10) {
+        el.style.aspectRatio = Math.round(srcRect.width) + ' / ' + Math.round(srcRect.height);
+      }
       el.src = src;
     } else {
       el = document.createElement('img');
-      el.src = src; el.alt = 'Full screen preview';
+      el.alt = 'Full screen preview';
+      el.src = src;
     }
+    var waitImg = (kind !== 'video' && !(el.complete && el.naturalWidth > 0));
+    if (waitImg) el.style.opacity = '0';
+    lb.classList.remove('lb-open');
     lbBody.appendChild(el);
     if (lb.showModal) lb.showModal();
     else lb.setAttribute('open', '');
+
+    var started = false;
+    function startOpenAnim() {
+      if (started || lbClosing || !lb.open || !lbBody.contains(el)) return;
+      started = true;
+      var destRect = el.getBoundingClientRect();
+      var flip = computeFlipTransform(srcRect, destRect);
+      el.style.transition = 'none';
+      if (flip) {
+        el.style.transformOrigin = flip.origin;
+        el.style.transform = flip.tf;
+        el.style.opacity = '0.92';
+      } else {
+        el.style.transformOrigin = '50% 50%';
+        el.style.transform = 'scale(0.92)';
+        el.style.opacity = '0';
+      }
+      el.getBoundingClientRect();
+      requestAnimationFrame(function () {
+        if (lbClosing || !lb.open) return;
+        lb.classList.add('lb-open');
+        el.style.transition = 'transform .38s cubic-bezier(.22,1,.36,1), opacity .22s ease, border-radius .38s cubic-bezier(.22,1,.36,1)';
+        el.style.transform = 'translate3d(0,0,0) scale(1)';
+        el.style.opacity = '1';
+        lbOpenTimer = setTimeout(function () {
+          lbOpenTimer = null;
+          if (!lbClosing && lb.open && lbBody.contains(el)) {
+            el.style.transition = '';
+            el.style.transform = '';
+            el.style.transformOrigin = '';
+            el.style.opacity = '';
+          }
+        }, 400);
+      });
+    }
+
+    if (!waitImg) {
+      startOpenAnim();
+    } else {
+      el.addEventListener('load', startOpenAnim, { once: true });
+      setTimeout(startOpenAnim, 80);
+    }
     track('lightbox-open', { src: src });
   }
-  function closeLightbox() {
+
+  function finishCloseLB() {
     clearLB();
-    if (!lb) return;
-    if (lb.close && lb.open) lb.close();
-    else lb.removeAttribute('open');
+    if (lb) {
+      lb.classList.remove('lb-open');
+      if (lb.close && lb.open) lb.close();
+      else lb.removeAttribute('open');
+    }
+    lbClosing = false;
+    lbOriginEl = null;
+  }
+
+  function closeLightbox() {
+    if (!lb || !(lb.open || lb.hasAttribute('open')) || lbClosing) return;
+    lbClosing = true;
+    if (lbOpenTimer) { clearTimeout(lbOpenTimer); lbOpenTimer = null; }
+    lb.classList.remove('lb-open');
+    var el = lbBody ? lbBody.firstElementChild : null;
+    var srcRect = lbOriginEl && document.documentElement.contains(lbOriginEl) ? lbOriginEl.getBoundingClientRect() : null;
+    if (el && lbBody) {
+      lbBody.scrollTop = 0;
+      var destRect = el.getBoundingClientRect();
+      var flip = computeFlipTransform(srcRect, destRect);
+      el.style.transition = 'transform .26s cubic-bezier(.4,0,.2,1), opacity .24s ease';
+      if (flip) {
+        el.style.transformOrigin = flip.origin;
+        el.style.transform = flip.tf;
+        el.style.opacity = '0.15';
+      } else {
+        el.style.transformOrigin = '50% 50%';
+        el.style.transform = 'scale(0.9)';
+        el.style.opacity = '0';
+      }
+      lbCloseTimer = setTimeout(finishCloseLB, 260);
+    } else {
+      finishCloseLB();
+    }
   }
   if (lbClose) lbClose.addEventListener('click', closeLightbox);
   if (lb) {
     lb.addEventListener('click', function (e) { if (e.target === lb || e.target === lbBody) closeLightbox(); });
-    lb.addEventListener('close', clearLB);
-    lb.addEventListener('cancel', clearLB);
+    lb.addEventListener('close', function () {
+      if (!lbClosing) {
+        clearLB();
+        lb.classList.remove('lb-open');
+        lbOriginEl = null;
+      }
+    });
+    lb.addEventListener('cancel', function (e) {
+      e.preventDefault();
+      closeLightbox();
+    });
   }
 
   document.addEventListener('click', function (e) {
     var box = e.target.closest('[data-lightbox]');
     if (box && !e.target.closest('a')) {
-      openLightbox(box.dataset.lightbox, box.dataset.src);
+      openLightbox(box.dataset.lightbox, box.dataset.src, box);
       return;
     }
     if (sxStage && e.target.closest('#sxStage')) {
-      openLightbox('video', SX_DATA[sxIdx].src);
+      openLightbox('video', SX_DATA[sxIdx].src, sxStage);
     }
   });
   document.addEventListener('keydown', function (e) {
     var box = e.target.closest && e.target.closest('[data-lightbox], #sxStage');
     if (box && (e.key === 'Enter' || e.key === ' ')) {
       e.preventDefault();
-      if (box.id === 'sxStage') openLightbox('video', SX_DATA[sxIdx].src);
-      else openLightbox(box.dataset.lightbox, box.dataset.src);
+      if (box.id === 'sxStage') openLightbox('video', SX_DATA[sxIdx].src, sxStage);
+      else openLightbox(box.dataset.lightbox, box.dataset.src, box);
       return;
     }
     if (lb && lb.open) return;

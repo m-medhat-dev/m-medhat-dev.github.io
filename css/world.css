@@ -31,8 +31,8 @@ button{font:inherit;color:inherit;cursor:pointer}
   position:fixed;top:0;left:0;right:0;z-index:200;
   height:var(--hud-h);padding:0 20px;
   display:flex;align-items:center;justify-content:space-between;gap:14px;
-  background:rgba(7,11,22,.82);
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  background:rgba(7,11,22,.92);
+  
   border-bottom:1px solid rgba(255,255,255,.10);
 }
 .hud-brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
@@ -76,7 +76,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #stage{position:fixed;inset:0;overflow:hidden;overflow:clip;z-index:1;user-select:none}
 #skyCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .world-stage{position:absolute;top:0;left:0;width:0;height:0;transform-origin:0 0;z-index:1;pointer-events:none}
-.layer{position:absolute;top:0;left:0;width:0;height:0;will-change:transform}
+.layer{position:absolute;top:0;left:0;width:0;height:0}
 .layer-far{z-index:1}
 .layer-backdrops{z-index:2}
 .layer-mid{z-index:3}
@@ -231,8 +231,8 @@ button{font:inherit;color:inherit;cursor:pointer}
   display:inline-flex;align-items:center;gap:8px;
   padding:5px 14px;border-radius:999px;
   font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
-  color:#e0f2fe;background:rgba(7,15,34,.44);border:1px solid rgba(125,211,252,.44);
-  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  color:#e0f2fe;background:rgba(7,15,34,.70);border:1px solid rgba(125,211,252,.44);
+  
 }
 .cv-hero-sky h1{
   font-size:50px;font-weight:800;line-height:1.04;letter-spacing:-.035em;
@@ -246,8 +246,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cv-hero-stat{
   display:flex;align-items:baseline;gap:7px;
   padding:7px 14px;border-radius:999px;
-  background:rgba(9,16,34,.58);border:1px solid rgba(255,255,255,.18);
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  background:rgba(9,16,34,.80);border:1px solid rgba(255,255,255,.18);
+  
   box-shadow:0 8px 20px rgba(7,15,34,.22);
 }
 .cv-hero-stat b{font-family:var(--mono);font-size:13.5px;font-weight:800;color:#7dd3fc}
@@ -260,7 +260,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   color:#e2e8f0;
   background:rgba(9,16,34,.46);
   border:1px solid rgba(255,255,255,.22);
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  
   box-shadow:0 6px 16px rgba(7,15,34,.28);
   transition:transform .18s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease;
 }
@@ -272,17 +272,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 .cv-card{border-radius:18px;padding:18px 22px;width:510px}
 .cv-card-venue{width:548px}
+.cv-card-squadio{width:536px}
 .cv-card-sky{
   background:rgba(255,255,255,.90);color:var(--ink-light);
   border:1px solid rgba(15,23,42,.10);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  
   box-shadow:0 16px 38px rgba(12,38,74,.16);
 }
 .cv-card-sky .c-eyebrow{color:#0284c7;margin-bottom:5px}
 .cv-card-dark{
   background:rgba(9,14,28,.88);color:var(--ink-dark);
   border:1px solid rgba(56,189,248,.24);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  
   box-shadow:0 18px 44px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,255,255,.06);
 }
 .cv-card-dark .c-eyebrow{color:#38bdf8;margin-bottom:5px}
@@ -643,8 +644,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .minimap{
   position:fixed;bottom:0;left:0;right:0;z-index:200;
   height:var(--mm-h);padding:6px 24px 8px;
-  background:rgba(7,11,22,.88);
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  background:rgba(7,11,22,.94);
+  
   border-top:1px solid rgba(255,255,255,.12);
   display:flex;flex-direction:column;justify-content:space-between;
 }
@@ -721,12 +722,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .exec-media-btn div{padding:9px 11px;font-size:12.5px;font-weight:700;color:#e2e8f0}
 
 /* ================= LIGHTBOX ================= */
-.lightbox{border:0;padding:0;margin:0;width:100vw;height:100vh;max-width:none;max-height:none;background:rgba(2,6,23,.94);color:#fff}
-.lightbox::backdrop{background:rgba(2,6,23,.92)}
+.lightbox{border:0;padding:0;margin:0;width:100vw;height:100vh;max-width:none;max-height:none;background:rgba(2,6,23,0);color:#fff;transition:background .34s cubic-bezier(.22,1,.36,1)}
+.lightbox.lb-open{background:rgba(2,6,23,.94)}
+.lightbox::backdrop{background:rgba(2,6,23,0);transition:background .34s cubic-bezier(.22,1,.36,1)}
+.lightbox.lb-open::backdrop{background:rgba(2,6,23,.92)}
 .lb-body{width:100%;height:100%;display:grid;place-items:center;padding:58px 20px 24px;overflow:auto}
-.lb-body video{max-width:100%;max-height:84vh;border-radius:12px;background:#000}
-.lb-body img{max-width:min(1360px,100%);height:auto;border-radius:10px}
-.lb-close{position:fixed;top:14px;right:18px;z-index:10;width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(15,23,42,.85);color:#fff}
+.lb-body video{width:min(1360px,92vw);max-width:100%;max-height:84vh;aspect-ratio:16/9;object-fit:contain;border-radius:12px;background:#000;will-change:transform,opacity}
+.lb-body img{max-width:min(1360px,100%);height:auto;border-radius:10px;will-change:transform,opacity}
+.lb-close{position:fixed;top:14px;right:18px;z-index:10;width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(15,23,42,.85);color:#fff;opacity:0;transform:scale(.85);transition:opacity .26s ease,transform .26s cubic-bezier(.22,1,.36,1)}
+.lightbox.lb-open .lb-close{opacity:1;transform:scale(1)}
 .lb-close svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
 /* ================= UNIFIED PORTRAIT MOBILE GAME WORLD (<= 767px) ================= */
@@ -747,7 +751,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   #scrollSpacer{height:21500px}
 
   /* Constrain every wide world block inside <= 432px centered portrait viewport */
-  .story-card,.billboard,.impact-monument,.smartx-wall,.pipe-box,.finale-card,.case-pillar,.cv-card,.cv-card-venue,.cv-monitor,.cv-skill-rack,.cv-kpi-strip,.cv-ai-eval,.cv-ai-card{width:426px}
+  .story-card,.billboard,.impact-monument,.smartx-wall,.pipe-box,.finale-card,.case-pillar,.cv-card,.cv-card-venue,.cv-card-squadio,.cv-monitor,.cv-skill-rack,.cv-kpi-strip,.cv-ai-eval,.cv-ai-card{width:426px}
   .cv-hero-sky{width:416px;padding:0 12px}
   .cv-hero-sky h1{font-size:36px}
   .cv-hero-role{font-size:13.5px}
@@ -822,7 +826,7 @@ body.illustrations-only .w-grounded:has(.sign-board){display:none!important}
   position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:60;
   display:flex;align-items:center;gap:10px;
   padding:6px 10px 6px 8px;border-radius:999px;
-  background:rgba(7,11,22,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  background:rgba(7,11,22,.90);
   border:1px solid rgba(148,163,184,.22);
   box-shadow:0 8px 24px rgba(0,0,0,.35);
 }
@@ -838,3 +842,49 @@ body.illustrations-only .w-grounded:has(.sign-board){display:none!important}
   .illus-bar .hud-era{display:none}
   .illus-bar .hud-btn-ghost{display:inline-flex}
 }
+
+/* sky twinkle overlay + offscreen pause */
+#skyTwinkle{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#skyTwinkle i{position:absolute;width:2px;height:2px;border-radius:50%;background:#e2e8f0;opacity:0;animation:skyTw 3.2s ease-in-out infinite}
+#skyTwinkle i:nth-child(1){left:48%;top:60%;animation-delay:-2.33333333333333s}
+#skyTwinkle i:nth-child(2){left:85%;top:52%;animation-delay:-1.66666666666667s}
+#skyTwinkle i:nth-child(3){left:25%;top:44%;animation-delay:-1s}
+#skyTwinkle i:nth-child(4){left:62%;top:36%;animation-delay:-0.333333333333333s}
+#skyTwinkle i:nth-child(5){left:2%;top:28%;animation-delay:-2.66666666666667s}
+#skyTwinkle i:nth-child(6){left:39%;top:20%;animation-delay:-2s}
+#skyTwinkle i:nth-child(7){left:76%;top:12%;animation-delay:-1.33333333333333s}
+#skyTwinkle i:nth-child(8){left:16%;top:4%;animation-delay:-0.666666666666667s}
+#skyTwinkle i:nth-child(9){left:53%;top:57%;animation-delay:-0s}
+#skyTwinkle i:nth-child(10){left:90%;top:49%;animation-delay:-2.33333333333333s}
+#skyTwinkle i:nth-child(11){left:30%;top:41%;animation-delay:-1.66666666666667s}
+#skyTwinkle i:nth-child(12){left:67%;top:33%;animation-delay:-1s}
+#skyTwinkle i:nth-child(13){left:7%;top:25%;animation-delay:-0.333333333333333s}
+#skyTwinkle i:nth-child(14){left:44%;top:17%;animation-delay:-2.66666666666667s}
+@keyframes skyTw{0%,100%{opacity:.05}50%{opacity:.65}}
+.is-offscreen,.is-offscreen *{animation-play-state:paused !important}
+.layer-far .is-offscreen, .layer-mid .is-offscreen, .layer-backdrops .is-offscreen, .layer-fore .is-offscreen, #world > svg.is-offscreen{visibility:hidden !important;content-visibility:hidden !important}
+
+/* CSS sky clouds drift */
+#skyClouds{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;transition:opacity .3s ease}
+.sky-cloud{position:absolute;fill:#f1f5f9;opacity:.78;will-change:transform}
+.sky-cloud path{filter:drop-shadow(0 2px 5px rgba(148,163,184,.30))}
+@keyframes cloudDrift{from{transform:translate3d(105vw,0,0)}to{transform:translate3d(-25vw,0,0)}}
+#skyClouds .sc-1{top:8%;width:138px;height:53px;animation:cloudDrift 180s linear infinite;animation-delay:-36s}
+#skyClouds .sc-2{top:12%;width:112px;height:43px;animation:cloudDrift 220s linear infinite;animation-delay:-120s}
+#skyClouds .sc-3{top:17%;width:128px;height:49px;animation:cloudDrift 165s linear infinite;animation-delay:-75s}
+#skyClouds .sc-4{top:21%;width:98px;height:38px;animation:cloudDrift 240s linear infinite;animation-delay:-185s}
+#skyClouds .sc-5{top:25%;width:120px;height:46px;animation:cloudDrift 195s linear infinite;animation-delay:-15s}
+
+/* CSS hover bobs (individual translate composes with JS transform) */
+@keyframes bobJ{from{translate:0 -7px}to{translate:0 7px}}
+@keyframes bobJu{from{translate:0 -1.5px}to{translate:0 1.5px}}
+@keyframes bobS{from{translate:0 -5px}to{translate:0 5px}}
+@keyframes bobD{from{translate:0 -12px}to{translate:0 12px}}
+@keyframes bobH{from{translate:0 -3px}to{translate:0 3px}}
+@keyframes rkRumble{from{translate:-1.1px 0}to{translate:1.1px 0}}
+#hero.bob-j{animation:bobJ .87s ease-in-out infinite alternate}
+#hero.bob-ju{animation:bobJu .12s ease-in-out infinite alternate}
+#hero.bob-s{animation:bobS 1.3s ease-in-out infinite alternate}
+#spaceRocket.rk-rumble{animation:rkRumble .09s linear infinite alternate}
+#factoryDrone{animation:bobD 1.3s ease-in-out infinite alternate}
+#heliRigWrap,#finaleRocketLoad{animation:bobH 1.3s ease-in-out infinite alternate}

@@ -835,12 +835,6 @@
             // Solid Stone West Anchorage Pier tucked cleanly behind Building D
             '<rect x="-66" y="286" width="48" height="144" fill="#475569"/><rect x="-32" y="286" width="14" height="144" fill="#334155"/>' +
             '<rect x="-70" y="280" width="56" height="10" rx="2" fill="#94a3b8"/>' +
-            // Solid Stone East Anchorage Pier & Viaduct Ramp (x = 524..648) connecting cleanly into Brooklyn waterfront!
-            '<rect x="524" y="286" width="56" height="144" fill="url(#bridgeStoneLit)"/><rect x="564" y="286" width="16" height="144" fill="url(#bridgeStoneShade)"/>' +
-            '<rect x="520" y="280" width="64" height="10" rx="2" fill="#cbd5e1"/>' +
-            '<path d="M538 430 V356 A14 14 0 0 1 566 356 V430 Z" fill="#0f172a" opacity=".55"/>' +
-            '<path d="M580 302 L670 356 V430 H580 Z" fill="#1e293b"/>' +
-            '<path d="M580 302 L670 356 L670 361 L580 307 Z" fill="#fb7185" opacity=".55"/>' +
             // West Gothic Limestone Tower
             '<g transform="translate(82,82)">' +
               '<rect x="0" y="14" width="60" height="334" fill="url(#bridgeStoneLit)"/><rect x="46" y="14" width="14" height="334" fill="url(#bridgeStoneShade)"/>' +
@@ -864,6 +858,13 @@
             '<line x1="50" y1="20" x2="54" y2="-4" stroke="#475569" stroke-width="2"/><rect x="48" y="-18" width="18" height="15" rx="2" fill="#9a3412"/><polygon points="46,-18 57,-27 68,-18" fill="#475569"/>' +
             '<g fill="#fbbf24" opacity=".72"><rect x="12" y="40" width="12" height="14" rx="1"/><rect x="34" y="40" width="12" height="14" rx="1"/><rect x="54" y="40" width="12" height="14" rx="1"/><rect x="12" y="72" width="12" height="14" rx="1"/><rect x="54" y="72" width="12" height="14" rx="1"/></g>' +
             '<g fill="#38bdf8" opacity=".42"><rect x="34" y="72" width="12" height="14" rx="1"/><rect x="12" y="104" width="12" height="14" rx="1"/><rect x="34" y="104" width="12" height="14" rx="1"/></g>' +
+          '</g>' +
+          // East Bridge Waterfront Loft (tucked cleanly OVER right end of Brooklyn Bridge cables & deck, mirroring Building D!)
+          '<g transform="translate(1168,232)">' +
+            '<rect x="0" y="18" width="80" height="275" fill="#1e1b4b"/><rect x="80" y="18" width="26" height="275" fill="#0f172a"/>' +
+            '<rect x="14" y="0" width="52" height="18" fill="#312e81"/><rect x="66" y="0" width="16" height="18" fill="#1e1b4b"/>' +
+            '<g fill="#fbbf24" opacity=".74"><rect x="12" y="38" width="12" height="14" rx="1"/><rect x="34" y="38" width="12" height="14" rx="1"/><rect x="56" y="38" width="12" height="14" rx="1"/><rect x="12" y="70" width="12" height="14" rx="1"/><rect x="56" y="70" width="12" height="14" rx="1"/><rect x="34" y="102" width="12" height="14" rx="1"/></g>' +
+            '<g fill="#38bdf8" opacity=".44"><rect x="34" y="70" width="12" height="14" rx="1"/><rect x="12" y="102" width="12" height="14" rx="1"/><rect x="56" y="102" width="12" height="14" rx="1"/></g>' +
           '</g>' +
           // East Brooklyn / DUMBO Waterfront Twilight Skyline past the Bridge & Elevator (x = 1280..1860, eliminating empty right sky!)
           // Building E (Brooklyn Brick Loft & Water Tower)
@@ -1579,8 +1580,8 @@
       y: 164
     }));
     html.push(
-      '<div class="w-center rig-mounted" style="left:11245px;top:50px;z-index:5" data-wx="11245" data-wy="-150">' +
-        '<div class="cv-card cv-card-sky pop-target">' +
+      '<div class="w-center rig-mounted" style="left:11232px;top:50px;z-index:5" data-wx="11232" data-wy="-150">' +
+        '<div class="cv-card cv-card-sky cv-card-squadio pop-target">' +
           '<p class="c-eyebrow">2021 to 2022 · UAE &amp; KSA</p>' +
           '<h3>Mobile World &amp; Squadio</h3>' +
           '<p class="cv-sub">Tech Lead (5 Devs) &amp; Senior Engineer</p>' +
@@ -1648,9 +1649,9 @@
     );
 
     /* ==================== ZONE 4B: BDS ERP & SMARTX FACTORY (X: 15450 .. 19600, Y: 950) ==================== */
-    // Bolted 1.0x Articulated Industrial Robotic Arm #1 (world floor Y=1670; fixed world X=15820 so it never slides during scroll!)
+    // Bolted 1.0x Articulated Industrial Robotic Arm #1 (world floor Y=1670; fixed world X=15020 so it never slides during scroll!)
     html.push(
-      '<svg class="w-grounded" style="left:15820px;top:1670px;width:96px;height:245px;z-index:3;pointer-events:none;overflow:visible" viewBox="0 0 96 245" aria-hidden="true">' +
+      '<svg class="w-grounded" style="left:15020px;top:1670px;width:96px;height:245px;z-index:3;pointer-events:none;overflow:visible" viewBox="0 0 96 245" aria-hidden="true">' +
         '<rect x="0" y="210" width="96" height="35" rx="4" fill="#334155"/><rect x="14" y="182" width="68" height="28" rx="4" fill="#1e293b"/>' +
         '<g transform="translate(48,182)"><g class="robot-arm1-lower">' +
           '<rect x="-14" y="-114" width="28" height="122" rx="12" fill="#f59e0b"/><rect x="-6" y="-98" width="12" height="86" rx="4" fill="#d97706"/>' +
@@ -1865,7 +1866,7 @@
           '<div class="card card-dark finale-card pop-target">' +
             '<div class="finale-top">' +
               '<div class="finale-avatar-wrap">' +
-                '<img class="finale-avatar" src="assets/images/mohamed-medhat.webp?v=3" alt="Mohamed Medhat">' +
+                '<img class="finale-avatar" src="assets/images/mohamed-medhat.webp?v=4" alt="Mohamed Medhat">' +
                 '<i class="finale-dot" aria-hidden="true"></i>' +
               '</div>' +
               '<div>' +
