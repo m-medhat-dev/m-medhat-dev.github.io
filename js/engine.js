@@ -786,7 +786,7 @@
       illusCoordsEl.textContent = 'x: ' + Math.round(pt.x) + ' · y: ' + Math.round(pt.y) + ' · ' + pt.mode;
     }
     if (venueCraneLoad || craneHoistLine) {
-      var craneRaw = (camY < 450 && camX > 5050) ? clamp((camX - 5050) / 370, 0, 1) : 0;
+      var craneRaw = (camY < 450 && camX > 4920) ? clamp((camX - 4920) / 760, 0, 1) : 0;
       craneAnim = smoothstep(craneRaw);
       var craneDropY = (1 - craneAnim) * (isMobile ? 70 : 135);
       if (craneHoistLine) craneHoistLine.setAttribute('y2', (82 + craneDropY).toFixed(2));
