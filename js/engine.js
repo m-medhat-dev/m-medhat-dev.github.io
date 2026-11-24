@@ -461,19 +461,7 @@
       };
 
       Array.prototype.forEach.call(L[0].children, function (el, i) {
-        if (el.hasAttribute && el.hasAttribute('data-scene-group')) {
-          var pStyle = el.style || {};
-          var px0 = parseFloat(pStyle.left);
-          if (isNaN(px0)) px0 = el.offsetLeft || 0;
-          var py0 = parseFloat(pStyle.top);
-          if (isNaN(py0)) py0 = el.offsetTop || 0;
-
-          Array.prototype.forEach.call(el.children, function (childEl, ci) {
-            registerElement(childEl, i + '-' + ci, px0, py0);
-          });
-        } else {
-          registerElement(el, i, 0, 0);
-        }
+        registerElement(el, i, 0, 0);
       });
     });
   }
