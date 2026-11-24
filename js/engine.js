@@ -839,10 +839,10 @@
     }
 
     if (skillRackEl) {
-      var skTrigDist = isMobile ? 280 : 400;
+      var skTrigDist = isMobile ? 340 : 640;
       if (camY >= 1120 && Math.abs(7980 - camX) <= skTrigDist) {
         if (!skillRackEl.classList.contains('bars-lit')) skillRackEl.classList.add('bars-lit');
-      } else if (camY < 900 || Math.abs(7980 - camX) > skTrigDist + 360) {
+      } else if (camY < 900 || Math.abs(7980 - camX) > skTrigDist + 120) {
         if (skillRackEl.classList.contains('bars-lit')) skillRackEl.classList.remove('bars-lit');
       }
     }
