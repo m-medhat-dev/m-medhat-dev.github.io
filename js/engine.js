@@ -54,7 +54,7 @@
   var finaleFlames = Array.prototype.slice.call(document.querySelectorAll('.finale-flame'));
 
   var craneAnim = 0;
-  var heliTarget = 0, heliAnim = 0, heliFrom = 0, heliStartT = 0, HELI_DUR = 1250;
+  var heliAnim = 0;
   var finaleAnim = 0;
 
   var eraYearEl = document.getElementById('eraYear');
@@ -796,21 +796,7 @@
     }
 
     if (heliRigWrap || heliBannerCard) {
-      var nextHeli = heliTarget;
-      if (camY < 450 && camX >= 6030 - Math.min(halfLogW * 0.72, 560) && camX <= 6030 + halfLogW + 320) {
-        nextHeli = 1;
-      } else if (camY > 650 || camX < 4800 || camX > 7400) {
-        nextHeli = 0;
-      }
-      if (nextHeli !== heliTarget) {
-        heliFrom = heliAnim;
-        heliTarget = nextHeli;
-        heliStartT = time;
-      }
-      if (heliTarget !== heliAnim) ambientActive = true;
-      var hu = heliTarget === heliAnim ? 1 : clamp((time - heliStartT) / HELI_DUR, 0, 1);
-      var he = 1 - Math.pow(1 - hu, 3);
-      heliAnim = heliFrom + (heliTarget - heliFrom) * he;
+      heliAnim = craneAnim;
       var heliMaxLift = isMobile ? 55 : 88;
       var hoverBob = 0;
       var heliRigY = -(1 - heliAnim) * heliMaxLift + hoverBob;
