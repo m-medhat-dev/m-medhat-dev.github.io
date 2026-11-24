@@ -575,15 +575,16 @@
     var dt = lastAnimTime ? clamp(time - lastAnimTime, 0, 50) : 16;
     lastAnimTime = time;
 
-    // Persistent Parked Electric Scooter (waits facing right at x=1850 before Highway, hidden while riding segIdx===1, parks facing LEFT at x=5050 waiting for return!)
+    // Persistent Parked Electric Scooter (waits facing right at x=1850 before Highway, hidden while riding, parks facing LEFT at x=5020 waiting for return!)
     if (parkedScooterEl) {
-      if (pt.segIdx === 1) {
+      var isRidingScooter = (pt.mode === 'scooter' && pt.x < 5020);
+      if (isRidingScooter) {
         parkedScooterEl.style.opacity = '0';
       } else {
-        var atNycDock = pt.segIdx > 1;
-        var scootDockX = atNycDock ? 5050 : 1850;
+        var atNycDock = pt.x >= 5020 || pt.segIdx > 1;
+        var scootDockX = atNycDock ? 5020 : 1850;
         parkedScooterEl.classList.toggle('face-left', atNycDock);
-        parkedScooterEl.style.transform = 'translate3d(' + scootDockX + 'px,720px,0)';
+        parkedScooterEl.style.transform = 'translate3d(' + scootDockX + 'px,720px,0)' + (atNycDock ? ' scaleX(-1)' : '');
         parkedScooterEl.style.opacity = '1';
       }
     }
@@ -786,7 +787,7 @@
       illusCoordsEl.textContent = 'x: ' + Math.round(pt.x) + ' · y: ' + Math.round(pt.y) + ' · ' + pt.mode;
     }
     if (venueCraneLoad || craneHoistLine) {
-      var craneRaw = (camY < 450 && camX > 4920) ? clamp((camX - 4920) / 760, 0, 1) : 0;
+      var craneRaw = (camY < 450 && camX > 4720) ? clamp((camX - 4720) / 960, 0, 1) : 0;
       craneAnim = smoothstep(craneRaw);
       var craneDropY = (1 - craneAnim) * (isMobile ? 70 : 135);
       if (craneHoistLine) craneHoistLine.setAttribute('y2', (82 + craneDropY).toFixed(2));

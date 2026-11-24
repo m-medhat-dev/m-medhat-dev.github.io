@@ -595,6 +595,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   background-size:2016px 504px;
   background-position:-1848px -336px;
   pointer-events:none;z-index:19;
+  transform-origin:50% 50%;
   will-change:transform,opacity;
 }
 .world-scooter.face-left{scale:-1 1}
