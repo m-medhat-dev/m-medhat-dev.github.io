@@ -577,7 +577,7 @@
 
     // Persistent Parked Electric Scooter (waits facing right at x=1850 before Highway, hidden while riding, parks facing LEFT at x=5020 waiting for return!)
     if (parkedScooterEl) {
-      var isRidingScooter = (pt.mode === 'scooter' && pt.x < 5020);
+      var isRidingScooter = (pt.mode === 'scooter');
       if (isRidingScooter) {
         parkedScooterEl.style.opacity = '0';
       } else {
