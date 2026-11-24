@@ -218,8 +218,8 @@
     if (skySun) {
       if (s.sun > 0.02) {
         var skyLiftY = Math.max(0, camY || 0) * 0.55 * worldScale;
-        var sunX = (isMobile ? w * 0.28 : w * 0.24) - p * w * 0.10;
-        var sunY = h * 0.26 - skyLiftY;
+        var sunX = (isMobile ? w * 0.16 - p * w * 0.08 : w * 0.24 - p * w * 0.10);
+        var sunY = (isMobile ? h * 0.11 : h * 0.26) - skyLiftY;
         var sunAlpha = s.sun.toFixed(3);
         skySun.style.display = 'block';
         skySun.style.opacity = sunAlpha;

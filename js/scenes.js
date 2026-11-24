@@ -1462,7 +1462,10 @@
     /* ==================== ZONE 0: CAIRO DAWN (X: 0 .. 1850, Y: 0) ==================== */
     // Static control hint painted cleanly on the starting Cairo Prologue asphalt (scrolls away naturally as you move forward!)
     html.push(
-      '<div class="asphalt-hint">Scroll, drag scrollbar, or press &larr; &rarr; / 1 to 7</div>'
+      '<div class="asphalt-hint">' +
+        '<span class="lbl-full">Scroll, drag scrollbar, or press &larr; &rarr; / 1 to 7</span>' +
+        '<span class="lbl-short">Swipe up to explore</span>' +
+      '</div>'
     );
 
     // Open-sky Robby-style CV Hero Header (sits cleanly in the blue sky between Pyramids left and Cairo Tower right; ZERO box covering landmarks!)

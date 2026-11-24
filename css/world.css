@@ -733,7 +733,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .exec-media-btn div{padding:9px 11px;font-size:12.5px;font-weight:700;color:#e2e8f0}
 
 /* ================= LIGHTBOX ================= */
-.lightbox{border:0;padding:0;margin:0;width:100vw;height:100vh;max-width:none;max-height:none;background:rgba(2,6,23,0);color:#fff;transition:background .34s cubic-bezier(.22,1,.36,1)}
+.lightbox{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:rgba(2,6,23,0);color:#fff;transition:background .34s cubic-bezier(.22,1,.36,1)}
 .lightbox.lb-open{background:rgba(2,6,23,.94)}
 .lightbox::backdrop{background:rgba(2,6,23,0);transition:background .34s cubic-bezier(.22,1,.36,1)}
 .lightbox.lb-open::backdrop{background:rgba(2,6,23,.92)}
@@ -759,7 +759,10 @@ button{font:inherit;color:inherit;cursor:pointer}
   .hud-btn svg{width:13px;height:13px}
   .hud-btn-ghost{display:none}
 
-  #scrollSpacer{height:21500px}
+  #scrollSpacer{height:17500px}
+
+  #skySun{scale:.75}
+  #skyClouds .sky-cloud{scale:.72}
 
   /* Constrain every wide world block inside <= 432px centered portrait viewport */
   .story-card,.billboard,.impact-monument,.smartx-wall,.pipe-box,.finale-card,.case-pillar,.cv-card,.cv-card-venue,.cv-card-squadio,.cv-monitor,.cv-skill-rack,.cv-kpi-strip,.cv-ai-eval,.cv-ai-card{width:426px}
@@ -767,7 +770,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   .cv-hero-sky h1{font-size:36px}
   .cv-hero-role{font-size:13.5px}
   .cv-hero-actions{gap:8px;margin-top:6px}
-  .hero-cta{min-width:108px;padding:8px 14px;font-size:12px}
+  .hero-cta{min-width:108px;min-height:42px;padding:10px 18px;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
   .cv-kpi-row{grid-template-columns:1fr 1fr}
   .cv-pillars{grid-template-columns:1fr}
   .sk-row{grid-template-columns:132px 1fr 34px;gap:8px}
@@ -805,6 +808,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   .mm-track{height:44px;margin-top:16px}
   .mm-svg{height:44px}
   .mm-node{width:11px;height:11px}
+  .mm-node::after{content:'';position:absolute;inset:-10px}
   .mm-node span{font-size:9px;padding:1px 5px;bottom:13px}
 
   .exec-stats,.exec-skills{grid-template-columns:1fr 1fr}
@@ -815,7 +819,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   .finale-avatar-wrap,.finale-avatar{width:50px;height:50px;flex:0 0 50px}
   .finale-cta-grid{grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
   .finale-links-row{grid-template-columns:repeat(5,1fr);gap:5px;margin-top:8px}
-  .finale-links-row .f-btn{padding:8px 4px;font-size:11px}
+  .finale-links-row .f-btn{min-height:38px;padding:9px 4px;font-size:11px;display:inline-flex;align-items:center;justify-content:center}
   .finale-thrusters{padding:0 16px;gap:5px}
   .finale-motor-svg{width:34px;height:56px}
 }
