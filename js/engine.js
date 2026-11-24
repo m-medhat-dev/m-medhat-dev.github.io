@@ -301,9 +301,9 @@
   /* ================= VIDEO PROXIMITY LOADER & SMARTX TABS ================= */
   var allVideos = Array.prototype.slice.call(document.querySelectorAll('video[data-src]'));
   var SX_DATA = [
-    { src: 'assets/videos/smartx-landing.mp4', poster: 'assets/images/smartx-landing-poster.jpg', cap: 'Animated conveyor belt landing showcase for BDS\'s SmartX IIoT system.' },
-    { src: 'assets/videos/smartx-mes.mp4', poster: 'assets/images/smartx-mes-poster.jpg', cap: 'Live smart factory floor MES, machine failures, OEE analytics, and shift schedules.' },
-    { src: 'assets/videos/smartx-landlord.mp4', poster: 'assets/images/smartx-landlord-poster.jpg', cap: 'Multi-tenant landlord control plane with per-tenant queues and gateway simulator.' }
+    { src: 'assets/videos/smartx-landing.mp4', poster: 'assets/images/thumbs/smartx-landing-poster.webp', cap: 'Animated conveyor belt landing showcase for BDS\'s SmartX IIoT system.' },
+    { src: 'assets/videos/smartx-mes.mp4', poster: 'assets/images/thumbs/smartx-mes-poster.webp', cap: 'Live smart factory floor MES, machine failures, OEE analytics, and shift schedules.' },
+    { src: 'assets/videos/smartx-landlord.mp4', poster: 'assets/images/thumbs/smartx-landlord-poster.webp', cap: 'Multi-tenant landlord control plane with per-tenant queues and gateway simulator.' }
   ];
   var sxIdx = 0;
   var sxVideo = document.getElementById('sxVideo');
@@ -369,6 +369,12 @@
       } else if (v.getAttribute('src')) {
         v.pause();
         if (mediaBox) mediaBox.classList.remove('playing');
+        var farDistX = Math.abs(wx - camX) > halfLogW * 4.4;
+        var farDistY = Math.abs(wy - camY - (wy === 720 || wy === 1870 || wy === 570 || wy === 420 ? 720 : 0)) > 1400;
+        if (farDistX || farDistY) {
+          v.removeAttribute('src');
+          v.load();
+        }
       }
     }
   }
@@ -561,6 +567,14 @@
       var off = offX || offY;
       if (off !== s.off) { s.off = off; s.el.classList.toggle('is-offscreen', off); }
     }
+
+    // Zone-based animation pausing for JS-moved world elements
+    if (heliRigWrap) heliRigWrap.classList.toggle('is-offscreen', camX < 3800 || camX > 8200 || camY > 800);
+    if (heliBannerCard) heliBannerCard.classList.toggle('is-offscreen', camX < 3800 || camX > 8200 || camY > 800);
+    if (factoryDrone) factoryDrone.classList.toggle('is-offscreen', camX < 13500 || camX > 21000 || camY < 400);
+    if (spaceRocketEl) spaceRocketEl.classList.toggle('is-offscreen', camX < 17800 || camX > 21500 || camY > 1850 || camY < -1200);
+    if (finaleRocketLoad) finaleRocketLoad.classList.toggle('is-offscreen', camX < 21800 || camY > 200);
+    if (finalePlanetEl) finalePlanetEl.classList.toggle('is-offscreen', camX < 21000 || camY > 400);
   }  var heroBobCls = '';
   var ambientActive = false;
   function renderFrame(time) {

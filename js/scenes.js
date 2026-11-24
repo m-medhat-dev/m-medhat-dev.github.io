@@ -69,9 +69,10 @@
 
   function billboardHtml(opts) {
     var themeCls = opts.theme === 'day' ? 'bb-day' : (opts.theme === 'space' ? 'bb-dark bb-space' : 'bb-dark');
+    var thumbSrc = opts.poster || opts.thumb || opts.src;
     var mediaInner = opts.kind === 'video'
-      ? '<img class="bb-poster" src="' + opts.poster + '" alt="' + opts.title + '"><video muted loop playsinline preload="none" data-src="' + opts.src + '"></video>'
-      : '<img src="' + opts.src + '" alt="' + opts.title + '">';
+      ? '<img class="bb-poster" src="' + thumbSrc + '" alt="' + opts.title + '" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-src="' + opts.src + '"></video>'
+      : '<img src="' + thumbSrc + '" alt="' + opts.title + '" loading="lazy" decoding="async">';
     return '' +
       '<figure class="billboard ' + themeCls + ' w-grounded" style="left:' + opts.x + 'px;top:' + opts.groundY + 'px;" ' +
       'data-lightbox="' + opts.kind + '" data-src="' + opts.src + '" data-wx="' + opts.x + '" data-wy="' + opts.groundY + '" tabindex="0" role="button" aria-label="Preview ' + opts.title + '">' +
@@ -335,9 +336,10 @@
 
   function monitorHtml(opts) {
     var toneCls = opts.theme === 'sky' ? 'cv-monitor-sky' : 'cv-monitor-dark';
+    var thumbSrc = opts.poster || opts.thumb || opts.src;
     var mediaInner = opts.kind === 'video'
-      ? '<img class="bb-poster" src="' + opts.poster + '" alt="' + opts.title + '"><video muted loop playsinline preload="none" data-src="' + opts.src + '"></video>'
-      : '<img src="' + opts.src + '" alt="' + opts.title + '">';
+      ? '<img class="bb-poster" src="' + thumbSrc + '" alt="' + opts.title + '" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-src="' + opts.src + '"></video>'
+      : '<img src="' + thumbSrc + '" alt="' + opts.title + '" loading="lazy" decoding="async">';
     var mountCls = (opts.rigTop || opts.rigBot) ? ' rig-mounted' : '';
     var figHtml = '<figure class="cv-monitor ' + toneCls + ' pop-target" data-lightbox="' + opts.kind + '" data-src="' + opts.src + '" tabindex="0" role="button" aria-label="Preview ' + opts.title + '">' +
       '<div class="bb-media">' + mediaInner + '</div>' +
@@ -1500,10 +1502,10 @@
       '</div>'
     );
 
-    html.push(billboardHtml({ x: 2740, groundY: 720, theme: 'day', kind: 'video', src: 'assets/videos/rentex.mp4', poster: 'assets/images/rentex-poster.jpg', title: 'Rentex Car Rental', tag: '2014', caption: 'Scroll-driven 2D highway & skyline parallax.' }));
-    html.push(billboardHtml({ x: 3300, groundY: 720, theme: 'day', kind: 'video', src: 'assets/videos/inspire.mp4', poster: 'assets/images/inspire-poster.jpg', title: 'Inspire Events', tag: '2015', caption: 'Multi-layer nature, lake & sunset scroll scene.' }));
-    html.push(billboardHtml({ x: 3860, groundY: 720, theme: 'day', kind: 'video', src: 'assets/videos/ict-misr.mp4', poster: 'assets/images/ict-misr-poster.jpg', title: 'ICT Misr', tag: '2016', caption: 'Full-viewport architectural scroll transitions.' }));
-    html.push(billboardHtml({ x: 4420, groundY: 720, theme: 'day', kind: 'image', src: 'assets/images/phommunity.webp', title: 'Phommunity', tag: 'First Full-Stack', caption: 'School, marketplace & studio booking platform.' }));
+    html.push(billboardHtml({ x: 2740, groundY: 720, theme: 'day', kind: 'video', src: 'assets/videos/rentex.mp4', poster: 'assets/images/thumbs/rentex-poster.webp', title: 'Rentex Car Rental', tag: '2014', caption: 'Scroll-driven 2D highway & skyline parallax.' }));
+    html.push(billboardHtml({ x: 3300, groundY: 720, theme: 'day', kind: 'video', src: 'assets/videos/inspire.mp4', poster: 'assets/images/thumbs/inspire-poster.webp', title: 'Inspire Events', tag: '2015', caption: 'Multi-layer nature, lake & sunset scroll scene.' }));
+    html.push(billboardHtml({ x: 3860, groundY: 720, theme: 'day', kind: 'video', src: 'assets/videos/ict-misr.mp4', poster: 'assets/images/thumbs/ict-misr-poster.webp', title: 'ICT Misr', tag: '2016', caption: 'Full-viewport architectural scroll transitions.' }));
+    html.push(billboardHtml({ x: 4420, groundY: 720, theme: 'day', kind: 'image', src: 'assets/images/phommunity.webp', thumb: 'assets/images/thumbs/phommunity.webp', title: 'Phommunity', tag: 'First Full-Stack', caption: 'School, marketplace & studio booking platform.' }));
 
     /* ==================== ZONE 2A: NEW YORK DUSK (X: 5050 .. 7200, Y: 0) ==================== */
     // NYC promenade: Tower Crane hoisting Venue (5250) + Helicopter hoisting Venue Manager NYC over Brooklyn Bridge (6030)!
@@ -1526,7 +1528,7 @@
       '</div>'
     );
 
-    html.push(monitorHtml({ x: 6030, top: 204, camY: 0, theme: 'dark', kind: 'image', src: 'assets/images/venue-manager.webp', title: 'Venue Manager NYC', tag: 'US Hospitality', caption: 'Marketing site, admin portal & mobile POS.', rigTop: heliLiftHtml(), rigWrapId: 'heliRigWrap', bannerWrapId: 'heliBannerCard' }));
+    html.push(monitorHtml({ x: 6030, top: 204, camY: 0, theme: 'dark', kind: 'image', src: 'assets/images/venue-manager.webp', thumb: 'assets/images/thumbs/venue-manager.webp', title: 'Venue Manager NYC', tag: 'US Hospitality', caption: 'Marketing site, admin portal & mobile POS.', rigTop: heliLiftHtml(), rigWrapId: 'heliRigWrap', bannerWrapId: 'heliBannerCard' }));
 
     /* ==================== ZONE 2B: VERTICAL DROP #1 MARKERS (X = 7200, Y: 0 .. 1150) ==================== */
     html.push(
@@ -1556,9 +1558,9 @@
       '</div>'
     );
 
-    html.push(monitorHtml({ x: 8740, top: 1348, camY: 1150, theme: 'dark', kind: 'video', src: 'assets/videos/salyjolie-erp.mp4', poster: 'assets/images/salyjolie-erp-poster.jpg', title: 'SalyJolie Desktop ERP', tag: 'Electron.js', caption: 'Windows desktop commerce, warehouse & analytics.', rigTop: vaultHangerHtml(280) }));
-    html.push(monitorHtml({ x: 9260, top: 1348, camY: 1150, theme: 'dark', kind: 'video', src: 'assets/videos/lazet-hala.mp4', poster: 'assets/images/lazet-hala-poster.jpg', title: 'Lazet Hala CRM', tag: 'Healthcare CRM', caption: 'Arabic & English RTL healthcare CRM dashboards.', rigTop: vaultHangerHtml(280) }));
-    html.push(monitorHtml({ x: 9780, top: 1348, camY: 1150, theme: 'dark', kind: 'video', src: 'assets/videos/tenant-erp.mp4', poster: 'assets/images/tenant-erp-poster.jpg', title: 'Tenant Accounting ERP', tag: 'Ledgers', caption: 'Real-estate property ledgers & automated reports.', rigTop: vaultHangerHtml(280) }));
+    html.push(monitorHtml({ x: 8740, top: 1348, camY: 1150, theme: 'dark', kind: 'video', src: 'assets/videos/salyjolie-erp.mp4', poster: 'assets/images/thumbs/salyjolie-erp-poster.webp', title: 'SalyJolie Desktop ERP', tag: 'Electron.js', caption: 'Windows desktop commerce, warehouse & analytics.', rigTop: vaultHangerHtml(280) }));
+    html.push(monitorHtml({ x: 9260, top: 1348, camY: 1150, theme: 'dark', kind: 'video', src: 'assets/videos/lazet-hala.mp4', poster: 'assets/images/thumbs/lazet-hala-poster.webp', title: 'Lazet Hala CRM', tag: 'Healthcare CRM', caption: 'Arabic & English RTL healthcare CRM dashboards.', rigTop: vaultHangerHtml(280) }));
+    html.push(monitorHtml({ x: 9780, top: 1348, camY: 1150, theme: 'dark', kind: 'video', src: 'assets/videos/tenant-erp.mp4', poster: 'assets/images/thumbs/tenant-erp-poster.webp', title: 'Tenant Accounting ERP', tag: 'Ledgers', caption: 'Real-estate property ledgers & automated reports.', rigTop: vaultHangerHtml(280) }));
 
     /* ==================== ZONE 3A: VERTICAL LAUNCH #1 MARKERS (X = 10400) ==================== */
     html.push(
@@ -1624,7 +1626,7 @@
       '</div>'
     );
 
-    html.push(monitorHtml({ x: 13288, top: 36, camY: -150, theme: 'sky', kind: 'image', src: 'assets/images/telgani-hero.webp', title: 'Telgani KSA (1M+ Users)', tag: '2024 to 2025', caption: 'Car rental marketplace across KSA airports & cities.' }));
+    html.push(monitorHtml({ x: 13288, top: 36, camY: -150, theme: 'sky', kind: 'image', src: 'assets/images/telgani-hero.webp', thumb: 'assets/images/thumbs/telgani-hero.webp', title: 'Telgani KSA (1M+ Users)', tag: '2024 to 2025', caption: 'Car rental marketplace across KSA airports & cities.' }));
 
     html.push(
       '<div class="w-center rig-mounted" style="left:13841px;top:56px;z-index:5" data-wx="13841" data-wy="-150">' +
@@ -1641,7 +1643,7 @@
       '</div>'
     );
 
-    html.push(monitorHtml({ x: 14394, top: 36, camY: -150, theme: 'sky', kind: 'video', src: 'assets/videos/zimam.mp4', poster: 'assets/images/zimam-poster.jpg', title: 'Zimam / Imtithal Portal', tag: '2025 to 2026', caption: 'National workforce compliance & legal doc platform.' }));
+    html.push(monitorHtml({ x: 14394, top: 36, camY: -150, theme: 'sky', kind: 'video', src: 'assets/videos/zimam.mp4', poster: 'assets/images/thumbs/zimam-poster.webp', title: 'Zimam / Imtithal Portal', tag: '2025 to 2026', caption: 'National workforce compliance & legal doc platform.' }));
 
     /* ==================== ZONE 4A: VERTICAL DROP #2 MARKERS (X = 15450) ==================== */
     html.push(
@@ -1735,7 +1737,7 @@
             '<button type="button" class="sx-tab" data-sx-idx="2">03 Tenant App</button>' +
           '</div>' +
           '<div class="sx-stage" id="sxStage" role="button" tabindex="0" aria-label="Open current SmartX video full screen">' +
-            '<img class="sx-poster" id="sxPoster" src="assets/images/smartx-landing-poster.jpg" alt="SmartX IIoT Factory Preview">' +
+            '<img class="sx-poster" id="sxPoster" src="assets/images/thumbs/smartx-landing-poster.webp" alt="SmartX IIoT Factory Preview" loading="lazy" decoding="async">' +
             '<video id="sxVideo" muted loop playsinline preload="none" data-src="assets/videos/smartx-landing.mp4"></video>' +
           '</div>' +
           '<p class="sx-caption" id="sxCaption">SmartX IIoT platform · MES, OEE &amp; multi-tenant dashboards.</p>' +
@@ -1834,7 +1836,7 @@
       '</div>'
     );
 
-    html.push(monitorHtml({ x: 20940, top: -438, camY: -600, theme: 'dark', kind: 'video', src: 'assets/videos/real-estate-agent.mp4', poster: 'assets/images/real-estate-agent-poster.jpg', title: 'Bilingual Real-Estate AI Agent', tag: 'Open Source', caption: 'Arabic + English + Arabizi · NestJS + LangGraph.', rigBot: spaceBoosterHtml(270) }));
+    html.push(monitorHtml({ x: 20940, top: -438, camY: -600, theme: 'dark', kind: 'video', src: 'assets/videos/real-estate-agent.mp4', poster: 'assets/images/thumbs/real-estate-agent-poster.webp', title: 'Bilingual Real-Estate AI Agent', tag: 'Open Source', caption: 'Arabic + English + Arabizi · NestJS + LangGraph.', rigBot: spaceBoosterHtml(270) }));
 
     html.push(
       '<div class="w-center rig-mounted" style="left:21660px;top:-470px;z-index:5" data-wx="21660" data-wy="-600">' +
