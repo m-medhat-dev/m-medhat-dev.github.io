@@ -598,7 +598,6 @@ button{font:inherit;color:inherit;cursor:pointer}
   transform-origin:50% 50%;
   will-change:transform,opacity;
 }
-.world-scooter.face-left{scale:-1 1}
 
 .world-elev{
   position:absolute;top:0;left:0;width:168px;height:168px;
