@@ -868,10 +868,10 @@ body.illustrations-only .w-grounded:has(.sign-board){display:none!important}
 #skyClouds{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;transition:opacity .3s ease}
 .sky-cloud{position:absolute;opacity:.78;will-change:transform;filter:drop-shadow(0 2px 5px rgba(148,163,184,.30))}
 @keyframes cloudDrift{from{transform:translate3d(105vw,0,0)}to{transform:translate3d(-25vw,0,0)}}
-#skyClouds .sc-1{top:6%;width:138px;height:43px;animation:cloudDrift 185s linear infinite;animation-delay:-35s}
-#skyClouds .sc-2{top:11%;width:116px;height:36px;animation:cloudDrift 225s linear infinite;animation-delay:-135s}
-#skyClouds .sc-3{top:15%;width:128px;height:40px;animation:cloudDrift 175s linear infinite;animation-delay:-85s}
-#skyClouds .sc-4{top:19%;width:105px;height:33px;animation:cloudDrift 240s linear infinite;animation-delay:-190s}
+#skyClouds .sc-1{top:6%;width:138px;height:43px;animation:cloudDrift 185s linear infinite;animation-delay:-30s}
+#skyClouds .sc-2{top:9%;width:116px;height:36px;animation:cloudDrift 225s linear infinite;animation-delay:-125s}
+#skyClouds .sc-3{top:12%;width:128px;height:40px;animation:cloudDrift 175s linear infinite;animation-delay:-125s}
+#skyClouds .sc-4{top:14%;width:105px;height:33px;animation:cloudDrift 240s linear infinite;animation-delay:-75s}
 
 /* CSS hover bobs (individual translate composes with JS transform) */
 @keyframes bobJ{from{translate:0 -7px}to{translate:0 7px}}
