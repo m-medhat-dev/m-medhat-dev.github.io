@@ -11,8 +11,8 @@
   --hud-h:64px;
   --mm-h:0px;
   --radius:20px;
-  --font:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Consolas,monospace;
+  --font:'Geist',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:'Geist Mono',ui-monospace,SFMono-Regular,Consolas,monospace;
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
