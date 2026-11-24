@@ -780,7 +780,6 @@ button{font:inherit;color:inherit;cursor:pointer}
   .card p{font-size:13.5px}
   .bb-pillars{width:210px;height:110px}
   .hw-card-pillars{width:240px;height:152px}
-  .gulf-tow-train,.nyc-tower-crane{display:none!important}
   .venue-media{height:200px}
 
   /* Dock vertical shaft markers cleanly beside the left-shifted shaft with zero hero overlap */
