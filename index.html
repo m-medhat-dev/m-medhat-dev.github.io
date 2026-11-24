@@ -19,15 +19,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/world.css?v=55">
+<link rel="stylesheet" href="css/world.css?v=56">
 <link rel="preload" as="image" href="assets/images/hero-spritesheet-right.png?v=9">
-<link rel="preload" as="image" href="assets/images/hero-spritesheet-left.png?v=9">
 <script async src="https://analytics.smartx-solutions.com/script.js" data-website-id="8c369a99-0be8-4d7b-a278-9bf2e5432f55" data-domains="m-medhat-dev.github.io"></script>
 </head>
 <body>
 
 <main id="stage" aria-label="Interactive career world">
-  <canvas id="skyCanvas" aria-hidden="true"></canvas>
+  <div id="skyBackdrop" aria-hidden="true">
+    <div id="skySun"></div>
+    <div id="skyMist"></div>
+    <div id="skyAurora"></div>
+    <svg id="skyStars" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg>
+  </div>
 <div id="skyTwinkle" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div id="skyClouds" aria-hidden="true">
   <svg class="sky-cloud sc-1" viewBox="0 0 122 38"><path d="M 12.4 38.1 A 11.9 11.9 0 0 1 11.6 14.4 L 29.6 14.1 A 18.4 18.4 0 0 1 64.5 12.0 L 73.5 15.5 A 14.0 14.0 0 0 1 99.3 21.3 L 115.4 18.7 A 10.1 10.1 0 0 1 111.6 38.1 Z" fill="#e2e8f0"/><path d="M 12.4 38.1 L 111.6 38.1 L 111.6 33.5 L 12.4 33.5 Z" fill="#cbd5e1" opacity=".7"/></svg>
@@ -53,7 +57,7 @@
   <div class="lb-body" id="lbBody"></div>
 </dialog>
 
-<script defer src="js/scenes.js?v=68"></script>
-<script defer src="js/engine.js?v=46"></script>
+<script defer src="js/scenes.js?v=69"></script>
+<script defer src="js/engine.js?v=47"></script>
 </body>
 </html>

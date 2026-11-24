@@ -1923,9 +1923,8 @@
   /* ================= 12x3 DUAL-DIRECTION ILLUSTRATED SPRITE SHEET RIG ================= */
   function buildHeroRig() {
     return '' +
-      // Dual preloaded right/left 12x3 sprite layers (instant zero-flicker direction swap)
-      '<div class="hero-sprite sprite-right"></div>' +
-      '<div class="hero-sprite sprite-left"></div>';
+      // Single illustrated 12x3 sprite sheet layer (flipped via CSS scale: -1 1 when facing left)
+      '<div class="hero-sprite"></div>';
   }
 
   function renderMinimapGeometry() {

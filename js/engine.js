@@ -11,8 +11,11 @@
   var WAYPOINTS = Scenes.WAYPOINTS;
 
   var stageEl = document.getElementById('stage');
-  var skyCanvas = document.getElementById('skyCanvas');
-  var skyCtx = skyCanvas ? skyCanvas.getContext('2d') : null;
+  var skyBackdrop = document.getElementById('skyBackdrop');
+  var skySun = document.getElementById('skySun');
+  var skyMist = document.getElementById('skyMist');
+  var skyAurora = document.getElementById('skyAurora');
+  var skyStars = document.getElementById('skyStars');
   var worldStage = document.getElementById('worldStage');
   var worldBackdrops = document.getElementById('worldBackdrops');
   var parallaxFar = document.getElementById('parallaxFar');
@@ -131,7 +134,7 @@
     };
   }
 
-  /* ================= SKY CANVAS GRADIENT, CLOUDS, STARS & AURORA ================= */
+  /* ================= SKY GRADIENT, CLOUDS, STARS & AURORA ================= */
   var SKY_STOPS = [
     { p: 0.00, top: [22, 54, 99],   mid: [72, 134, 188], bot: [248, 198, 138], stars: 0.0, clouds: 0.88, sun: 0.90, aurora: 0.0 },
     { p: 0.12, top: [19, 98, 168],  mid: [91, 177, 228], bot: [232, 241, 248], stars: 0.0, clouds: 0.92, sun: 0.95, aurora: 0.0 },
@@ -150,13 +153,15 @@
   for (var si = 0; si < 95; si++) {
     STARS.push({ rx: ((si * 0.61803398875 + 0.13) % 1), ry: ((si * 0.38196601125 + 0.07) % 0.72), r: 0.8 + (si % 3) * 0.55, tw: si * 0.9 });
   }
-  var CLOUDS = [
-    { x: 0.04, y: 0.14, w: 146, h: 27 },
-    { x: 0.34, y: 0.12, w: 158, h: 29 },
-    { x: 0.62, y: 0.15, w: 134, h: 25 },
-    { x: 0.88, y: 0.11, w: 152, h: 28 },
-    { x: 1.12, y: 0.15, w: 138, h: 26 }
-  ];
+
+  if (skyStars) {
+    var starCircles = '';
+    for (var sti = 0; sti < STARS.length; sti++) {
+      var sc = STARS[sti];
+      starCircles += '<circle cx="' + (sc.rx * 1000).toFixed(1) + '" cy="' + (sc.ry * 1000).toFixed(1) + '" r="' + sc.r.toFixed(2) + '" fill="#e2e8f0"/>';
+    }
+    skyStars.innerHTML = starCircles;
+  }
 
   function interpSky(p) {
     var a = SKY_STOPS[0], b = SKY_STOPS[SKY_STOPS.length - 1];
@@ -182,42 +187,11 @@
     };
   }
 
-  function drawEditorialCloud(ctx, x, y, w, h, alpha, warmTint) {
-    var r = h * 0.44;
-    var leftX = x - w * 0.34;
-    var rightX = x + w * 0.34;
-    var baseY = y + h * 0.45;
-    ctx.save();
-    ctx.beginPath();
-    ctx.moveTo(leftX, baseY);
-    ctx.arc(leftX, baseY - r, r, Math.PI * 0.5, Math.PI * 1.48);
-    ctx.arc(x - w * 0.10, baseY - h * 0.72, h * 0.68, Math.PI * 1.08, Math.PI * 1.88);
-    ctx.arc(x + w * 0.16, baseY - h * 0.56, h * 0.52, Math.PI * 1.18, Math.PI * 1.96);
-    ctx.arc(rightX, baseY - r * 0.85, r * 0.85, Math.PI * 1.62, Math.PI * 0.5);
-    ctx.closePath();
-    ctx.clip();
-
-    ctx.fillStyle = warmTint > 0.25
-      ? 'rgba(255, 248, 238, ' + (0.86 * alpha).toFixed(2) + ')'
-      : 'rgba(248, 250, 252, ' + (0.78 * alpha).toFixed(2) + ')';
-    ctx.fillRect(x - w, y - h * 1.5, w * 2, h * 2.5);
-
-    ctx.fillStyle = warmTint > 0.25
-      ? 'rgba(253, 186, 116, ' + (0.28 * alpha).toFixed(2) + ')'
-      : 'rgba(148, 163, 184, ' + (0.20 * alpha).toFixed(2) + ')';
-    ctx.fillRect(x - w, baseY - h * 0.22, w * 2, h * 0.40);
-    ctx.restore();
-  }
-
-  var cloudWind = 0;
-  var cloudWindBlend = 1;
-  var cloudIdleMs = 1000;
-
   var lastSkyKey = null;
   var twinkleEl = document.getElementById('skyTwinkle');
   var skyCloudsEl = document.getElementById('skyClouds');
   function drawSky(w, h, p, time, camX, camY) {
-    if (!skyCtx) return;
+    if (!skyBackdrop) return;
     var skyKey = w + '|' + h + '|' + p.toFixed(5) + '|' + (camX||0).toFixed(1) + '|' + (camY||0).toFixed(1);
     if (skyKey === lastSkyKey) return;
     lastSkyKey = skyKey;
@@ -230,71 +204,35 @@
       skyCloudsEl.style.opacity = Math.min(1, s.clouds).toFixed(2);
       skyCloudsEl.classList.toggle('is-offscreen', s.clouds <= 0.01);
     }
-    var skyLiftY = Math.max(0, camY || 0) * 0.55 * worldScale;
-    var grad = skyCtx.createLinearGradient(0, 0, 0, h);
-    grad.addColorStop(0, s.top);
-    grad.addColorStop(0.45, s.mid);
-    grad.addColorStop(0.78, s.glow);
-    grad.addColorStop(1, s.bot);
-    skyCtx.fillStyle = grad;
-    skyCtx.fillRect(0, 0, w, h);
 
-    if (s.sun > 0.08) {
-      var mistG = skyCtx.createLinearGradient(0, h * 0.56, 0, h * 0.84);
-      mistG.addColorStop(0, 'rgba(254, 243, 199, 0)');
-      mistG.addColorStop(0.55, 'rgba(254, 226, 179, ' + (0.22 * s.sun).toFixed(2) + ')');
-      mistG.addColorStop(1, 'rgba(254, 243, 199, 0)');
-      skyCtx.fillStyle = mistG;
-      skyCtx.fillRect(0, h * 0.56, w, h * 0.28);
+    skyBackdrop.style.background = 'linear-gradient(180deg, ' + s.top + ' 0%, ' + s.mid + ' 45%, ' + s.glow + ' 78%, ' + s.bot + ' 100%)';
+
+    if (skyMist) {
+      skyMist.style.opacity = (s.sun > 0.08 ? (s.sun).toFixed(3) : '0');
     }
 
-    if (s.aurora > 0.02) {
-      var ag = skyCtx.createRadialGradient(w * 0.55, h * 0.3, 20, w * 0.55, h * 0.3, w * 0.45);
-      ag.addColorStop(0, 'rgba(56, 189, 248, ' + (0.18 * s.aurora) + ')');
-      ag.addColorStop(0.5, 'rgba(99, 102, 241, ' + (0.10 * s.aurora) + ')');
-      ag.addColorStop(1, 'rgba(56, 189, 248, 0)');
-      skyCtx.fillStyle = ag;
-      skyCtx.fillRect(0, 0, w, h);
+    if (skyAurora) {
+      skyAurora.style.opacity = (s.aurora > 0.02 ? (s.aurora).toFixed(3) : '0');
     }
 
-    if (s.sun > 0.02) {
-      var sunX = (isMobile ? w * 0.28 : w * 0.24) - p * w * 0.10;
-      var sunY = h * 0.26 - skyLiftY;
-      var sunGlow = skyCtx.createRadialGradient(sunX, sunY, 18, sunX, sunY, 185);
-      sunGlow.addColorStop(0, 'rgba(253, 186, 116, ' + (0.42 * s.sun).toFixed(3) + ')');
-      sunGlow.addColorStop(0.48, 'rgba(251, 146, 60, ' + (0.14 * s.sun).toFixed(3) + ')');
-      sunGlow.addColorStop(1, 'rgba(251, 146, 60, 0)');
-      skyCtx.fillStyle = sunGlow;
-      skyCtx.beginPath();
-      skyCtx.arc(sunX, sunY, 185, 0, Math.PI * 2);
-      skyCtx.fill();
-
-      var halos = [
-        [56, 0.28, '254, 240, 138'],
-        [38, 0.50, '254, 249, 195']
-      ];
-      for (var rg = 0; rg < halos.length; rg++) {
-        skyCtx.fillStyle = 'rgba(' + halos[rg][2] + ', ' + (halos[rg][1] * s.sun).toFixed(3) + ')';
-        skyCtx.beginPath();
-        skyCtx.arc(sunX, sunY, halos[rg][0], 0, Math.PI * 2);
-        skyCtx.fill();
+    if (skySun) {
+      if (s.sun > 0.02) {
+        var skyLiftY = Math.max(0, camY || 0) * 0.55 * worldScale;
+        var sunX = (isMobile ? w * 0.28 : w * 0.24) - p * w * 0.10;
+        var sunY = h * 0.26 - skyLiftY;
+        var sunAlpha = s.sun.toFixed(3);
+        skySun.style.display = 'block';
+        skySun.style.opacity = sunAlpha;
+        skySun.style.transform = 'translate3d(' + sunX.toFixed(1) + 'px,' + sunY.toFixed(1) + 'px,0)';
+        skySun.style.background = 'radial-gradient(circle, #fffbeb 0%, #fffbeb 12.97%, rgba(254,249,195,0.50) 13%, rgba(254,249,195,0.50) 20.54%, rgba(254,240,138,0.28) 20.55%, rgba(254,240,138,0.28) 30.27%, rgba(253,186,116,0.42) 30.28%, rgba(251,146,60,0.14) 48%, rgba(251,146,60,0) 100%)';
+      } else {
+        skySun.style.display = 'none';
       }
-      skyCtx.fillStyle = 'rgba(255, 251, 235, ' + (0.96 * s.sun).toFixed(3) + ')';
-      skyCtx.beginPath();
-      skyCtx.arc(sunX, sunY, 24, 0, Math.PI * 2);
-      skyCtx.fill();
     }
 
-    if (s.stars > 0.02) {
-      var starCount = isMobile ? 48 : STARS.length;
-      for (var i = 0; i < starCount; i++) {
-        var st = STARS[i];
-        var a = s.stars * (0.45 + 0.55 * Math.sin(st.tw));
-        skyCtx.fillStyle = 'rgba(226, 232, 240, ' + a.toFixed(2) + ')';
-        skyCtx.beginPath();
-        skyCtx.arc(st.rx * w, st.ry * h, st.r, 0, Math.PI * 2);
-        skyCtx.fill();
-      }
+    if (skyStars) {
+      skyStars.style.opacity = Math.min(1, s.stars).toFixed(2);
+      skyStars.classList.toggle('is-offscreen', s.stars <= 0.01);
     }
   }
 
@@ -369,7 +307,7 @@
       } else if (v.getAttribute('src')) {
         v.pause();
         if (mediaBox) mediaBox.classList.remove('playing');
-        var farDistX = Math.abs(wx - camX) > halfLogW * 4.4;
+        var farDistX = Math.abs(wx - camX) > halfLogW * 2.8;
         var farDistY = Math.abs(wy - camY - (wy === 720 || wy === 1870 || wy === 570 || wy === 420 ? 720 : 0)) > 1400;
         if (farDistX || farDistY) {
           v.removeAttribute('src');
@@ -408,13 +346,7 @@
     viewW = window.innerWidth;
     viewH = window.innerHeight;
     isMobile = viewW <= 767;
-    if (skyCanvas) {
-      var dpr = 1;
-      skyCanvas.width = Math.round(viewW * dpr);
-      skyCanvas.height = Math.round(viewH * dpr);
-      if (skyCtx) skyCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      lastSkyKey = null;
-    }
+    lastSkyKey = null;
     var stageH = 808;
     worldScale = isMobile
       ? Math.min(viewH / stageH, viewW / 468)
