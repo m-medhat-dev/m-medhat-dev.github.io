@@ -202,7 +202,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ide-badge .ide-arrow{color:#f59e0b;font-weight:700;padding:0 4px}
 
 /* ================= MEDIA BILLBOARDS & MONITORS ================= */
-.billboard{display:flex;flex-direction:column;align-items:center;cursor:pointer;width:380px}
+.billboard{display:flex;flex-direction:column;align-items:center;pointer-events:none;cursor:default;width:380px}
 .billboard:focus,.cv-monitor:focus,#sxStage:focus{outline:none}
 .billboard:focus-visible .bb-screen,.cv-monitor:focus-visible,#sxStage:focus-visible{
   outline:3px solid #38bdf8;outline-offset:4px;
@@ -213,7 +213,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 }
 .bb-screen{
   width:100%;border-radius:18px;overflow:hidden;
-  position:relative;
+  position:relative;pointer-events:auto;cursor:pointer;
 }
 
 .bb-day .bb-screen{background:#ffffff;color:var(--ink-light);border:4px solid #1e293b;box-shadow:0 22px 46px rgba(15,23,42,.22)}
