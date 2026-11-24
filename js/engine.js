@@ -47,9 +47,12 @@
   var heliCableL = document.getElementById('heliCableL');
   var heliCableR = document.getElementById('heliCableR');
   var heliClamps = document.getElementById('heliClamps');
+  var finaleRocketLoad = document.getElementById('finaleRocketLoad');
+  var finaleFlames = Array.prototype.slice.call(document.querySelectorAll('.finale-flame'));
 
-  var craneTarget = 0, craneAnim = 0, craneFrom = 0, craneStartT = 0, CRANE_DUR = 1150;
+  var craneAnim = 0;
   var heliTarget = 0, heliAnim = 0, heliFrom = 0, heliStartT = 0, HELI_DUR = 1250;
+  var finaleTarget = 0, finaleAnim = 0, finaleFrom = 0, finaleStartT = 0, FINALE_DUR = 1350;
 
   var eraYearEl = document.getElementById('eraYear');
   var eraTitleEl = document.getElementById('eraTitle');
@@ -773,20 +776,8 @@
       illusCoordsEl.textContent = 'x: ' + Math.round(pt.x) + ' · y: ' + Math.round(pt.y) + ' · ' + pt.mode;
     }
     if (venueCraneLoad || craneHoistLine) {
-      var nextCrane = craneTarget;
-      if (camY < 450 && camX >= 5250 - Math.min(halfLogW * 0.72, 560) && camX <= 5250 + halfLogW + 320) {
-        nextCrane = 1;
-      } else if (camY > 650 || camX < 4150 || camX > 7000) {
-        nextCrane = 0;
-      }
-      if (nextCrane !== craneTarget) {
-        craneFrom = craneAnim;
-        craneTarget = nextCrane;
-        craneStartT = time;
-      }
-      var cu = craneTarget === craneAnim ? 1 : clamp((time - craneStartT) / CRANE_DUR, 0, 1);
-      var ce = 1 - Math.pow(1 - cu, 3);
-      craneAnim = craneFrom + (craneTarget - craneFrom) * ce;
+      var craneRaw = (camY < 450 && camX > 5050) ? clamp((camX - 5050) / 370, 0, 1) : 0;
+      craneAnim = smoothstep(craneRaw);
       var craneDropY = (1 - craneAnim) * (isMobile ? 70 : 135);
       if (craneHoistLine) craneHoistLine.setAttribute('y2', (82 + craneDropY).toFixed(2));
       if (craneHookGroup) craneHookGroup.setAttribute('transform', 'translate(0,' + craneDropY.toFixed(2) + ')');
@@ -808,15 +799,42 @@
       var hu = heliTarget === heliAnim ? 1 : clamp((time - heliStartT) / HELI_DUR, 0, 1);
       var he = 1 - Math.pow(1 - hu, 3);
       heliAnim = heliFrom + (heliTarget - heliFrom) * he;
-      var heliMaxLift = isMobile ? 105 : 175;
-      var hoverBob = heliAnim > 0.05 ? Math.sin(time * 0.0024) * 3.5 * heliAnim : 0;
+      var heliMaxLift = isMobile ? 55 : 88;
+      var hoverBob = Math.sin(time * 0.0024) * 3.0;
       var heliRigY = -(1 - heliAnim) * heliMaxLift + hoverBob;
-      var cablePullY = -(1 - heliAnim) * 24;
+      var cablePullY = -(1 - heliAnim) * 18;
       if (heliRigWrap) heliRigWrap.style.transform = 'translate3d(0,' + heliRigY.toFixed(2) + 'px,0)';
       if (heliBannerCard) heliBannerCard.style.transform = 'translate3d(0,' + cablePullY.toFixed(2) + 'px,0)';
       if (heliCableL) heliCableL.setAttribute('y2', (102 + cablePullY).toFixed(2));
       if (heliCableR) heliCableR.setAttribute('y2', (102 + cablePullY).toFixed(2));
       if (heliClamps) heliClamps.setAttribute('transform', 'translate(0,' + cablePullY.toFixed(2) + ')');
+    }
+
+    if (finaleRocketLoad) {
+      var nextFinale = finaleTarget;
+      if (camY < -200 && camX >= 23700 - Math.min(halfLogW * 0.85, 680)) {
+        nextFinale = 1;
+      } else if (camX < 22400 || camY > 0) {
+        nextFinale = 0;
+      }
+      if (nextFinale !== finaleTarget) {
+        finaleFrom = finaleAnim;
+        finaleTarget = nextFinale;
+        finaleStartT = time;
+      }
+      var fu = finaleTarget === finaleAnim ? 1 : clamp((time - finaleStartT) / FINALE_DUR, 0, 1);
+      var fe = 1 - Math.pow(1 - fu, 3);
+      finaleAnim = finaleFrom + (finaleTarget - finaleFrom) * fe;
+      var finaleStartY = isMobile ? 240 : 320;
+      var finaleHover = finaleAnim > 0.08 ? Math.sin(time * 0.0024) * 3.0 * finaleAnim : 0;
+      var finaleY = (1 - finaleAnim) * finaleStartY + finaleHover;
+      var finaleOp = clamp(finaleAnim * 3.2, 0, 1);
+      var boostScale = 1 + Math.sin(finaleAnim * Math.PI) * 0.55;
+      finaleRocketLoad.style.transform = 'translate3d(0,' + finaleY.toFixed(2) + 'px,0)';
+      finaleRocketLoad.style.opacity = finaleOp.toFixed(3);
+      for (var fi = 0; fi < finaleFlames.length; fi++) {
+        finaleFlames[fi].setAttribute('transform', 'scale(1,' + boostScale.toFixed(3) + ')');
+      }
     }
 
     if (skillRackEl) {

@@ -171,6 +171,31 @@
       '</svg>';
   }
 
+  function finaleThrustersHtml() {
+    var flameDelays = ['0s', '-0.18s', '-0.08s', '-0.24s', '-0.12s'];
+    var smokeDelays = ['0s', '-0.45s', '-0.20s', '-0.60s', '-0.32s'];
+    var cells = '';
+    for (var i = 0; i < 5; i++) {
+      cells +=
+        '<div class="finale-motor-cell">' +
+          '<svg class="finale-motor-svg" viewBox="-22 0 44 76" aria-hidden="true">' +
+            '<rect x="-15" y="0" width="30" height="7" rx="2" fill="#334155"/>' +
+            '<rect x="-12" y="6" width="24" height="4" rx="1.5" fill="#38bdf8" opacity=".78"/>' +
+            '<polygon points="-10,10 10,10 14,22 -14,22" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>' +
+            '<g class="finale-flame">' +
+              '<g class="rocket-flame-flicker" style="animation-delay:' + flameDelays[i] + '">' +
+                '<path d="M-8 22 Q0 48 8 22 Z" fill="#f59e0b" opacity=".92"/>' +
+                '<path d="M-4.5 22 Q0 38 4.5 22 Z" fill="#fef08a"/>' +
+              '</g>' +
+            '</g>' +
+            '<g class="rocket-smoke-1" style="animation-delay:' + smokeDelays[i] + '"><circle cx="-4" cy="34" r="5.5" fill="#cbd5e1"/><circle cx="5" cy="38" r="4.5" fill="#e2e8f0"/></g>' +
+            '<g class="rocket-smoke-2" style="animation-delay:' + smokeDelays[i] + '"><circle cx="3" cy="34" r="5" fill="#94a3b8"/><circle cx="-5" cy="39" r="4.5" fill="#cbd5e1"/></g>' +
+          '</svg>' +
+        '</div>';
+    }
+    return '<div class="finale-thrusters" aria-hidden="true">' + cells + '</div>';
+  }
+
   function heliLiftHtml() {
     return '' +
       '<svg class="rig-svg-top" style="top:-102px;width:290px;height:106px" viewBox="0 0 290 106" aria-hidden="true">' +
@@ -1448,6 +1473,10 @@
             '<div class="cv-hero-stat"><b>12+ Yrs</b><span>Backend &amp; Full-Stack</span></div>' +
             '<div class="cv-hero-stat"><b>Giza, Egypt</b><span>EMEA &amp; US Remote</span></div>' +
           '</div>' +
+          '<div class="cv-hero-actions">' +
+            '<a class="hero-cta hero-cta-classic" href="classic.html"><span>Classic View</span></a>' +
+            '<a class="hero-cta hero-cta-cv" href="assets/cv/cv-node.pdf" target="_blank" rel="noopener"><span>CV</span></a>' +
+          '</div>' +
         '</div>' +
       '</div>'
     );
@@ -1831,31 +1860,34 @@
 
     /* ==================== ZONE 6: FINALE LANDING PAD (X: 23700, Y: -600) ==================== */
     html.push(
-      '<div class="w-center finale-wrap" style="left:23700px;top:-348px;z-index:5" data-wx="23700" data-wy="-600">' +
-        '<div class="card card-dark finale-card pop-target">' +
-          '<div class="finale-top">' +
-            '<div class="finale-avatar-wrap">' +
-              '<img class="finale-avatar" src="assets/images/mohamed-medhat.webp?v=2" alt="Mohamed Medhat">' +
-              '<i class="finale-dot" aria-hidden="true"></i>' +
+      '<div class="w-center rig-mounted finale-wrap" style="left:23700px;top:-348px;z-index:5" data-wx="23700" data-wy="-600">' +
+        '<div id="finaleRocketLoad" class="rig-anim-load finale-rocket-load" style="transform:translate3d(0,320px,0);opacity:0">' +
+          '<div class="card card-dark finale-card pop-target">' +
+            '<div class="finale-top">' +
+              '<div class="finale-avatar-wrap">' +
+                '<img class="finale-avatar" src="assets/images/mohamed-medhat.webp?v=3" alt="Mohamed Medhat">' +
+                '<i class="finale-dot" aria-hidden="true"></i>' +
+              '</div>' +
+              '<div>' +
+                '<p class="c-eyebrow" style="margin-bottom:4px">Available Now</p>' +
+                '<h2 style="font-size:23px;margin-bottom:2px">Mohamed Medhat Kamal</h2>' +
+                '<span style="font-size:12.5px;color:#94a3b8">Senior Software Engineer · Giza, Egypt (GMT+2)</span>' +
+              '</div>' +
             '</div>' +
-            '<div>' +
-              '<p class="c-eyebrow" style="margin-bottom:4px">Available Now</p>' +
-              '<h2 style="font-size:23px;margin-bottom:2px">Mohamed Medhat Kamal</h2>' +
-              '<span style="font-size:12.5px;color:#94a3b8">Senior Software Engineer · Giza, Egypt (GMT+2)</span>' +
+            '<p>Open to Senior Backend, Full-Stack, AI Engineer, and Forward-Deployed Engineering roles (Full-Time or B2B Remote across EMEA &amp; US timezones).</p>' +
+            '<div class="finale-cta-grid">' +
+              '<a class="f-btn primary" href="mailto:m.medhat.developer@gmail.com">Email Me</a>' +
+              '<a class="f-btn primary" href="https://calendly.com/m-medhat-developer/let-s-talk" target="_blank" rel="noopener">Book a 20-Min Call</a>' +
+            '</div>' +
+            '<div class="finale-links-row">' +
+              '<a class="f-btn" href="https://www.linkedin.com/in/mohamed-medhat-4b646b165/" target="_blank" rel="noopener">LinkedIn</a>' +
+              '<a class="f-btn" href="https://github.com/m-medhat-dev" target="_blank" rel="noopener">GitHub</a>' +
+              '<a class="f-btn" href="assets/cv/cv-node.pdf" target="_blank" rel="noopener">CV</a>' +
+              '<a class="f-btn" href="classic.html">Classic</a>' +
+              '<button type="button" class="f-btn" id="replayJourneyBtn">Replay</button>' +
             '</div>' +
           '</div>' +
-          '<p>Open to Senior Backend, Full-Stack, AI Engineer, and Forward-Deployed Engineering roles (Full-Time or B2B Remote across EMEA &amp; US timezones).</p>' +
-          '<div class="finale-cta-grid">' +
-            '<a class="f-btn primary" href="mailto:m.medhat.developer@gmail.com">Email Me</a>' +
-            '<a class="f-btn primary" href="https://calendly.com/m-medhat-developer/let-s-talk" target="_blank" rel="noopener">Book a 20-Min Call</a>' +
-          '</div>' +
-          '<div class="finale-links-row">' +
-            '<a class="f-btn" href="https://www.linkedin.com/in/mohamed-medhat-4b646b165/" target="_blank" rel="noopener">LinkedIn</a>' +
-            '<a class="f-btn" href="https://github.com/m-medhat-dev" target="_blank" rel="noopener">GitHub</a>' +
-            '<a class="f-btn" href="assets/cv/cv-node.pdf" download="Mohamed Medhat CV.pdf">CV</a>' +
-            '<a class="f-btn" href="classic.html">Classic</a>' +
-            '<button type="button" class="f-btn" id="replayJourneyBtn">Replay</button>' +
-          '</div>' +
+          finaleThrustersHtml() +
         '</div>' +
       '</div>'
     );
