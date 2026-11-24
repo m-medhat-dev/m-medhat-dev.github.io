@@ -224,7 +224,7 @@
         skySun.style.display = 'block';
         skySun.style.opacity = sunAlpha;
         skySun.style.transform = 'translate3d(' + sunX.toFixed(1) + 'px,' + sunY.toFixed(1) + 'px,0)';
-        skySun.style.background = 'radial-gradient(circle, #fffbeb 0%, #fffbeb 12.97%, rgba(254,249,195,0.50) 13%, rgba(254,249,195,0.50) 20.54%, rgba(254,240,138,0.28) 20.55%, rgba(254,240,138,0.28) 30.27%, rgba(253,186,116,0.42) 30.28%, rgba(251,146,60,0.14) 48%, rgba(251,146,60,0) 100%)';
+        skySun.style.background = 'radial-gradient(circle, #fffbeb 0%, #fffbeb 9.23%, rgba(254,249,195,0.50) 9.24%, rgba(254,249,195,0.50) 14.62%, rgba(254,240,138,0.28) 14.63%, rgba(254,240,138,0.28) 21.54%, rgba(253,186,116,0.42) 21.55%, rgba(251,146,60,0.14) 37.69%, rgba(251,146,60,0) 71.15%, rgba(251,146,60,0) 100%)';
       } else {
         skySun.style.display = 'none';
       }
