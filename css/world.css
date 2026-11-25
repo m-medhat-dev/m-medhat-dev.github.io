@@ -745,6 +745,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lb-close svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
 /* ================= UNIFIED PORTRAIT MOBILE GAME WORLD (<= 767px) ================= */
+
+/* Phone landscape touch mode */
+@media (pointer: coarse) and (max-height: 540px) {
+  html, body { position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh; overflow: hidden; overscroll-behavior: none; touch-action: none; }
+  #scrollSpacer { display: none; }
+  .lightbox, .lightbox .lb-body, .exec-modal { touch-action: pan-y pinch-zoom; overscroll-behavior: contain; }
+  .cv-card, .cv-card-sky, .cv-card-dark, .billboard .bb-screen, .cv-monitor, .cv-hero-stat, .hero-cta { box-shadow: 0 4px 12px rgba(0,0,0,.22) !important; }
+}
+
 @media(max-width:767px){
   html, body { position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh; overflow: hidden; overscroll-behavior: none; touch-action: none; }
   .lightbox, .lightbox .lb-body, .exec-modal { touch-action: pan-y pinch-zoom; overscroll-behavior: contain; }

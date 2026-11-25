@@ -198,8 +198,8 @@
   var skyCloudsEl = document.getElementById('skyClouds');
   function drawSky(w, h, p, time, camX, camY) {
     if (!skyBackdrop) return;
-    var pStr = isMobile ? p.toFixed(3) : p.toFixed(5);
-    var camYStr = isMobile ? (Math.round((camY || 0) / 8) * 8) : (camY || 0).toFixed(1);
+    var pStr = isTouchDevice ? p.toFixed(3) : p.toFixed(5);
+    var camYStr = isTouchDevice ? (Math.round((camY || 0) / 8) * 8) : (camY || 0).toFixed(1);
     var skyKey = w + '|' + h + '|' + pStr + '|' + (camX || 0).toFixed(1) + '|' + camYStr;
     if (skyKey === lastSkyKey) return;
     lastSkyKey = skyKey;
@@ -283,7 +283,7 @@
 
   function updateVideos(camX, camY, halfLogW) {
     if (document.body.classList.contains('illustrations-only')) return;
-    if (isMobile) {
+    if (isTouchDevice) {
       // On phones, keep crisp posters in the 2D world and open video fullscreen on tap
       for (var m = 0; m < allVideos.length; m++) {
         var mv = allVideos[m];
@@ -352,6 +352,11 @@
   var viewW = window.innerWidth;
   var viewH = window.innerHeight;
   var isMobile = viewW <= 767;
+  var isTouchDevice = false;
+  function checkTouchDevice() {
+    return isMobile || (Boolean(window.matchMedia && window.matchMedia('(pointer: coarse)').matches) && Math.min(viewW, viewH) <= 767);
+  }
+  isTouchDevice = checkTouchDevice();
   var worldScale = 1;
   var halfLogW = 720;
 
@@ -377,6 +382,7 @@
     viewW = window.innerWidth;
     viewH = window.innerHeight;
     isMobile = viewW <= 767;
+    isTouchDevice = checkTouchDevice();
     lastSkyKey = null;
     var stageH = 808;
     worldScale = isMobile
@@ -392,7 +398,7 @@
   resize();
 
   function readScroll() {
-    if (isMobile) return;
+    if (isTouchDevice) return;
     var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     targetProgress = clamp(window.scrollY / maxScroll, 0, 1);
     wake();
@@ -904,7 +910,7 @@
     var dt = clamp(now - lastTickTime, 1, 64);
     lastTickTime = now;
 
-    if (isMobile && !touchDragging && Math.abs(touchVel) > 0.00002) {
+    if (isTouchDevice && !touchDragging && Math.abs(touchVel) > 0.00002) {
       targetProgress = clamp(targetProgress + touchVel * (dt / 16), 0, 1);
       touchVel *= Math.pow(0.935, dt / 16);
       if (targetProgress <= 0 || targetProgress >= 1) touchVel = 0;
@@ -915,7 +921,7 @@
     if (Math.abs(diff) < 0.00005) currentProgress = targetProgress;
     else currentProgress += diff * 0.14;
     renderFrame(time);
-    if (currentProgress !== targetProgress || ambientActive || (isMobile && Math.abs(touchVel) > 0)) wake();
+    if (currentProgress !== targetProgress || ambientActive || (isTouchDevice && Math.abs(touchVel) > 0)) wake();
     else lastAnimTime = 0;
   }
   renderFrame(performance.now());
@@ -924,7 +930,7 @@
   /* ================= JUMP & KEYBOARD NAVIGATION ================= */
   function jumpToProgress(p, immediate) {
     p = clamp(p, 0, 1);
-    if (isMobile) {
+    if (isTouchDevice) {
       touchVel = 0;
       targetProgress = p;
       if (immediate) {
@@ -962,7 +968,7 @@
 
   /* ================= MOBILE HORIZONTAL SWIPE INERTIA ================= */
   window.addEventListener('touchstart', function (e) {
-    if (!isMobile) return;
+    if (!isTouchDevice) return;
     if ((lb && lb.open) || (execModal && execModal.open)) return;
     if (!e.touches || e.touches.length === 0) return;
     var t = e.touches[0];
@@ -975,7 +981,7 @@
   }, { passive: true });
 
   window.addEventListener('touchmove', function (e) {
-    if (!isMobile || !touchDragging) return;
+    if (!isTouchDevice || !touchDragging) return;
     if ((lb && lb.open) || (execModal && execModal.open)) return;
     if (!e.touches || e.touches.length === 0) return;
     var t = e.touches[0];
@@ -996,7 +1002,7 @@
   }, { passive: false });
 
   function endTouch() {
-    if (!isMobile || !touchDragging) return;
+    if (!isTouchDevice || !touchDragging) return;
     touchDragging = false;
     if (Math.abs(touchVel) > 0.00005) wake();
   }
