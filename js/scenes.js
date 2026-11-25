@@ -71,8 +71,8 @@
     var themeCls = opts.theme === 'day' ? 'bb-day' : (opts.theme === 'space' ? 'bb-dark bb-space' : 'bb-dark');
     var thumbSrc = opts.poster || opts.thumb || opts.src;
     var mediaInner = opts.kind === 'video'
-      ? '<img class="bb-poster" src="' + thumbSrc + '" alt="' + opts.title + '" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-src="' + opts.src + '"></video>'
-      : '<img src="' + thumbSrc + '" alt="' + opts.title + '" loading="lazy" decoding="async">';
+      ? '<img class="bb-poster" src="' + thumbSrc + '" alt="' + opts.title + '" decoding="async"><video muted loop playsinline preload="none" data-src="' + opts.src + '"></video>'
+      : '<img src="' + thumbSrc + '" alt="' + opts.title + '" decoding="async">';
     return '' +
       '<figure class="billboard ' + themeCls + ' w-grounded" style="left:' + opts.x + 'px;top:' + opts.groundY + 'px;" ' +
       'data-lightbox="' + opts.kind + '" data-src="' + opts.src + '" data-wx="' + opts.x + '" data-wy="' + opts.groundY + '" tabindex="0" role="button" aria-label="Preview ' + opts.title + '">' +
@@ -342,8 +342,8 @@
     var toneCls = opts.theme === 'sky' ? 'cv-monitor-sky' : 'cv-monitor-dark';
     var thumbSrc = opts.poster || opts.thumb || opts.src;
     var mediaInner = opts.kind === 'video'
-      ? '<img class="bb-poster" src="' + thumbSrc + '" alt="' + opts.title + '" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-src="' + opts.src + '"></video>'
-      : '<img src="' + thumbSrc + '" alt="' + opts.title + '" loading="lazy" decoding="async">';
+      ? '<img class="bb-poster" src="' + thumbSrc + '" alt="' + opts.title + '" decoding="async"><video muted loop playsinline preload="none" data-src="' + opts.src + '"></video>'
+      : '<img src="' + thumbSrc + '" alt="' + opts.title + '" decoding="async">';
     var mountCls = (opts.rigTop || opts.rigBot) ? ' rig-mounted' : '';
     var figHtml = '<figure class="cv-monitor ' + toneCls + ' pop-target" data-lightbox="' + opts.kind + '" data-src="' + opts.src + '" tabindex="0" role="button" aria-label="Preview ' + opts.title + '">' +
       '<div class="bb-media">' + mediaInner + '</div>' +
@@ -1744,7 +1744,7 @@
             '<button type="button" class="sx-tab" data-sx-idx="2">03 Tenant App</button>' +
           '</div>' +
           '<div class="sx-stage" id="sxStage" role="button" tabindex="0" aria-label="Open current SmartX video full screen">' +
-            '<img class="sx-poster" id="sxPoster" src="assets/images/thumbs/smartx-landing-poster.webp" alt="SmartX IIoT Factory Preview" loading="lazy" decoding="async">' +
+            '<img class="sx-poster" id="sxPoster" src="assets/images/thumbs/smartx-landing-poster.webp" alt="SmartX IIoT Factory Preview" decoding="async">' +
             '<video id="sxVideo" muted loop playsinline preload="none" data-src="assets/videos/smartx-landing.mp4"></video>' +
           '</div>' +
           '<p class="sx-caption" id="sxCaption">SmartX IIoT platform · MES, OEE &amp; multi-tenant dashboards.</p>' +

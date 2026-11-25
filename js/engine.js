@@ -296,28 +296,52 @@
       var holder = v.closest('[data-wx]');
       var wx = holder ? Number(holder.dataset.wx) : camX;
       var wy = holder ? Number(holder.dataset.wy || camY) : camY;
-      var nearX = Math.abs(wx - camX) < halfLogW + 460;
-      var nearY = Math.abs(wy - camY - (wy === 720 || wy === 1870 || wy === 570 || wy === 420 ? 720 : 0)) < 750;
+      var yOffset = (wy === 720 || wy === 1870 || wy === 570 || wy === 420) ? 720 : 0;
+      var dx = Math.abs(wx - camX);
+      var dy = Math.abs(wy - camY - yOffset);
       var mediaBox = v.closest('.bb-media, .sx-stage');
-      if (nearX && nearY) {
-        if (!v.getAttribute('src')) v.src = v.dataset.src;
+
+      var inPreload = dx < 2.4 * halfLogW && dy < 1100;
+      var inPlay = dx < 1.3 * halfLogW && dy < 850;
+      var inUnload = dx > 3.6 * halfLogW || dy > 1600;
+
+      if (inPlay) {
+        if (!v.getAttribute('src')) {
+          v.src = v.dataset.src;
+          v.load();
+        }
         if (v.paused) {
           (function (box, vid) {
             var p = vid.play();
-            if (p && p.then) p.then(function () { if (box) box.classList.add('playing'); }).catch(function () {});
+            if (p && p.then) {
+              p.then(function () {
+                if (box) box.classList.add('playing');
+              }).catch(function () {});
+            }
           })(mediaBox, v);
         } else if (mediaBox && !mediaBox.classList.contains('playing')) {
           mediaBox.classList.add('playing');
         }
-      } else if (v.getAttribute('src')) {
-        v.pause();
+      } else if (inPreload) {
+        // Preload zone: attach src and buffer first frame without playing
+        if (!v.getAttribute('src')) {
+          v.src = v.dataset.src;
+          v.load();
+        }
+        if (!v.paused) v.pause();
         if (mediaBox) mediaBox.classList.remove('playing');
-        var farDistX = Math.abs(wx - camX) > halfLogW * 2.8;
-        var farDistY = Math.abs(wy - camY - (wy === 720 || wy === 1870 || wy === 570 || wy === 420 ? 720 : 0)) > 1400;
-        if (farDistX || farDistY) {
+      } else if (inUnload) {
+        // Unload zone: pause, remove src and free decoders; poster remains visible underneath
+        if (v.getAttribute('src')) {
+          v.pause();
           v.removeAttribute('src');
           v.load();
         }
+        if (mediaBox) mediaBox.classList.remove('playing');
+      } else {
+        // Pause zone (between play/preload and unload): pause playback but keep buffer
+        if (!v.paused) v.pause();
+        if (mediaBox) mediaBox.classList.remove('playing');
       }
     }
   }
