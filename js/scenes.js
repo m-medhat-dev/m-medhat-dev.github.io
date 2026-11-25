@@ -761,7 +761,7 @@
 
         // Iconic Egyptian Felucca Sailboats gliding in clear Nile vistas
         feluccaSvg(1140, 414, 1.05, false) +
-        feluccaSvg(1585, 422, 0.94, true) +
+        feluccaSvg(1895, 422, 0.94, true) +
         feluccaSvg(2545, 418, 0.90, false) +
       '</svg>'
     );
