@@ -746,6 +746,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* ================= UNIFIED PORTRAIT MOBILE GAME WORLD (<= 767px) ================= */
 @media(max-width:767px){
+  html, body { position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh; overflow: hidden; overscroll-behavior: none; touch-action: none; }
+  .lightbox, .lightbox .lb-body, .exec-modal { touch-action: pan-y pinch-zoom; overscroll-behavior: contain; }
+  .cv-card, .cv-card-sky, .cv-card-dark, .billboard .bb-screen, .cv-monitor, .cv-hero-stat, .hero-cta { box-shadow: 0 4px 12px rgba(0,0,0,.22) !important; }
   :root{--hud-h:54px;--mm-h:0px}
   .lbl-short{display:inline}
   .lbl-full{display:none}
@@ -759,7 +762,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   .hud-btn svg{width:13px;height:13px}
   .hud-btn-ghost{display:none}
 
-  #scrollSpacer{height:17500px}
+  #scrollSpacer{display:none}
 
   #skySun{scale:.75}
   #skyClouds .sky-cloud{scale:.72}

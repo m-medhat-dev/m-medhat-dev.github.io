@@ -1468,7 +1468,7 @@
     html.push(
       '<div class="asphalt-hint">' +
         '<span class="lbl-full">Scroll, drag scrollbar, or press &larr; &rarr; / 1 to 7</span>' +
-        '<span class="lbl-short">Swipe up to explore</span>' +
+        '<span class="lbl-short">Swipe left to explore</span>' +
       '</div>'
     );
 

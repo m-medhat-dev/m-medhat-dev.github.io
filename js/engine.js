@@ -198,7 +198,9 @@
   var skyCloudsEl = document.getElementById('skyClouds');
   function drawSky(w, h, p, time, camX, camY) {
     if (!skyBackdrop) return;
-    var skyKey = w + '|' + h + '|' + p.toFixed(5) + '|' + (camX||0).toFixed(1) + '|' + (camY||0).toFixed(1);
+    var pStr = isMobile ? p.toFixed(3) : p.toFixed(5);
+    var camYStr = isMobile ? (Math.round((camY || 0) / 8) * 8) : (camY || 0).toFixed(1);
+    var skyKey = w + '|' + h + '|' + pStr + '|' + (camX || 0).toFixed(1) + '|' + camYStr;
     if (skyKey === lastSkyKey) return;
     lastSkyKey = skyKey;
     var s = interpSky(p);
@@ -390,6 +392,7 @@
   resize();
 
   function readScroll() {
+    if (isMobile) return;
     var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     targetProgress = clamp(window.scrollY / maxScroll, 0, 1);
     wake();
@@ -884,16 +887,35 @@
   }
 
   var loopId;
+  var touchStartX = 0;
+  var touchStartY = 0;
+  var lastTouchX = 0;
+  var lastTouchT = 0;
+  var touchDragging = false;
+  var touchVel = 0;
+  var lastTickTime = performance.now();
+
   function wake() {
     if (!loopId && typeof tick === 'function') loopId = requestAnimationFrame(tick);
   }
   function tick(time) {
     loopId = 0;
+    var now = time || performance.now();
+    var dt = clamp(now - lastTickTime, 1, 64);
+    lastTickTime = now;
+
+    if (isMobile && !touchDragging && Math.abs(touchVel) > 0.00002) {
+      targetProgress = clamp(targetProgress + touchVel * (dt / 16), 0, 1);
+      touchVel *= Math.pow(0.935, dt / 16);
+      if (targetProgress <= 0 || targetProgress >= 1) touchVel = 0;
+      if (Math.abs(touchVel) <= 0.00002) touchVel = 0;
+    }
+
     var diff = targetProgress - currentProgress;
     if (Math.abs(diff) < 0.00005) currentProgress = targetProgress;
     else currentProgress += diff * 0.14;
     renderFrame(time);
-    if (currentProgress !== targetProgress || ambientActive) wake();
+    if (currentProgress !== targetProgress || ambientActive || (isMobile && Math.abs(touchVel) > 0)) wake();
     else lastAnimTime = 0;
   }
   renderFrame(performance.now());
@@ -902,6 +924,23 @@
   /* ================= JUMP & KEYBOARD NAVIGATION ================= */
   function jumpToProgress(p, immediate) {
     p = clamp(p, 0, 1);
+    if (isMobile) {
+      touchVel = 0;
+      targetProgress = p;
+      if (immediate) {
+        currentProgress = p;
+        prevProgress = currentProgress;
+        facingLeft = false;
+        var jPt = evaluatePath(currentProgress);
+        prevX = jPt.x + (isMobile ? jPt.shaftShift : 0);
+        prevHeroX = null;
+        forcedCell = null;
+        if (heroEl) heroEl.classList.remove('face-left');
+        renderFrame(performance.now());
+      }
+      wake();
+      return;
+    }
     var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     var top = Math.round(p * maxScroll);
     if (immediate) {
@@ -920,6 +959,49 @@
       window.scrollTo({ top: top, behavior: 'smooth' });
     }
   }
+
+  /* ================= MOBILE HORIZONTAL SWIPE INERTIA ================= */
+  window.addEventListener('touchstart', function (e) {
+    if (!isMobile) return;
+    if ((lb && lb.open) || (execModal && execModal.open)) return;
+    if (!e.touches || e.touches.length === 0) return;
+    var t = e.touches[0];
+    touchStartX = t.clientX;
+    touchStartY = t.clientY;
+    lastTouchX = t.clientX;
+    lastTouchT = performance.now();
+    touchDragging = true;
+    touchVel = 0;
+  }, { passive: true });
+
+  window.addEventListener('touchmove', function (e) {
+    if (!isMobile || !touchDragging) return;
+    if ((lb && lb.open) || (execModal && execModal.open)) return;
+    if (!e.touches || e.touches.length === 0) return;
+    var t = e.touches[0];
+    var dx = t.clientX - lastTouchX;
+    var now = performance.now();
+    var dt = Math.max(8, now - lastTouchT);
+
+    if (Math.abs(t.clientX - touchStartX) > 6 || Math.abs(t.clientY - touchStartY) > 6) {
+      if (e.cancelable) e.preventDefault();
+    }
+
+    lastTouchX = t.clientX;
+    lastTouchT = now;
+
+    targetProgress = clamp(targetProgress + (-dx) / 14000, 0, 1);
+    touchVel = clamp((-dx / 14000) / dt * 16, -0.012, 0.012);
+    wake();
+  }, { passive: false });
+
+  function endTouch() {
+    if (!isMobile || !touchDragging) return;
+    touchDragging = false;
+    if (Math.abs(touchVel) > 0.00005) wake();
+  }
+  window.addEventListener('touchend', endTouch, { passive: true });
+  window.addEventListener('touchcancel', endTouch, { passive: true });
 
   if (stageEl) {
     stageEl.addEventListener('scroll', function () {
