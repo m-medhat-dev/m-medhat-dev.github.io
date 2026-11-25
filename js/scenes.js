@@ -1871,7 +1871,7 @@
           '<div class="card card-dark finale-card pop-target">' +
             '<div class="finale-top">' +
               '<div class="finale-avatar-wrap">' +
-                '<img class="finale-avatar" src="assets/images/mohamed-medhat.webp?v=4" alt="Mohamed Medhat">' +
+                '<img class="finale-avatar" src="assets/images/mohamed-medhat.webp?v=5" alt="Mohamed Medhat">' +
                 '<i class="finale-dot" aria-hidden="true"></i>' +
               '</div>' +
               '<div>' +
