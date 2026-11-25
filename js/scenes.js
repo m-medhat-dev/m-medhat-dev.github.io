@@ -1492,12 +1492,12 @@
     html.push(
       '<div class="w-grounded rig-mounted diegetic-rig" style="left:2120px;top:720px;z-index:4" data-wx="2120" data-wy="0">' +
         '<div class="cv-card cv-card-sky pop-target">' +
-          '<p class="c-eyebrow">2013 to 2017 · Frontend &amp; Full-Stack Foundations</p>' +
+          '<p class="c-eyebrow">2013 to 2017 · Z Novation · Foundations</p>' +
           '<h2>Interactive Web &amp; Motion</h2>' +
           '<ul class="cv-list">' +
             '<li>Built scroll-driven 2D web sites, parallax scenes &amp; custom UI motion</li>' +
             '<li>Shipped Phommunity, Egypt\'s first full-stack photographers community</li>' +
-            '<li>Moved from 6 years teaching programming into full-time web engineering</li>' +
+            '<li>Transitioned from 3+ years teaching programming (2011 to 2014) into full-time engineering</li>' +
           '</ul>' +
           '<div class="chip-row"><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">JavaScript</span><span class="chip">jQuery</span><span class="chip">PHP</span></div>' +
         '</div>' +
@@ -1523,7 +1523,7 @@
             '<ul class="cv-list">' +
               '<li>US hospitality platform for table reservations, venue booking &amp; mobile POS</li>' +
               '<li>Owned Laravel REST APIs, relational MySQL schemas &amp; admin portals</li>' +
-              '<li>Mentored in backend architecture by a senior Algerian engineering team</li>' +
+              '<li>Built real-time POS tablet APIs, multi-venue floorplans &amp; bottle-service automation</li>' +
             '</ul>' +
             '<div class="chip-row"><span class="chip">PHP</span><span class="chip">Laravel</span><span class="chip">MySQL</span><span class="chip">POS APIs</span></div>' +
           '</div>' +
@@ -1536,7 +1536,7 @@
     /* ==================== ZONE 2B: VERTICAL DROP #1 MARKERS (X = 7200, Y: 0 .. 1150) ==================== */
     html.push(
       '<div class="shaft-marker shaft-left w-node" data-shaft-x="7200" style="left:7050px;top:850px;z-index:6"><b>Backend Core</b><span>Relational data modeling, transactions, queues, and clean REST APIs.</span></div>',
-      '<div class="shaft-marker shaft-right w-node" data-shaft-x="7200" style="left:7350px;top:1050px;z-index:6"><b>Node.js + Electron.js</b><span>Cross-platform Windows accounting and warehouse ERPs.</span></div>',
+      '<div class="shaft-marker shaft-right w-node" data-shaft-x="7200" style="left:7350px;top:1050px;z-index:6"><b>Node.js + Electron.js</b><span>Cross-platform Windows accounting (6+ ledgers) and warehouse ERPs.</span></div>',
       '<div class="shaft-marker shaft-left w-node" data-shaft-x="7200" style="left:7050px;top:1420px;z-index:6"><b>CLI Codegen · -70% CRUD</b><span>Custom scaffolding generators for rapid enterprise module delivery.</span></div>'
     );
 
@@ -1551,11 +1551,11 @@
             skillRowHtml('Node.js / NestJS', 10, '', 0) +
             skillRowHtml('TypeScript / JS', 10, '', 1) +
             skillRowHtml('PHP / Laravel', 10, '', 2) +
-            skillRowHtml('PostgreSQL / MySQL', 9, '', 3) +
+            skillRowHtml('Postgres / Prisma / SQL', 9, '', 3) +
             skillRowHtml('Redis / Queues / WS', 9, '', 4) +
             skillRowHtml('React / Next.js / Vue', 9, '', 5) +
             skillRowHtml('LangGraph / RAG / AI', 9, '', 6) +
-            skillRowHtml('Docker / Linux / CI', 8, 'em', 7) +
+            skillRowHtml('Docker / AWS & GCP / CI', 8, 'em', 7) +
           '</div>' +
         '</div>' +
       '</div>'
@@ -1563,7 +1563,7 @@
 
     html.push(monitorHtml({ x: 8740, top: 1348, camY: 1150, theme: 'dark', kind: 'video', src: 'assets/videos/salyjolie-erp.mp4', poster: 'assets/images/thumbs/salyjolie-erp-poster.webp', title: 'SalyJolie Desktop ERP', tag: 'Electron.js', caption: 'Windows desktop commerce, warehouse & analytics.', rigTop: vaultHangerHtml(280) }));
     html.push(monitorHtml({ x: 9260, top: 1348, camY: 1150, theme: 'dark', kind: 'video', src: 'assets/videos/lazet-hala.mp4', poster: 'assets/images/thumbs/lazet-hala-poster.webp', title: 'Lazet Hala CRM', tag: 'Healthcare CRM', caption: 'Arabic & English RTL healthcare CRM dashboards.', rigTop: vaultHangerHtml(280) }));
-    html.push(monitorHtml({ x: 9780, top: 1348, camY: 1150, theme: 'dark', kind: 'video', src: 'assets/videos/tenant-erp.mp4', poster: 'assets/images/thumbs/tenant-erp-poster.webp', title: 'Tenant Accounting ERP', tag: 'Ledgers', caption: 'Real-estate property ledgers & automated reports.', rigTop: vaultHangerHtml(280) }));
+    html.push(monitorHtml({ x: 9780, top: 1348, camY: 1150, theme: 'dark', kind: 'video', src: 'assets/videos/tenant-erp.mp4', poster: 'assets/images/thumbs/tenant-erp-poster.webp', title: 'Tenant Accounting ERP', tag: 'Ledgers', caption: 'Real-estate property ERPs with 6+ automated ledgers & reports.', rigTop: vaultHangerHtml(280) }));
 
     /* ==================== ZONE 3A: VERTICAL LAUNCH #1 MARKERS (X = 10400) ==================== */
     html.push(
@@ -1591,9 +1591,9 @@
           '<h3>Mobile World &amp; Squadio</h3>' +
           '<p class="cv-sub">Tech Lead (5 Devs) &amp; Senior Engineer</p>' +
           '<ul class="cv-list">' +
-            '<li>Built low-code chatbot platforms &amp; WhatsApp Business engines (&lt;200ms)</li>' +
-            '<li>Introduced Scrum &amp; reusable Vue components (1 month to 1 week releases)</li>' +
-            '<li>Joined Squadio (Dec 2022), embedded with Telgani &amp; Zimam (1M+ users)</li>' +
+            '<li>Built 15+ WhatsApp Business chatbot engines across MENA (&lt;200ms)</li>' +
+            '<li>Introduced Scrum &amp; Vue component library (-50% build time, 1 mo to 1 wk releases)</li>' +
+            '<li>Joined Squadio (Dec 2022): Aklat (+35% subscriptions), Eat-Hub, Telgani &amp; Zimam</li>' +
           '</ul>' +
           '<div class="chip-row"><span class="chip">Node.js</span><span class="chip">Vue</span><span class="chip">WhatsApp API</span><span class="chip">Scrum</span></div>' +
         '</div>' +
@@ -1617,14 +1617,14 @@
     html.push(
       '<div class="w-center rig-mounted" style="left:12735px;top:56px;z-index:5" data-wx="12735" data-wy="-150">' +
         '<div class="cv-card cv-card-sky pop-target">' +
-          '<p class="c-eyebrow">Feb 2024 to Jul 2025 · Telgani (via Squadio)</p>' +
+          '<p class="c-eyebrow">Feb 2024 to Nov 2025 · Telgani (via Squadio)</p>' +
           '<h3>Senior Backend Engineer</h3>' +
           '<ul class="cv-list">' +
             '<li>1M+ user KSA car rental marketplace across Saudi airports &amp; cities</li>' +
-            '<li>Re-architected core booking &amp; payment flows (-60% API latency)</li>' +
-            '<li>Moyasar, Apple Pay, MADA &amp; Odoo ERP with 90%+ automated coverage</li>' +
+            '<li>Re-architected booking &amp; payment flows (-60% API latency) + double-entry digital wallet</li>' +
+            '<li>Moyasar, Apple Pay, MADA, Odoo ERP &amp; DataDog with 90%+ automated coverage</li>' +
           '</ul>' +
-          '<div class="chip-row"><span class="chip">Laravel</span><span class="chip">MySQL + Redis</span><span class="chip">Moyasar</span><span class="chip">Odoo ERP</span></div>' +
+          '<div class="chip-row"><span class="chip">Laravel</span><span class="chip">MySQL + Redis</span><span class="chip">Moyasar</span><span class="chip">DataDog</span></div>' +
         '</div>' +
       '</div>'
     );
@@ -1634,19 +1634,19 @@
     html.push(
       '<div class="w-center rig-mounted" style="left:13841px;top:56px;z-index:5" data-wx="13841" data-wy="-150">' +
         '<div class="cv-card cv-card-sky pop-target">' +
-          '<p class="c-eyebrow">Jul 2025 to Jul 2026 · Zimam / Imtithal (via Squadio)</p>' +
+          '<p class="c-eyebrow">Dec 2025 to Jun 2026 · Zimam / Imtithal (via Squadio)</p>' +
           '<h3>Senior Backend Engineer · 1M+ Users</h3>' +
           '<ul class="cv-list">' +
-            '<li><b>RMS &harr; OMS Sync:</b> two-way employee/RBAC sync &amp; CLI recovery</li>' +
-            '<li><b>Legal PDF Pipeline:</b> DOCX templates, signatures, Hijri &amp; cache</li>' +
-            '<li><b>Unified Storage:</b> single Local / GCS / S3 layer with signed URLs</li>' +
+            '<li>Hajj/Umrah workforce compliance: two-way RMS &harr; OMS sync &amp; CLI recovery</li>' +
+            '<li>Legal PDF pipeline (4 regulated contracts, signatures, Hijri &amp; content-hash cache)</li>' +
+            '<li>Unified Local / GCS / S3 storage + TypeScript &amp; Vue 3 onboarding portal</li>' +
           '</ul>' +
           '<div class="chip-row"><span class="chip">Laravel</span><span class="chip">RMS / OMS</span><span class="chip">GCS / S3</span><span class="chip">unoserver</span></div>' +
         '</div>' +
       '</div>'
     );
 
-    html.push(monitorHtml({ x: 14394, top: 36, camY: -150, theme: 'sky', kind: 'video', src: 'assets/videos/zimam.mp4', poster: 'assets/images/thumbs/zimam-poster.webp', title: 'Zimam / Imtithal Portal', tag: '2025 to 2026', caption: 'National workforce compliance & legal doc platform.' }));
+    html.push(monitorHtml({ x: 14394, top: 36, camY: -150, theme: 'sky', kind: 'video', src: 'assets/videos/zimam.mp4', poster: 'assets/images/thumbs/zimam-poster.webp', title: 'Zimam / Imtithal Portal', tag: '2025 to 2026', caption: 'Hajj/Umrah workforce compliance & legal doc platform.' }));
 
     /* ==================== ZONE 4A: VERTICAL DROP #2 MARKERS (X = 15450) ==================== */
     html.push(
@@ -1677,12 +1677,12 @@
       '<div class="w-center rig-mounted" style="left:16320px;top:1138px;z-index:5" data-wx="16320" data-wy="950">' +
         factoryCraneHtml(360) +
         '<div class="cv-card cv-card-dark pop-target">' +
-          '<p class="c-eyebrow">2023 to 2026 · BDS (Business Development Services)</p>' +
+          '<p class="c-eyebrow">Jun 2026 to Oct 2026 · BDS (Business Development Services)</p>' +
           '<h3>Multi-Tenant ERP &amp; SmartX IIoT</h3>' +
           '<ul class="cv-list">' +
-            '<li>DB-per-tenant PostgreSQL 16 across Egypt &amp; KSA + pg_dump backups</li>' +
-            '<li>pg-boss &amp; Decimal.js workers over 450k+ ledger rows</li>' +
-            '<li>633 automated Vitest unit &amp; DB-backed integration tests in CI</li>' +
+            '<li>DB-per-tenant PostgreSQL 16 (Egypt &amp; KSA) + ZATCA QR invoicing &amp; pg_dump</li>' +
+            '<li>pg-boss &amp; Decimal.js workers over 450k+ ledger rows (0.1 to 0.4s dashboards)</li>' +
+            '<li>633 automated Vitest tests (234 unit + 399 DB-backed integration) in CI</li>' +
           '</ul>' +
           '<div class="chip-row"><span class="chip">Next.js 16</span><span class="chip">React 19</span><span class="chip">TypeScript</span><span class="chip">Prisma 7</span><span class="chip emerald">633 Tests</span></div>' +
         '</div>' +
@@ -1822,8 +1822,8 @@
           '<p class="c-eyebrow">Today · Architecture &amp; AI &amp; LLM Integrations</p>' +
           '<h3>Core Backend &amp; AI Agents</h3>' +
           '<ul class="cv-list">' +
-            '<li>13 years of hands-on engineering with Node.js, NestJS, TypeScript &amp; Laravel</li>' +
-            '<li>Bilingual Arabic &amp; English LangGraph.js + Anthropic SDK + pgvector RAG</li>' +
+            '<li>12+ years of hands-on engineering with Node.js, NestJS, TypeScript &amp; Laravel</li>' +
+            '<li>Bilingual Arabic &amp; English LangGraph.js + Claude SDK + pgvector HNSW RAG &amp; Zod guards</li>' +
             '<li>Parallel AI coding agents on isolated branches with manual architecture review</li>' +
           '</ul>' +
           '<div class="cv-pillars">' +
