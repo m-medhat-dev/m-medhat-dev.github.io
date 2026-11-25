@@ -283,9 +283,9 @@ button{font:inherit;color:inherit;cursor:pointer}
   box-shadow:0 9px 20px rgba(7,15,34,.35);
 }
 
-.cv-card{border-radius:18px;padding:18px 22px;width:510px}
+.cv-card{border-radius:18px;padding:18px 22px;width:585px}
 .cv-card-venue{width:548px}
-.cv-card-squadio{width:536px}
+.cv-card-squadio{width:553px}
 .cv-card-sky{
   background:rgba(255,255,255,.90);color:var(--ink-light);
   border:1px solid rgba(15,23,42,.10);
