@@ -140,35 +140,39 @@
       '</svg>';
   }
 
-  function spaceBoosterHtml(spanW) {
+  function spaceBoosterHtml(spanW, count) {
     var w = spanW || 320;
+    var n = count || 2;
+    var podSvg = function(flip) {
+      return '' +
+        '<rect x="-15" y="0" width="30" height="7" rx="2" fill="#334155"/>' +
+        '<rect x="-12" y="6" width="24" height="4" rx="1.5" fill="#38bdf8" opacity=".7"/>' +
+        '<polygon points="-10,10 10,10 14,22 -14,22" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>' +
+        '<g class="rocket-flame-flicker">' +
+          '<path d="M-8 22 Q0 48 8 22 Z" fill="#f59e0b" opacity=".9"/>' +
+          '<path d="M-4.5 22 Q0 38 4.5 22 Z" fill="#fef08a"/>' +
+        '</g>' +
+        (flip ?
+          '<g class="rocket-smoke-1"><circle cx="4" cy="34" r="6" fill="#cbd5e1"/><circle cx="-5" cy="38" r="5" fill="#e2e8f0"/></g>' +
+          '<g class="rocket-smoke-2"><circle cx="-3" cy="34" r="5.5" fill="#94a3b8"/><circle cx="5" cy="39" r="5" fill="#cbd5e1"/></g>' :
+          '<g class="rocket-smoke-1"><circle cx="-4" cy="34" r="6" fill="#cbd5e1"/><circle cx="5" cy="38" r="5" fill="#e2e8f0"/></g>' +
+          '<g class="rocket-smoke-2"><circle cx="3" cy="34" r="5.5" fill="#94a3b8"/><circle cx="-5" cy="39" r="5" fill="#cbd5e1"/></g>'
+        );
+    };
+
+    if (n === 3) {
+      return '' +
+        '<svg class="rig-svg-bot" style="bottom:-64px;width:' + w + 'px;height:68px" viewBox="0 0 360 68" aria-hidden="true">' +
+          '<g transform="translate(60,0)">' + podSvg(false) + '</g>' +
+          '<g transform="translate(180,0)">' + podSvg(false) + '</g>' +
+          '<g transform="translate(300,0)">' + podSvg(true) + '</g>' +
+        '</svg>';
+    }
+
     return '' +
       '<svg class="rig-svg-bot" style="bottom:-64px;width:' + w + 'px;height:68px" viewBox="0 0 320 68" aria-hidden="true">' +
-        // Left & right titanium orbital booster pods bolted cleanly under card frame
-        '<g transform="translate(74,0)">' +
-          '<rect x="-15" y="0" width="30" height="7" rx="2" fill="#334155"/>' +
-          '<rect x="-12" y="6" width="24" height="4" rx="1.5" fill="#38bdf8" opacity=".7"/>' +
-          '<polygon points="-10,10 10,10 14,22 -14,22" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>' +
-          // Flickering rocket plasma exhaust flame
-          '<g class="rocket-flame-flicker">' +
-            '<path d="M-8 22 Q0 48 8 22 Z" fill="#f59e0b" opacity=".9"/>' +
-            '<path d="M-4.5 22 Q0 38 4.5 22 Z" fill="#fef08a"/>' +
-          '</g>' +
-          // Billowing soft orbital rocket smoke puffs
-          '<g class="rocket-smoke-1"><circle cx="-4" cy="34" r="6" fill="#cbd5e1"/><circle cx="5" cy="38" r="5" fill="#e2e8f0"/></g>' +
-          '<g class="rocket-smoke-2"><circle cx="3" cy="34" r="5.5" fill="#94a3b8"/><circle cx="-5" cy="39" r="5" fill="#cbd5e1"/></g>' +
-        '</g>' +
-        '<g transform="translate(246,0)">' +
-          '<rect x="-15" y="0" width="30" height="7" rx="2" fill="#334155"/>' +
-          '<rect x="-12" y="6" width="24" height="4" rx="1.5" fill="#38bdf8" opacity=".7"/>' +
-          '<polygon points="-10,10 10,10 14,22 -14,22" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>' +
-          '<g class="rocket-flame-flicker">' +
-            '<path d="M-8 22 Q0 48 8 22 Z" fill="#f59e0b" opacity=".9"/>' +
-            '<path d="M-4.5 22 Q0 38 4.5 22 Z" fill="#fef08a"/>' +
-          '</g>' +
-          '<g class="rocket-smoke-1"><circle cx="4" cy="34" r="6" fill="#cbd5e1"/><circle cx="-5" cy="38" r="5" fill="#e2e8f0"/></g>' +
-          '<g class="rocket-smoke-2"><circle cx="-3" cy="34" r="5.5" fill="#94a3b8"/><circle cx="5" cy="39" r="5" fill="#cbd5e1"/></g>' +
-        '</g>' +
+        '<g transform="translate(74,0)">' + podSvg(false) + '</g>' +
+        '<g transform="translate(246,0)">' + podSvg(true) + '</g>' +
       '</svg>';
   }
 
@@ -1835,7 +1839,7 @@
             '<a class="repo-link" href="https://github.com/m-medhat-dev/real-estate-agent" target="_blank" rel="noopener">real-estate-agent &#8599;</a>' +
           '</div>' +
         '</div>' +
-        spaceBoosterHtml(360) +
+        spaceBoosterHtml(460, 3) +
       '</div>'
     );
 

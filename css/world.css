@@ -365,7 +365,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* Compact AI Pipeline + Eval Combo Card */
 .cv-ai-eval{width:516px}
-.cv-ai-card{width:540px}
+.cv-ai-card{width:630px}
 .cv-ai-eval .ai-step-list{gap:6px;margin-top:8px}
 .cv-ai-eval .ai-step{padding:7px 12px;grid-template-columns:100px 1fr}
 .cv-ai-eval .ai-step b{font-size:12px}
