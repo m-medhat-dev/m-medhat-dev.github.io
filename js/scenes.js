@@ -1497,7 +1497,7 @@
           '<ul class="cv-list">' +
             '<li>Built scroll-driven 2D web sites, parallax scenes &amp; custom UI motion</li>' +
             '<li>Shipped Phommunity, Egypt\'s first full-stack photographers community</li>' +
-            '<li>Transitioned from 3+ years teaching programming (2011 to 2014) into full-time engineering</li>' +
+            '<li>Transitioned from 3+ years teaching programming into full-time engineering</li>' +
           '</ul>' +
           '<div class="chip-row"><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">JavaScript</span><span class="chip">jQuery</span><span class="chip">PHP</span></div>' +
         '</div>' +
@@ -1518,12 +1518,12 @@
         '<div id="venueCraneLoad" class="rig-anim-load" style="transform:translate3d(0,135px,0)">' +
           '<div class="cv-card cv-card-dark cv-card-venue pop-target">' +
             '<p class="c-eyebrow">2017 to 2020 · New York (Remote)</p>' +
-            '<h2>Venue (VnuMngr)</h2>' +
+            '<h2>Venue Manager</h2>' +
             '<p class="cv-sub">Full-Stack Software Engineer</p>' +
             '<ul class="cv-list">' +
               '<li>US hospitality platform for table reservations, venue booking &amp; mobile POS</li>' +
               '<li>Owned Laravel REST APIs, relational MySQL schemas &amp; admin portals</li>' +
-              '<li>Built real-time POS tablet APIs, multi-venue floorplans &amp; bottle-service automation</li>' +
+              '<li>Built real-time POS tablet APIs, multi-venue floorplans &amp; reservation workflows</li>' +
             '</ul>' +
             '<div class="chip-row"><span class="chip">PHP</span><span class="chip">Laravel</span><span class="chip">MySQL</span><span class="chip">POS APIs</span></div>' +
           '</div>' +
@@ -1568,7 +1568,7 @@
     /* ==================== ZONE 3A: VERTICAL LAUNCH #1 MARKERS (X = 10400) ==================== */
     html.push(
       '<div class="shaft-marker shaft-left w-node" data-shaft-x="10400" style="left:10250px;top:1160px;z-index:6"><b>2021 to 2022 · Mobile World UAE</b><span>Led 5 developers · cut release cycles from 1 month to 1 week.</span></div>',
-      '<div class="shaft-marker shaft-right w-node" data-shaft-x="10400" style="left:10550px;top:850px;z-index:6"><b>Dec 2022 to 2026 · Squadio KSA</b><span>Embedded Senior Engineer across Telgani &amp; Zimam (1M+ users).</span></div>'
+      '<div class="shaft-marker shaft-right w-node" data-shaft-x="10400" style="left:10550px;top:850px;z-index:6"><b>Dec 2022 to 2026 · Squadio KSA</b><span>Senior Engineer / Team Lead across Telgani &amp; Zimam (1M+ users).</span></div>'
     );
 
     /* ==================== ZONE 3B: UAE & KSA 1M+ SKY SCALE (X: 10400 .. 15450, Y: -150) ==================== */
@@ -1680,8 +1680,8 @@
           '<p class="c-eyebrow">Jun 2026 to Oct 2026 · BDS (Business Development Services)</p>' +
           '<h3>Multi-Tenant ERP &amp; SmartX IIoT</h3>' +
           '<ul class="cv-list">' +
-            '<li>DB-per-tenant PostgreSQL 16 (Egypt &amp; KSA) + ZATCA QR invoicing &amp; pg_dump</li>' +
-            '<li>pg-boss &amp; Decimal.js workers over 450k+ ledger rows (0.1 to 0.4s dashboards)</li>' +
+            '<li>DB-per-tenant PostgreSQL 16 (Egypt &amp; KSA) + ZATCA QR invoicing</li>' +
+            '<li>Background financial snapshot engine over 450k+ ledger rows (0.1 to 0.4s dashboards)</li>' +
             '<li>633 automated Vitest tests (234 unit + 399 DB-backed integration) in CI</li>' +
           '</ul>' +
           '<div class="chip-row"><span class="chip">Next.js 16</span><span class="chip">React 19</span><span class="chip">TypeScript</span><span class="chip">Prisma 7</span><span class="chip emerald">633 Tests</span></div>' +
