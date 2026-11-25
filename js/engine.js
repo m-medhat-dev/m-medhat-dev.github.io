@@ -81,6 +81,12 @@
     try { if (window.umami && window.umami.track) window.umami.track(name, data); } catch (e) {}
   }
 
+  /* Umami deduplicated funnel & milestone tracking state */
+  var seenEras = {};
+  var depthMilestones = [25, 50, 75, 100];
+  var reachedMilestones = {};
+  var journeyCompleteTracked = false;
+
   function clamp(v, min, max) { return v < min ? min : (v > max ? max : v); }
   function lerp(a, b, t) { return a + (b - a) * t; }
   function smoothstep(t) { return t * t * (3 - 2 * t); }
@@ -405,6 +411,21 @@
       if (eraYearEl) eraYearEl.textContent = pt.era;
       if (eraTitleEl) eraTitleEl.textContent = pt.title;
       if (mmMobEraEl) mmMobEraEl.textContent = pt.era + ' · ' + pt.title.replace(/^Ch\.\s*\d+\s*·\s*/, '');
+      if (pt.era && !seenEras[pt.era]) {
+        seenEras[pt.era] = true;
+        track('era-reached', { era: pt.era, title: pt.title });
+      }
+    }
+    for (var mi = 0; mi < depthMilestones.length; mi++) {
+      var ms = depthMilestones[mi];
+      if (pct >= ms && !reachedMilestones[ms]) {
+        reachedMilestones[ms] = true;
+        track('scroll-depth', { pct: ms, percent: ms });
+      }
+    }
+    if (p >= 0.992 && !journeyCompleteTracked) {
+      journeyCompleteTracked = true;
+      track('journey-complete');
     }
     if (mmPathActive) {
       mmPathActive.style.strokeDashoffset = (mmTotalLen * (1 - p)).toFixed(1);
@@ -905,8 +926,11 @@
 
   mmNodes.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      jumpToProgress(Number(btn.dataset.p || 0));
-      track('minimap-jump', { label: btn.textContent.trim() });
+      var pVal = Number(btn.dataset.p || 0);
+      var wp = WAYPOINTS.find(function (w) { return Math.abs(w.p - pVal) < 0.005; });
+      var eraName = wp ? wp.label : btn.textContent.trim();
+      jumpToProgress(pVal);
+      track('minimap-jump', { era: eraName, label: btn.textContent.trim() });
     });
   });
 
@@ -1154,15 +1178,40 @@
 
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
       e.preventDefault(); window.scrollBy({ top: 480, behavior: 'smooth' });
+      track('kbd-nav', { key: e.key });
     } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
       e.preventDefault(); window.scrollBy({ top: -480, behavior: 'smooth' });
+      track('kbd-nav', { key: e.key });
     } else if (e.key === 'Home') {
       e.preventDefault(); jumpToProgress(0);
+      track('kbd-nav', { key: 'Home' });
     } else if (e.key === 'End') {
       e.preventDefault(); jumpToProgress(1);
+      track('kbd-nav', { key: 'End' });
     } else if (/^[1-7]$/.test(e.key)) {
       var wp = WAYPOINTS[Number(e.key) - 1];
-      if (wp) jumpToProgress(wp.p);
+      if (wp) {
+        jumpToProgress(wp.p);
+        track('kbd-nav', { key: e.key, era: wp.label });
+      }
+    }
+  });
+
+  /* Delegated tracking for all CTA and link clicks across the 2D world */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var label = (a.textContent || '').trim().replace(/\s+/g, ' ');
+    var cls = a.className || '';
+    if (a.closest('#phoneDrawer')) {
+      track('phone-link-click', { label: label, href: href });
+    } else if (a.closest('.finale-cta-grid, .finale-links')) {
+      track('finale-cta-click', { label: label, href: href });
+    } else if (a.closest('.hero-cta')) {
+      track('hero-cta-click', { label: label, href: href });
+    } else {
+      track('link-click', { label: label, href: href, class: cls });
     }
   });
 
