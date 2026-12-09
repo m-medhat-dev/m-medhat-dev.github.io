@@ -6,7 +6,7 @@
 
 # Mohamed Medhat · Interactive Career World
 
-Live portfolio of **Mohamed Medhat Kamal**, Senior Software Engineer (12+ years building Node.js, NestJS, TypeScript, Laravel, and AI systems serving 1M+ users).
+Live portfolio of **Mohamed Medhat Kamal**, Senior Software Engineer (10+ years building Node.js, NestJS, TypeScript, Laravel, and AI systems serving 1M+ users).
 
 **Live Site:** [m-medhat-dev.github.io](https://m-medhat-dev.github.io/) · **Classic View:** [m-medhat-dev.github.io/classic.html](https://m-medhat-dev.github.io/classic.html)
 
